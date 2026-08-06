@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IV.A + IV.B — Deployment Decisions &amp; Vendor/Impact Assessment</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+.num { font-variant-numeric: tabular-nums; color: var(--accent2); font-weight: 600; }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* Model-type axis grid */
+.axis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin: 20px 0; }
+.axis-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+}
+.axis-title { font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
+.axis-vs { display: flex; align-items: stretch; gap: 10px; }
+.axis-side { flex: 1; background: var(--surface2); border-radius: 8px; padding: 10px 12px; }
+.axis-side .axis-name { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.axis-side .axis-ex { color: var(--muted); font-size: 0.85em; }
+.axis-mid { display: flex; align-items: center; color: var(--muted); font-weight: 700; font-size: 0.85em; }
+@media (max-width: 600px) {
+  .axis-vs { flex-direction: column; }
+  .axis-mid { justify-content: center; padding: 2px 0; }
+}
+
+/* Deployment options: 3 columns */
+.deploy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.deploy-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.deploy-card .deploy-icon { font-size: 1.5em; }
+.deploy-card .deploy-title { font-weight: 700; font-size: 1.05em; color: var(--text); }
+.deploy-card .deploy-oneliner { font-weight: 600; font-size: 0.88em; }
+.deploy-card .deploy-detail { color: var(--muted); font-size: 0.87em; margin: 0; }
+.deploy-card.cloud { border-color: rgba(251,113,133,0.4); }
+.deploy-card.cloud .deploy-oneliner { color: var(--accent); }
+.deploy-card.onprem { border-color: rgba(52,211,153,0.4); }
+.deploy-card.onprem .deploy-oneliner { color: var(--green); }
+.deploy-card.edge { border-color: rgba(251,191,36,0.4); }
+.deploy-card.edge .deploy-oneliner { color: var(--yellow); }
+
+/* Complexity ladder */
+.ladder-wrap { overflow-x: auto; margin: 22px 0; }
+.ladder { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; min-width: 640px; }
+.ladder-step {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; text-align: center;
+}
+.ladder-step .ladder-name { font-weight: 700; color: var(--accent2); margin-bottom: 4px; font-size: 0.95em; }
+.ladder-step .ladder-desc { color: var(--muted); font-size: 0.78em; }
+.ladder-arrow { color: var(--muted); font-size: 1.2em; text-align: center; }
+@media (max-width: 600px) {
+  .ladder { grid-template-columns: 1fr; min-width: 0; }
+  .ladder-arrow { transform: rotate(90deg); }
+}
+
+/* Vendor contract term cards */
+.term-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 12px 16px;
+}
+.term-item .term-name { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.term-item .term-desc { color: var(--muted); font-size: 0.9em; }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 10 of 12 &middot; IV.A + IV.B</div>
+<h1>Deployment Decisions &amp; Vendor/Impact Assessment</h1>
+<p class="subtitle">Domain III was about governing a system's <strong>creation</strong> &mdash; designing, building, training, testing, and releasing it. Domain IV is about governing the <strong>decision to deploy</strong> a system &mdash; and everything that has to be checked before you flip that switch. That system might be one your own team built, or one you're licensing from a vendor. IAPP is explicit: this domain applies either way.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>Domain IV is the exam's other largest domain &mdash; expect roughly <strong>21&ndash;25 questions</strong> across its three sub-domains. This lesson covers IV.A and IV.B, worth an estimated <strong>11&ndash;15 questions</strong> combined. The scenario style shifts here too: fewer "name the regulation" questions, more "you're the governance professional in the room &mdash; what do you check before this ships?" questions. That's a different skill, and it's worth practicing deliberately.</p>
+</div>
+
+<h2>The domain shift: from "can we build it" to "should we deploy it"</h2>
+<p>It's easy to conflate Domain III and Domain IV because both happen before an AI system reaches an end user. The distinction the exam wants you to hold onto:</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Domain III (governing creation)</th><th>Domain IV (governing the deployment decision)</th></tr>
+</thead>
+<tbody>
+<tr><td>Was this system designed, built, trained, and tested responsibly?</td><td>Given what this system is, should <em>we</em> deploy it, in <em>this</em> context, for <em>this</em> use case?</td></tr>
+<tr><td>Applies mainly to systems your organization builds</td><td>Applies to <strong>your own model or a third party's</strong> &mdash; the deployment decision is identical in structure either way</td></tr>
+<tr><td>Model cards, red-teaming, threat modeling, security testing</td><td>Impact assessments, vendor contract review, deployment-option fit</td></tr>
+<tr><td>Output: a system that is technically sound</td><td>Output: a documented, defensible decision to deploy (or not)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Even a perfectly-built, thoroughly red-teamed system can still be the <em>wrong</em> deployment decision &mdash; wrong context, wrong risk tier, wrong vendor terms, wrong fit between the business problem and the technique chosen to solve it. Domain III proves the system works. Domain IV asks whether deploying it, here, now, under these terms, is the right call. A governance professional signs off on both, but they are genuinely different judgments.</p>
+</div>
+
+<h2>IV.A: Evaluate key factors and risks relevant to the deployment decision</h2>
+
+<h3>Understand the context of the use case</h3>
+<p>Before evaluating the AI system itself, the BoK expects you to interrogate the <em>use case</em> it will serve. Five factors recur on the exam:</p>
+<ul class="tip-list">
+  <li><strong>Business objectives</strong> &mdash; what problem is this actually solving, and does the proposed system match the scale and stakes of that problem? (Deploying a large generative model to answer a simple FAQ is often overkill and adds risk surface for no benefit.)</li>
+  <li><strong>Performance requirements</strong> &mdash; what accuracy, latency, and reliability does the use case demand? A customer-facing chatbot has different tolerances than an internal drafting tool.</li>
+  <li><strong>Data availability</strong> &mdash; is there enough relevant, quality data to support the chosen approach (especially if fine-tuning or RAG is on the table)? Absence of data is itself a deployment risk.</li>
+  <li><strong>Ethical considerations</strong> &mdash; who is affected, what could go wrong for them, and does the use case touch a protected class, a vulnerable population, or a high-stakes decision (credit, employment, healthcare)?</li>
+  <li><strong>Workforce readiness</strong> &mdash; do the people who will operate, oversee, or be displaced/augmented by this system understand it well enough to use it safely? A technically sound system deployed to an unprepared workforce is still a governance failure.</li>
+</ul>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>A common exam trap presents a scenario where the AI system itself is fine &mdash; well-tested, documented, low bias in evaluation &mdash; but the <em>use case context</em> is the problem: no fallback process, staff untrained on when to override the system, or a business objective that doesn't actually require AI. The "best" answer in these scenarios is usually to pause or scope down the deployment, not to approve it because the model card looked clean.</p>
+</div>
+
+<h3>Understand the differences in AI model types</h3>
+<p>The BoK names four axis pairs a governance professional must be able to distinguish when evaluating what's actually being deployed. These aren't mutually exclusive categories &mdash; a single system can sit at a specific point on all four axes at once.</p>
+
+<div class="axis-grid">
+  <div class="axis-card">
+    <div class="axis-title">Classic vs. Generative</div>
+    <div class="axis-vs">
+      <div class="axis-side">
+        <div class="axis-name">Classic / discriminative</div>
+        <div class="axis-ex">Predicts or classifies from existing data &mdash; e.g., a fraud-detection model scoring a transaction as likely fraudulent or not.</div>
+      </div>
+      <div class="axis-mid">vs.</div>
+      <div class="axis-side">
+        <div class="axis-name">Generative</div>
+        <div class="axis-ex">Creates new content &mdash; e.g., an LLM drafting a customer-support reply from scratch.</div>
+      </div>
+    </div>
+  </div>
+  <div class="axis-card">
+    <div class="axis-title">Proprietary vs. Open Source</div>
+    <div class="axis-vs">
+      <div class="axis-side">
+        <div class="axis-name">Proprietary</div>
+        <div class="axis-ex">Closed weights, accessed via API under vendor terms &mdash; e.g., a hosted commercial LLM API.</div>
+      </div>
+      <div class="axis-mid">vs.</div>
+      <div class="axis-side">
+        <div class="axis-name">Open source</div>
+        <div class="axis-ex">Weights are publicly downloadable and can be self-hosted &mdash; e.g., an openly licensed model run on the org's own infrastructure.</div>
+      </div>
+    </div>
+  </div>
+  <div class="axis-card">
+    <div class="axis-title">Small vs. Large</div>
+    <div class="axis-vs">
+      <div class="axis-side">
+        <div class="axis-name">Small</div>
+        <div class="axis-ex">Fewer parameters, cheaper to run, often deployable on-device &mdash; e.g., a lightweight model for on-device autocomplete.</div>
+      </div>
+      <div class="axis-mid">vs.</div>
+      <div class="axis-side">
+        <div class="axis-name">Large</div>
+        <div class="axis-ex">Massive parameter counts, broader capability, higher compute cost &mdash; e.g., a frontier-scale foundation model.</div>
+      </div>
+    </div>
+  </div>
+  <div class="axis-card">
+    <div class="axis-title">Language vs. Multimodal</div>
+    <div class="axis-vs">
+      <div class="axis-side">
+        <div class="axis-name">Language-only</div>
+        <div class="axis-ex">Processes and produces text alone &mdash; e.g., a model that only reads and writes text.</div>
+      </div>
+      <div class="axis-mid">vs.</div>
+      <div class="axis-side">
+        <div class="axis-name">Multimodal</div>
+        <div class="axis-ex">Handles multiple input/output types &mdash; e.g., a model that accepts an image and answers questions about it in text.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>These four axes aren't trivia &mdash; each one changes the deployment risk profile. Generative systems carry hallucination and content-generation risk that classic models don't. Open-source models shift responsibility for security patching and update cadence onto the deploying organization instead of a vendor. Larger models cost more to run and audit but may generalize better; smaller models are cheaper and more controllable but may need more use-case-specific tuning. Multimodal systems introduce entirely new risk categories (e.g., image-based harms) that a language-only risk assessment won't catch.</p>
+</div>
+
+<h3>Understand the differences in AI deployment options</h3>
+<p>Two separate decisions live here: <strong>where</strong> the system runs, and <strong>how much</strong> the base model gets adapted before it reaches users.</p>
+
+<h4 style="margin: 20px 0 10px; color: var(--text); font-size: 1em;">Where it runs: cloud vs. on-premise vs. edge</h4>
+<div class="deploy-grid">
+  <div class="deploy-card cloud">
+    <div class="deploy-icon">☁️</div>
+    <div class="deploy-title">Cloud</div>
+    <div class="deploy-oneliner">Runs on vendor/third-party infrastructure</div>
+    <p class="deploy-detail">Fast to stand up, scales elastically, but data typically leaves the organization's own infrastructure &mdash; raising data-residency, vendor-access, and cross-border-transfer questions.</p>
+  </div>
+  <div class="deploy-card onprem">
+    <div class="deploy-icon">🏢</div>
+    <div class="deploy-title">On-premise</div>
+    <div class="deploy-oneliner">Runs on infrastructure the org owns/controls</div>
+    <p class="deploy-detail">Maximum control over data and access, often chosen for regulated or highly sensitive data &mdash; at the cost of higher infrastructure investment and in-house operational burden.</p>
+  </div>
+  <div class="deploy-card edge">
+    <div class="deploy-icon">📱</div>
+    <div class="deploy-title">Edge</div>
+    <div class="deploy-oneliner">Runs directly on the end-user device</div>
+    <p class="deploy-detail">Lowest latency, data can stay local to the device (privacy-favorable), but constrained by the device's compute &mdash; usually forces a smaller model and limits update control.</p>
+  </div>
+</div>
+
+<h4 style="margin: 28px 0 10px; color: var(--text); font-size: 1em;">How much adaptation: the complexity ladder</h4>
+<p>A base model can be deployed as-is, or adapted with increasing sophistication to fit the use case. Each rung up adds capability &mdash; and governance surface area.</p>
+
+<div class="ladder-wrap">
+<div class="ladder">
+  <div class="ladder-step">
+    <div class="ladder-name">As-is</div>
+    <div class="ladder-desc">Base model used directly, no adaptation</div>
+  </div>
+  <div class="ladder-arrow">→</div>
+  <div class="ladder-step">
+    <div class="ladder-name">Fine-tuning</div>
+    <div class="ladder-desc">Model further trained on org-specific data to specialize its behavior</div>
+  </div>
+  <div class="ladder-arrow">→</div>
+  <div class="ladder-step">
+    <div class="ladder-name">RAG</div>
+    <div class="ladder-desc">Model retrieves relevant org data at query time to ground its response</div>
+  </div>
+  <div class="ladder-arrow">→</div>
+  <div class="ladder-step">
+    <div class="ladder-name">Agentic</div>
+    <div class="ladder-desc">Model plans and takes multi-step actions, often calling tools/systems autonomously</div>
+  </div>
+</div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>The BoK names <strong>retrieval-augmented generation (RAG)</strong> and <strong>agentic architectures</strong> explicitly &mdash; know both definitions cold, they are current and testable terms. <strong>RAG</strong>: instead of (or in addition to) fine-tuning the model's weights, the system retrieves relevant documents or data at query time and feeds them into the model's context so its answer is grounded in current, organization-specific information. <strong>Agentic architecture</strong>: the system doesn't just generate a single output &mdash; it plans a sequence of steps and autonomously takes actions (calling APIs, querying databases, invoking other tools) to accomplish a goal, often with multiple decision points and no human in the loop at each step.</p>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>Each rung of the ladder trades convenience for governance complexity. Fine-tuning bakes org data into the model's weights &mdash; harder to audit or "un-teach" later, and it inherits whatever bias or errors exist in the training data. RAG keeps the model's weights untouched but introduces a new dependency: the retrieval system itself must be governed (what documents feed it, how current, who can see what gets retrieved). Agentic architectures multiply risk further because the system now takes real-world actions, not just outputs text &mdash; an error doesn't just produce a wrong answer, it can trigger a wrong <em>action</em>. Exam scenarios that describe an agent given broad tool access with minimal oversight are almost always the "wrong" pattern.</p>
+</div>
+
+<h2>IV.B: Perform key activities to assess the AI system</h2>
+
+<h3>Perform or review an impact assessment</h3>
+<p>Before deployment, the organization performs (or reviews one already performed, e.g., by a vendor) an <strong>AI impact assessment</strong> on the specific system in its specific context &mdash; not a generic checklist, but an analysis of who is affected, how, and how severely, given this particular use case. This connects directly back to ISO/IEC 42005 impact-assessment guidance and the risk-tiering concepts from earlier in the BoK: the depth of the assessment should scale with the system's risk level and the population it touches.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>An impact assessment performed once at design time (Domain III) does not automatically cover a new deployment context. The same underlying model deployed for a new use case, a new population, or a new geography needs its impact re-evaluated &mdash; the technology hasn't changed, but the deployment has, and impact is a function of context as much as of the system itself.</p>
+</div>
+
+<h3>Identify and evaluate key terms and risks in the vendor or licensing agreement</h3>
+<p>This is the moment where a governance professional acts as a <strong>contract reviewer</strong>. When deploying a third-party model, the legal agreement is a primary control &mdash; not a formality to route to legal and forget. The BoK expects familiarity with the categories of terms that carry real governance risk:</p>
+
+<div class="term-list">
+  <div class="term-item">
+    <div class="term-name">Data usage rights</div>
+    <div class="term-desc">Can the vendor use your organization's input data (prompts, uploaded documents, user data) to train or improve its own models? Silence or a broad grant here can turn a routine deployment into a data-leakage or confidentiality problem.</div>
+  </div>
+  <div class="term-item">
+    <div class="term-name">Liability allocation</div>
+    <div class="term-desc">If the AI system causes harm &mdash; a discriminatory output, a factual error relied upon, a security incident &mdash; who bears legal and financial responsibility: the vendor, the deploying organization, or both? Vendors frequently try to push liability entirely onto the deployer.</div>
+  </div>
+  <div class="term-item">
+    <div class="term-name">SLA / uptime commitments</div>
+    <div class="term-desc">What availability and performance is contractually guaranteed, and what happens (credits, termination rights) when the vendor misses it? Matters most for any deployment supporting a business-critical or safety-relevant process.</div>
+  </div>
+  <div class="term-item">
+    <div class="term-name">Audit rights</div>
+    <div class="term-desc">Can your organization (or an independent third party) actually inspect the vendor's practices, security posture, or model behavior? Without contractual audit rights, "trust the vendor" is the entire control &mdash; a weak position for anything high-risk.</div>
+  </div>
+  <div class="term-item">
+    <div class="term-name">Termination and data-deletion terms</div>
+    <div class="term-desc">If the relationship ends, is the vendor contractually required to delete your organization's data (and any data derived from it, e.g., fine-tuned model weights)? Missing deletion obligations create a lingering compliance exposure long after the contract ends.</div>
+  </div>
+  <div class="term-item">
+    <div class="term-name">Indemnification</div>
+    <div class="term-desc">Will the vendor defend and cover costs if a third party sues over the AI system's output (e.g., IP infringement from generated content, or harm from a flawed decision)? Indemnification clauses are frequently narrow, capped, or carved out entirely for AI-specific harms &mdash; read them, don't assume.</div>
+  </div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>A classic exam scenario: an organization is racing to deploy a vendor's generative AI tool and the contract is largely the vendor's standard boilerplate. The governance professional's job is to flag it <em>before</em> signature, not after an incident. If a scenario describes a contract silent on data usage rights, silent on audit rights, or with liability entirely disclaimed by the vendor, the correct answer is almost always "flag this and negotiate before deployment," not "proceed, it's standard practice."</p>
+</div>
+
+<h3>Deploying your own model vs. a vendor's model: risks and opportunities</h3>
+<p>The BoK asks you to understand what changes when the organization deploys a model <em>it built itself</em>, compared to licensing one from a third party.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Deploying your own proprietary model</th><th>Deploying a third-party/vendor model</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Increased obligations</strong> &mdash; your organization is responsible for the full lifecycle: design choices, training data provenance, testing rigor, documentation. No one else did that work to fall back on.</td><td>Some obligations are shared with or shifted to the vendor &mdash; e.g., the vendor's own testing, model cards, and security practices become part of your due diligence, not something you generate from scratch.</td></tr>
+<tr><td><strong>Higher potential liability</strong> &mdash; if something goes wrong, there's no vendor contract to point to for indemnification or shared fault; the buck stops with the deploying organization as builder and deployer.</td><td>Liability may be partially allocated to the vendor via contract &mdash; but only to the extent the contract actually says so (see vendor-term review above). A weak contract doesn't meaningfully reduce real-world liability, even if it feels like it should.</td></tr>
+<tr><td><strong>Full control and visibility</strong> &mdash; you can inspect training data, retrain, and adjust the model directly. Opportunity: tighter fit to the use case and faster iteration without vendor gatekeeping.</td><td>Limited visibility into the vendor's training data, architecture, or internal safeguards (especially with closed/proprietary vendor models) &mdash; your assessment relies heavily on what the vendor discloses and what the contract obligates them to reveal.</td></tr>
+<tr><td>Governance program must cover the entire lifecycle in-house (Domain III's design/build/train/test/release activities all apply internally).</td><td>Governance program shifts weight toward vendor due diligence, contract review, and ongoing monitoring of a system you don't fully control.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Neither path is inherently lower-risk &mdash; they're different <em>shapes</em> of risk. Building your own model trades vendor dependency for full ownership of every failure mode, with correspondingly higher liability exposure and no one else to share it with. Licensing a vendor's model trades that ownership for a dependency on disclosures and contract terms you may not fully control &mdash; and a contract with weak liability or audit terms can leave you nearly as exposed as if you'd built it yourself, minus the control that would have let you prevent the problem in the first place.</p>
+</div>
+
+<h2>Putting IV.A and IV.B together</h2>
+<p>A clean way to hold this lesson in memory for exam day: IV.A is the <strong>fit</strong> question &mdash; does this model type, deployment option, and adaptation technique actually match the business use case and its risk profile? IV.B is the <strong>proof</strong> question &mdash; has the impact been assessed, and have the contractual terms been checked, before anyone signs off? A governance professional who can only do one of these is only half-equipped to sit in the deployment-approval meeting.</p>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. A team wants to ground a generative model's answers in the organization's current internal documentation without retraining the model's weights. Which technique are they describing?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Fine-tuning</div>
+  <div class="quiz-opt">Retrieval-augmented generation (RAG)</div>
+  <div class="quiz-opt">Agentic architecture</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. Scenario: A vendor's standard AI-tool contract is silent on whether the vendor can use your organization's submitted prompts to train its own future models, and liability for AI-generated errors is fully disclaimed onto your organization. What should the governance professional do?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Proceed &mdash; silence on data usage is standard in the industry and not worth delaying deployment over</div>
+  <div class="quiz-opt">Proceed, but only document the gap internally for future reference</div>
+  <div class="quiz-opt">Flag the missing data-usage terms and one-sided liability allocation, and negotiate before signing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. Scenario: Your organization is deciding between deploying a model it built in-house versus licensing a comparable model from a vendor. Which statement correctly describes the liability difference?</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt">Deploying your own proprietary model generally carries higher potential liability, since there's no vendor contract to share or allocate responsibility to</div>
+  <div class="quiz-opt">Deploying your own proprietary model always carries lower liability, because you have full control over the system</div>
+  <div class="quiz-opt">Liability is identical either way, since deployment risk depends only on the model's technical performance</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. Which deployment option keeps data processing local to the end-user's own device, typically at the cost of forcing a smaller, more constrained model?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Cloud</div>
+  <div class="quiz-opt">On-premise</div>
+  <div class="quiz-opt">Edge</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. An AI system doesn't just generate text output &mdash; it plans a multi-step sequence and autonomously calls external tools and APIs to accomplish a goal. What is this architecture called?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Classic/discriminative</div>
+  <div class="quiz-opt">Agentic</div>
+  <div class="quiz-opt">Multimodal</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">IAPP AIGP Certification &mdash; Body of Knowledge</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026, Domain IV.A &ndash; IV.B.</p>
+  <p>Not sure whether a scenario is testing IV.A (deployment fit) or IV.B (assessment/contract review)? Ask your AI teacher to walk through the specific facts &mdash; that distinction is exactly what these questions are probing.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! RAG retrieves relevant documents or data at query time and feeds them into the model's context, grounding its answer without changing the model's underlying weights.",
+      "✓ Correct! Silent data-usage terms and fully-disclaimed liability are exactly the kind of vendor-contract red flags a governance professional flags and negotiates before signature, not after deployment.",
+      "✓ Correct! Building your own model means there's no vendor contract to allocate or share liability with — your organization owns the full lifecycle and the full exposure if something goes wrong.",
+      "✓ Correct! Edge deployment runs on the end-user's own device — lowest latency and most data locality, but constrained by that device's limited compute, usually forcing a smaller model.",
+      "✓ Correct! Agentic architectures plan and take multi-step, often autonomous actions via tools and APIs — a qualitatively different (and higher) risk profile than a system that only produces a single output."
+    ],
+    wrong: [
+      "✗ Not quite — fine-tuning changes the model's weights directly, and agentic architectures are about autonomous multi-step actions. Grounding answers in current documents at query time, without retraining, is RAG.",
+      "✗ Not quite — silence on data usage and one-sided liability disclaimers are exactly the terms a governance professional should catch and push back on before deployment, not something to accept as standard or merely log internally.",
+      "✗ Not quite — full control doesn't mean lower liability, and liability isn't purely a technical-performance question. Building in-house means no vendor to share responsibility with, which typically raises potential liability, not lowers it.",
+      "✗ Not quite — cloud offers scale but data leaves local infrastructure, and on-premise keeps infrastructure org-owned but not necessarily on the end-user's device. Edge is the option that runs directly on the user's device.",
+      "✗ Not quite — classic/discriminative models classify or predict, and multimodal describes input/output type (text, image, etc.), not autonomous action-taking. Multi-step planning with autonomous tool use is the agentic pattern."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

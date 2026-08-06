@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>II.D — Global Standards: OECD, NIST AI RMF &amp; ISO 42001/22989/42005</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+.num { font-variant-numeric: tabular-nums; color: var(--accent2); font-weight: 600; }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* NIST AI RMF diagram */
+.rmf-wrap { overflow-x: auto; margin: 22px 0; }
+.rmf-diagram { min-width: 300px; }
+.rmf-govern {
+  background: linear-gradient(90deg, rgba(251,113,133,0.18), rgba(244,114,182,0.18));
+  border: 1px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px;
+  text-align: center;
+}
+.rmf-govern .rmf-name { font-weight: 700; color: var(--accent); letter-spacing: 0.03em; }
+.rmf-govern .rmf-desc { color: var(--muted); font-size: 0.85em; margin-top: 4px; }
+.rmf-cycle { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+.rmf-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.rmf-card .rmf-name { font-weight: 700; color: var(--accent2); margin-bottom: 4px; }
+.rmf-card .rmf-desc { color: var(--muted); font-size: 0.85em; }
+.rmf-arrow { color: var(--muted); font-size: 1.4em; text-align: center; }
+@media (max-width: 600px) {
+  .rmf-cycle { grid-template-columns: 1fr; }
+  .rmf-arrow { transform: rotate(90deg); }
+}
+
+/* ISO trio comparison cards */
+.iso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.iso-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.iso-card .iso-icon { font-size: 1.6em; }
+.iso-card .iso-num { font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.95em; color: var(--muted); }
+.iso-card .iso-title { font-weight: 700; font-size: 1.05em; color: var(--text); }
+.iso-card .iso-oneliner { color: var(--accent2); font-weight: 600; font-size: 0.9em; }
+.iso-card .iso-detail { color: var(--muted); font-size: 0.88em; margin: 0; }
+.iso-card.terms { border-color: rgba(251,191,36,0.4); }
+.iso-card.terms .iso-oneliner { color: var(--yellow); }
+.iso-card.mgmt { border-color: rgba(52,211,153,0.4); }
+.iso-card.mgmt .iso-oneliner { color: var(--green); }
+.iso-card.impact { border-color: rgba(244,114,182,0.4); }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 6 of 12 &middot; II.D</div>
+<h1>Global Standards: OECD, NIST AI RMF &amp; ISO 42001/22989/42005</h1>
+<p class="subtitle">Lessons 4&ndash;5 covered <strong>law</strong> &mdash; rules you must follow, backed by regulators and penalties. This lesson covers <strong>standards</strong> &mdash; voluntary frameworks that tell you <em>how</em> to operationalize governance in practice, and in one case, how to prove it externally.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>This is the smallest sub-domain on the exam &mdash; typically 3&ndash;5 questions &mdash; but it's dense: three ISO standard numbers that look almost identical, plus two other frameworks with their own internal structure. IAPP loves this kind of "which one is which" material for exam questions because it's easy to write a plausible wrong answer. Precision here is worth more per minute of study than almost anywhere else in the BoK.</p>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p><strong>Law vs. standard, in one line:</strong> a law is enforced by a government and carries penalties for non-compliance (the EU AI Act, GDPR). A standard is developed by a body like the OECD, NIST, or ISO and is <em>voluntary</em> &mdash; unless a contract, procurement requirement, or certification scheme makes adopting it a de facto condition of doing business. That's exactly what happens with ISO/IEC 42001: nobody is legally required to certify against it, but customers and regulators increasingly treat certification as evidence of "reasonable" governance.</p>
+</div>
+
+<h2>OECD AI Principles</h2>
+<p>Adopted in 2019, the OECD AI Principles were among the first intergovernmental AI policy frameworks in the world &mdash; adopted by OECD member countries and then endorsed by the G20 the same year. They were updated in <strong>May 2024</strong> to address generative AI and general-purpose AI systems that didn't exist in their current form when the Principles were first written. As of the 2024 update, <strong>47 countries and jurisdictions</strong> adhere to them, including all OECD members, the EU, and multiple non-member states.</p>
+
+<p>The Principles have two parts: <strong>five values-based principles</strong> for trustworthy AI, and <strong>five recommendations for policymakers</strong>. The exam is far more likely to test the five values-based principles by name, so learn those cold.</p>
+
+<h3>The five values-based principles</h3>
+<ul class="tip-list">
+  <li><strong>Inclusive growth, sustainable development and well-being</strong> &mdash; AI should benefit people and the planet, not just efficiency or profit.</li>
+  <li><strong>Human-centred values and fairness</strong> &mdash; AI systems should respect human rights, democratic values, diversity, and include appropriate safeguards (e.g., human intervention where needed).</li>
+  <li><strong>Transparency and explainability</strong> &mdash; provide meaningful information about AI systems so people can understand and challenge outcomes that affect them.</li>
+  <li><strong>Robustness, security and safety</strong> &mdash; AI systems should function appropriately and not pose unreasonable safety risk throughout their lifecycle.</li>
+  <li><strong>Accountability</strong> &mdash; organizations and individuals responsible for AI systems should be accountable for their proper functioning.</li>
+</ul>
+
+<h3>The five recommendations for policymakers</h3>
+<ul class="tip-list">
+  <li>Invest in AI research and development.</li>
+  <li>Foster a digital ecosystem for AI (infrastructure, data, technologies).</li>
+  <li>Shape an enabling policy environment for AI (including experimentation spaces).</li>
+  <li>Build human capacity and prepare for labour-market transformation.</li>
+  <li>Pursue international co-operation for trustworthy AI.</li>
+</ul>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>The 2024 update sharpened focus on <strong>safety, risk management, misinformation/disinformation, information integrity, transparency, and environmental sustainability</strong> &mdash; a direct response to generative AI. It also refined the OECD's <em>definition of an "AI system,"</em> and that updated definition is the one later referenced by other frameworks, including the EU AI Act's own AI system definition (covered in Lesson 5). This is a good example of how these "voluntary" standards quietly shape binding law.</p>
+</div>
+
+<h2>NIST AI Risk Management Framework (AI RMF)</h2>
+<p>The NIST AI RMF 1.0 (published January 2023, US-origin, National Institute of Standards and Technology) is <strong>voluntary guidance</strong> for managing AI risk across the full lifecycle &mdash; design through deployment and retirement. Despite being a US framework with no legal force, it's widely used operationally by organizations outside the US too, because it's detailed, practical, and free.</p>
+
+<p>The Framework is organized around <strong>four core functions</strong>. Three of them (Map, Measure, Manage) form an iterative cycle applied to a specific AI system or use case. The fourth, Govern, is <strong>cross-cutting</strong> &mdash; it isn't a step you finish before moving to the next one, it's the organizational culture and structure that has to be in place underneath all the others.</p>
+
+<div class="rmf-wrap">
+<div class="rmf-diagram">
+  <div class="rmf-govern">
+    <div class="rmf-name">GOVERN</div>
+    <div class="rmf-desc">Cross-cutting foundation: risk-aware culture, policies, accountability structures &mdash; informs and infuses the other three functions rather than preceding them</div>
+  </div>
+  <div class="rmf-cycle">
+    <div class="rmf-card">
+      <div class="rmf-name">MAP</div>
+      <div class="rmf-desc">Establish context: identify the AI system's purpose, use case, and foreseeable impacts &mdash; technical, social, ethical</div>
+    </div>
+    <div class="rmf-arrow">→</div>
+    <div class="rmf-card">
+      <div class="rmf-name">MEASURE</div>
+      <div class="rmf-desc">Analyze, benchmark, and monitor risk using quantitative and qualitative tools</div>
+    </div>
+    <div class="rmf-arrow">→</div>
+    <div class="rmf-card">
+      <div class="rmf-name">MANAGE</div>
+      <div class="rmf-desc">Prioritize and respond to measured risks: allocate resources, plan mitigations, monitor over time</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<p>Each function decomposes into <strong>categories</strong> and <strong>subcategories</strong> &mdash; this is a structural detail worth knowing by name. A <em>category</em> groups related outcomes within a function (for example, under Govern: "policies and procedures are in place to address AI risk"). Each category then breaks into <em>subcategories</em>: specific, more granular actions or outcomes an organization can implement and evidence (for example, "the risk management process and its outcomes are established through transparent policies"). Categories and subcategories aren't a mandatory checklist to complete in order &mdash; they're a menu of outcomes an organization selects from based on its own context and risk tolerance.</p>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>The <strong>AI RMF Playbook</strong> is NIST's companion resource: it maps suggested actions, references, and implementation guidance onto each subcategory. Think of the RMF itself as the "what" (functions → categories → subcategories) and the Playbook as the "how" (concrete actions an organization can take to satisfy each one). If an exam question describes an organization looking for <em>practical implementation suggestions</em> rather than the structural framework itself, that's pointing at the Playbook.</p>
+</div>
+
+<h2>The ISO AI trio: 22989, 42001, 42005</h2>
+<p>These three ISO/IEC standard numbers are close together and easy to blur &mdash; which is exactly why they're a favorite exam trap. Anchor each one to a single word: <strong>vocabulary, system, impact.</strong></p>
+
+<div class="iso-grid">
+  <div class="iso-card terms">
+    <div class="iso-icon">📖</div>
+    <div class="iso-num">ISO/IEC 22989:2022</div>
+    <div class="iso-title">The Vocabulary</div>
+    <div class="iso-oneliner">Defines shared AI terms and concepts</div>
+    <p class="iso-detail">Establishes common terminology &mdash; AI system, model, algorithm, dataset, lifecycle stages, roles &mdash; so other AI standards (and organizations) mean the same thing when they use the same words. Not certifiable; it's a dictionary, not a system to run.</p>
+  </div>
+  <div class="iso-card mgmt">
+    <div class="iso-icon">✅</div>
+    <div class="iso-num">ISO/IEC 42001:2023</div>
+    <div class="iso-title">The Management System</div>
+    <div class="iso-oneliner">The CERTIFIABLE one &mdash; you can be audited against it</div>
+    <p class="iso-detail">Specifies requirements for establishing, implementing, maintaining, and continually improving an AI management system across the full AI lifecycle. Analogous to ISO/IEC 27001 for information security. An organization can pursue formal third-party certification against it.</p>
+  </div>
+  <div class="iso-card impact">
+    <div class="iso-icon">🔍</div>
+    <div class="iso-num">ISO/IEC 42005:2025</div>
+    <div class="iso-title">The Impact Assessment</div>
+    <div class="iso-oneliner">Guidance for conducting AI system impact assessments</div>
+    <p class="iso-detail">Guides organizations through scoping and conducting an AI system impact assessment &mdash; intended purpose, operational context, affected stakeholders, foreseeable misuse &mdash; across the lifecycle from design through post-market monitoring. Guidance, not a certifiable management system.</p>
+  </div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>The exam-trap version of this question reads like: <em>"An organization wants independent certification that its AI governance program meets a recognized standard. Which standard should it pursue?"</em> The wrong-but-tempting answers will dangle 22989 or 42005 because they're also "AI" and also "ISO." Only <strong>42001</strong> is a management-system standard you get audited and certified against. 22989 gives you the words to talk about AI consistently; 42005 gives you a method to assess an AI system's impact &mdash; neither is something an auditor certifies you "passed."</p>
+</div>
+
+<p>A memory hook if the numbers blur under exam pressure: <strong>22989</strong> is the oldest and lowest number &mdash; think "first, we need words" (vocabulary comes before you can build anything). <strong>42001</strong> ends in <code>01</code>, just like its sibling standard <strong>ISO/IEC 27001</strong> for information security &mdash; both are the certifiable management-system standard in their respective families. <strong>42005</strong> is the newest (2025) and exists to answer one question standards alone can't: <em>who does this system affect, and how?</em></p>
+
+<h2>How this sub-domain fits the bigger picture</h2>
+<p>Put law and standards side by side and the throughline from the last two lessons snaps into focus:</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Question</th><th>Answered by</th></tr>
+</thead>
+<tbody>
+<tr><td>What am I legally required to do?</td><td>EU AI Act, existing law applied to AI (Lessons 4&ndash;5)</td></tr>
+<tr><td>What values should trustworthy AI reflect, broadly?</td><td>OECD AI Principles</td></tr>
+<tr><td>How do I operationally manage AI risk day to day?</td><td>NIST AI RMF (Govern / Map / Measure / Manage)</td></tr>
+<tr><td>How do I talk about AI consistently across my org?</td><td>ISO/IEC 22989 (vocabulary)</td></tr>
+<tr><td>How do I build &amp; prove a governance program exists?</td><td>ISO/IEC 42001 (certifiable management system)</td></tr>
+<tr><td>How do I assess a specific system's effect on people?</td><td>ISO/IEC 42005 (impact assessment)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>None of these frameworks replace the law &mdash; complying with ISO 42001 doesn't make you EU AI Act compliant, and following the NIST AI RMF doesn't satisfy a GDPR obligation. What they do is give you defensible, externally-recognized <em>evidence</em> that your governance program is real and operating, which matters enormously in vendor due diligence, regulator conversations, and litigation. That's the practical reason this "voluntary" sub-domain still earns exam questions: governance professionals are expected to know which lever to reach for.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. An organization wants a third party to audit and formally certify that its AI governance program meets a recognized international standard. Which standard applies?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">ISO/IEC 22989</div>
+  <div class="quiz-opt">ISO/IEC 42001</div>
+  <div class="quiz-opt">ISO/IEC 42005</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. Which NIST AI RMF function is described as "cross-cutting" &mdash; underpinning the other three rather than preceding them in sequence?</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt">Govern</div>
+  <div class="quiz-opt">Map</div>
+  <div class="quiz-opt">Measure</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. A team is scoping an assessment of how a new hiring-screening AI system might affect applicants, including foreseeable misuse. Which document guides that process?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">ISO/IEC 22989</div>
+  <div class="quiz-opt">ISO/IEC 42001</div>
+  <div class="quiz-opt">ISO/IEC 42005</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. How many values-based principles make up the core of the OECD AI Principles?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Three</div>
+  <div class="quiz-opt">Five</div>
+  <div class="quiz-opt">Seven</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. Within the NIST AI RMF, what is the relationship between "categories" and "subcategories"?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Categories are legally binding requirements; subcategories are optional extras</div>
+  <div class="quiz-opt">Categories group related outcomes within a function; subcategories are the specific, granular actions or outcomes underneath each category</div>
+  <div class="quiz-opt">Categories only apply to Govern; subcategories only apply to Map, Measure, and Manage</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://oecd.ai/en/ai-principles" target="_blank">OECD.AI &mdash; AI Principles Overview</a> &middot; <a href="https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html" target="_blank">OECD press release, May 2024 update</a> &middot; <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank">NIST AI RMF Core (Govern/Map/Measure/Manage)</a> &middot; <a href="https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook" target="_blank">NIST AI RMF Playbook</a> &middot; <a href="https://www.iso.org/standard/74296.html" target="_blank">ISO/IEC 22989:2022</a> &middot; <a href="https://www.iso.org/standard/42001" target="_blank">ISO/IEC 42001:2023</a> &middot; <a href="https://www.iso.org/standard/42005" target="_blank">ISO/IEC 42005:2025</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026.</p>
+  <p>Confused about where a standard ends and a legal requirement begins? Ask your AI teacher to walk through a scenario &mdash; that's exactly what II.D questions test.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! ISO/IEC 42001 is the AI management system standard — the only one of the three an organization can be audited and formally certified against, much like ISO/IEC 27001 for information security.",
+      "✓ Correct! Govern is cross-cutting — it's the organizational culture, policy, and accountability layer that has to be in place underneath Map, Measure, and Manage, not a step you finish before moving on.",
+      "✓ Correct! ISO/IEC 42005 provides guidance for scoping and conducting AI system impact assessments — exactly this kind of \"who is affected, and how\" analysis.",
+      "✓ Correct! Five values-based principles: inclusive growth/well-being, human-centred values and fairness, transparency and explainability, robustness/security/safety, and accountability.",
+      "✓ Correct! Categories group related outcomes within a function; subcategories break each category into specific, granular actions or outcomes an organization can implement and evidence."
+    ],
+    wrong: [
+      "✗ Not quite — 22989 is the vocabulary standard and 42005 is impact-assessment guidance. Only 42001 is the certifiable management system standard.",
+      "✗ Not quite — Map, Measure, and Manage form the iterative cycle applied to a specific system. Govern is the cross-cutting function that underlies all three.",
+      "✗ Not quite — 22989 defines terminology and 42001 is the certifiable management system. 42005 is specifically the impact-assessment guidance document.",
+      "✗ Not quite — check the list again: it's five (inclusive growth/well-being, human-centred values and fairness, transparency and explainability, robustness/security/safety, accountability), plus five separate recommendations for policymakers.",
+      "✗ Not quite — neither categories nor subcategories are legally binding, and both apply across all four functions, not just one. Categories group outcomes; subcategories are the granular actions beneath them."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

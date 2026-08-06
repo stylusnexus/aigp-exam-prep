@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I.A + I.B — What AI Is &amp; Why It Needs Governance; Roles &amp; Org Expectations</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+}
+.tag-pill {
+  display: inline-block; background: var(--surface2); color: var(--accent);
+  font-size: .8em; font-weight: 700; letter-spacing: .02em;
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+h1 { color: var(--text); font-size: 1.8em; margin: 0 0 6px; line-height: 1.3; }
+.subtitle { color: var(--muted); margin: 0 0 32px; font-size: 1.05em; }
+h2 { color: var(--accent); margin-top: 2.4em; font-size: 1.3em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { color: var(--accent2); font-size: 1.05em; margin-top: 1.6em; }
+p { margin: 0.9em 0; }
+strong { color: var(--text); }
+em { color: var(--muted); }
+code { font-family: 'Consolas', 'JetBrains Mono', monospace; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: .9em; color: var(--accent2); }
+
+.callout { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+.callout.pitfall { border-color: var(--red); }
+.callout.why { border-color: var(--yellow); }
+.callout-label { font-size: .75em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: .95em; }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--surface2); color: var(--text); }
+td { color: var(--text); }
+.table-wrap { overflow-x: auto; }
+
+/* Responsible-AI principle grid */
+.principles-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px; margin: 20px 0;
+}
+.principle-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+}
+.principle-card .icon { font-size: 1.6em; margin-bottom: 6px; display: block; }
+.principle-card h4 { margin: 0 0 6px; color: var(--accent2); font-size: 1em; }
+.principle-card p { font-size: .88em; margin: 0; color: var(--muted); }
+
+/* Roles flow diagram */
+.flow-wrap { overflow-x: auto; margin: 24px 0; padding-bottom: 4px; }
+.flow { display: flex; align-items: stretch; gap: 0; min-width: 640px; }
+.flow-box {
+  flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; text-align: center; min-width: 140px;
+}
+.flow-box .role-name { color: var(--accent); font-weight: 700; font-size: 1em; margin-bottom: 4px; }
+.flow-box .role-desc { color: var(--muted); font-size: .82em; }
+.flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--accent2); font-size: 1.4em; padding: 0 8px; flex: 0 0 auto; }
+
+.example-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
+.example-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.example-card h4 { margin: 0 0 8px; color: var(--accent2); font-size: .95em; }
+.example-card .role-tag { display: inline-block; background: var(--surface2); color: var(--accent); font-size: .78em; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin: 2px 4px 2px 0; }
+.example-card p { font-size: .88em; margin: 6px 0 0; color: var(--muted); }
+
+@media (max-width: 600px) {
+  body { padding: 32px 16px 60px; }
+  .principles-grid, .example-cards { grid-template-columns: 1fr; }
+}
+
+.quiz { margin-top: 2.5em; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+
+footer { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 20px; color: var(--muted); font-size: .9em; }
+footer a { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<span class="tag-pill">Lesson 2 / 12</span>
+<h1>I.A + I.B — What AI Is &amp; Why It Needs Governance; Roles &amp; Org Expectations</h1>
+<p class="subtitle">Domain I is worth roughly 9-13 exam questions between these two competencies. This lesson builds the vocabulary and role model everything later in the course depends on.</p>
+
+<h2>I.A — What AI is, and why it needs governance</h2>
+
+<h3>Definitions you must have cold</h3>
+<p>The exam tests these at the "remember/understand" level — precise recall, not vibes. Get the boundaries between them exact.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td><strong>Artificial intelligence (AI)</strong></td><td>The broad field, and any system, that performs tasks normally associated with human intelligence — perception, reasoning, decision-making, language generation.</td></tr>
+<tr><td><strong>Machine learning (ML)</strong></td><td>A subset of AI where the system learns patterns from data rather than following explicit, human-written rules for every case.</td></tr>
+<tr><td><strong>Deep learning</strong></td><td>A subset of ML using multi-layered neural networks; especially strong on unstructured data like images, audio, and text.</td></tr>
+<tr><td><strong>Generative AI</strong></td><td>Models that produce new content — text, images, audio, code — rather than only classifying or predicting from fixed categories.</td></tr>
+<tr><td><strong>Foundation model</strong></td><td>A large model trained on broad data at scale, then adapted (via fine-tuning or prompting) to many downstream tasks. GPT-, Claude-, and Gemini-class models are foundation models.</td></tr>
+<tr><td><strong>Narrow (weak) AI</strong></td><td>Performs a specific, defined task well. Every AI system in production today — including the most capable generative models — is narrow AI.</td></tr>
+<tr><td><strong>General AI (AGI)</strong></td><td>Hypothetical human-level, cross-domain intelligence. Does not exist today. A system being "very capable" does not make it AGI — this is a common exam distractor.</td></tr>
+<tr><td><strong>Rule-based / symbolic AI</strong></td><td>Follows explicit if-then logic written by humans. Deterministic: same input always produces the same output.</td></tr>
+</table>
+</div>
+
+<div class="callout">
+  <div class="callout-label">Key insight</div>
+  The exam loves the <strong>narrow vs. general</strong> and <strong>rule-based vs. statistical</strong> distinctions because they're precise and easy to test. If a question describes a system that is very good at one bounded task, it is narrow AI — full stop, regardless of how impressive the output sounds.
+</div>
+
+<h3>Types of risks and harms</h3>
+<p>The BoK groups AI risk into a few recurring categories. Learn the category names — scenario questions will describe a situation and ask you to classify it.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Risk type</th><th>What it means</th><th>Example</th></tr>
+<tr><td><strong>Misalignment with objectives</strong></td><td>The system optimizes the metric it was actually given, which diverges from the outcome its owners intended.</td><td>A recommendation engine optimized purely for "time on platform" starts surfacing increasingly extreme content — because that keeps people watching, not because anyone wanted that outcome.</td></tr>
+<tr><td><strong>Ethics and bias risk</strong></td><td>Training data or design choices reproduce historical inequities in the system's outputs.</td><td>A resume-screening tool trained on a decade of hires from a male-dominated team learns to downrank resumes containing phrases like "women's chess club captain."</td></tr>
+<tr><td><strong>Complexity and scalability risk</strong></td><td>A flaw that would be limited in scope if a single human made the same mistake gets replicated instantly across every decision the system touches.</td><td>One miscalibrated underwriting rule, if applied by one loan officer, affects that officer's daily caseload. Automated, it re-applies identically to every application in the pipeline the moment it ships.</td></tr>
+</table>
+</div>
+
+<p>These risks land at four different levels, and the exam expects you to place a scenario at the right one:</p>
+<div class="table-wrap">
+<table>
+<tr><th>Level</th><th>Example harm</th></tr>
+<tr><td><strong>Individual</strong></td><td>One applicant is unfairly denied a loan or a job.</td></tr>
+<tr><td><strong>Group</strong></td><td>A demographic group is systematically disadvantaged across many decisions.</td></tr>
+<tr><td><strong>Organizational</strong></td><td>The company absorbs reputational damage, regulatory fines, or litigation exposure.</td></tr>
+<tr><td><strong>Societal</strong></td><td>Erosion of institutional trust, labor displacement, or concentration of power in a few AI providers.</td></tr>
+</table>
+</div>
+
+<h3>What makes AI uniquely hard to govern</h3>
+<p>Traditional software governance assumes you can read the code and predict what it does. AI breaks several of those assumptions at once — which is exactly why it needs a governance approach built for it, not a repurposed IT-change-control checklist.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Characteristic</th><th>Why it matters for governance</th></tr>
+<tr><td><strong>Complexity</strong></td><td>Many interacting components and training steps make it impractical to test every possible path before release.</td></tr>
+<tr><td><strong>Opacity</strong> ("black box")</td><td>Even the system's own creators often cannot fully explain why one specific output was produced.</td></tr>
+<tr><td><strong>Autonomy</strong></td><td>Agentic systems can take multi-step actions with less human review at each step than a traditional workflow.</td></tr>
+<tr><td><strong>Speed and scale</strong></td><td>The same flawed logic applies instantly to millions of decisions — there's no natural friction to catch a bad pattern before it spreads.</td></tr>
+<tr><td><strong>Potential for harm or misuse</strong></td><td>Dual-use by nature: the same capability that drafts a helpful email can draft a convincing phishing message.</td></tr>
+<tr><td><strong>Data dependency</strong></td><td>Output quality and fairness are only as good as the data the system learned from — garbage in, garbage out, at scale.</td></tr>
+<tr><td><strong>Probabilistic vs. deterministic outputs</strong></td><td>The same input can produce different outputs on different runs. "Correct" becomes a statistical likelihood, not a single verifiable answer — this breaks traditional QA assumptions.</td></tr>
+</table>
+</div>
+
+<h3>Responsible AI principles</h3>
+<p>These six principles recur across every major framework you'll meet later in the course (OECD, NIST AI RMF, ISO 42001). Learn them here once, cleanly, and you'll recognize them everywhere in domain II.</p>
+
+<div class="principles-grid">
+  <div class="principle-card">
+    <span class="icon">⚖️</span>
+    <h4>Fairness</h4>
+    <p>Outcomes are equitable across groups; unwanted bias is identified and mitigated.</p>
+  </div>
+  <div class="principle-card">
+    <span class="icon">🛡️</span>
+    <h4>Safety &amp; reliability</h4>
+    <p>The system performs consistently as intended and degrades gracefully rather than failing dangerously.</p>
+  </div>
+  <div class="principle-card">
+    <span class="icon">🔒</span>
+    <h4>Privacy &amp; security</h4>
+    <p>Personal data used or generated by the system is protected, and the system resists attacks like data poisoning or prompt injection.</p>
+  </div>
+  <div class="principle-card">
+    <span class="icon">🔍</span>
+    <h4>Transparency &amp; explainability</h4>
+    <p>Transparency: people know AI is in use. Explainability: someone can explain why a specific output occurred. Different things — don't conflate them.</p>
+  </div>
+  <div class="principle-card">
+    <span class="icon">📋</span>
+    <h4>Accountability</h4>
+    <p>A specific person or function is answerable for the system's behavior, with a real path to redress when it goes wrong.</p>
+  </div>
+  <div class="principle-card">
+    <span class="icon">🧑‍🤝‍🧑</span>
+    <h4>Human-centricity</h4>
+    <p>AI serves human wellbeing and autonomy — not the reverse — with human oversight scaled to the level of risk.</p>
+  </div>
+</div>
+
+<div class="callout why">
+  <div class="callout-label">Why this matters</div>
+  Transparency and explainability get tested as a pair constantly. A company can be fully transparent ("yes, an AI screened your application") while still failing explainability (nobody can say <em>why</em> it rejected you). Both are required for the human-centricity principle to mean anything in practice.
+</div>
+
+<h2>I.B — Roles and organizational expectations</h2>
+
+<h3>Who's actually on the hook</h3>
+<p>AI governance is not a single job title's problem. A working program spreads responsibility across roles that rarely report to each other:</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Stakeholder</th><th>Governance responsibility</th></tr>
+<tr><td><strong>Board of directors</strong></td><td>Sets risk appetite and holds ultimate accountability for AI strategy and oversight.</td></tr>
+<tr><td><strong>Executive sponsor</strong> (CEO / CAIO / CTO)</td><td>Owns strategy, funds the program, and gives it enough authority to say no to a launch.</td></tr>
+<tr><td><strong>AI governance committee</strong></td><td>Cross-functional body that coordinates decisions across legal, privacy, security, and the business.</td></tr>
+<tr><td><strong>Legal &amp; compliance</strong></td><td>Maps applicable regulation, reviews contracts, assesses liability exposure.</td></tr>
+<tr><td><strong>Privacy office</strong></td><td>Runs data protection impact assessments and vets personal-data use.</td></tr>
+<tr><td><strong>Data science / ML engineering</strong></td><td>Builds and documents the system, implements technical controls, runs testing.</td></tr>
+<tr><td><strong>Risk management / internal audit</strong></td><td>Independently verifies controls are real, not just documented.</td></tr>
+<tr><td><strong>Procurement</strong></td><td>Assesses AI risk in vendors before a contract is signed, not after.</td></tr>
+<tr><td><strong>HR</strong></td><td>Manages workforce-impact questions and rolls out organization-wide training.</td></tr>
+<tr><td><strong>Frontline / business-unit users</strong></td><td>First line of defense — closest to spotting when a system's real-world behavior drifts from what was approved.</td></tr>
+</table>
+</div>
+
+<h3>Why cross-functional collaboration is non-negotiable</h3>
+<p>No single function sees the whole picture. Legal spots a regulatory gap engineering never knew existed; engineering flags that what legal is asking for is technically infeasible without a redesign; a frontline user notices the model behaves oddly for a customer segment nobody thought to test. Cross-functional structure exists for two concrete reasons the BoK names directly:</p>
+<ul>
+<li><strong>Efficacy</strong> — problems get caught before launch instead of after a complaint or a regulator's letter.</li>
+<li><strong>Diversity of expertise and perspective</strong> — a single-discipline team has blind spots; different functions catch different failure modes.</li>
+</ul>
+
+<h3>Training and awareness — tiered, not one-size</h3>
+<p>A training program covers terminology, strategy, and governance procedure — but the content has to match the audience:</p>
+<ul>
+<li><strong>Executives</strong> need strategy and risk-appetite framing: what's the exposure, what's the upside, what decisions land on their desk.</li>
+<li><strong>Engineers and data scientists</strong> need the technical controls: documentation standards, testing requirements, model-card expectations.</li>
+<li><strong>Frontline staff</strong> need practical guardrails: what's appropriate to do with an AI tool, and — critically — what to escalate and to whom.</li>
+</ul>
+<p>Because the field moves fast, this has to be a recurring cadence tied to onboarding and periodic refreshers, not a single kickoff deck.</p>
+
+<h3>Governance is proportional, not uniform</h3>
+<p>The same governance program should not be copy-pasted onto every organization. It scales with:</p>
+<div class="table-wrap">
+<table>
+<tr><th>Factor</th><th>How it changes the program</th></tr>
+<tr><td><strong>Company size</strong></td><td>A startup embeds lightweight review into an existing process; a multinational needs a dedicated governance function and formal committees.</td></tr>
+<tr><td><strong>Maturity</strong></td><td>Early-stage pilots can run on informal review; an org running hundreds of systems needs a formal inventory and risk-tiering.</td></tr>
+<tr><td><strong>Industry</strong></td><td>Healthcare and finance carry regulatory weight that a low-stakes internal marketing tool doesn't.</td></tr>
+<tr><td><strong>Products and services</strong></td><td>A public-facing consumer product carries more exposure than a purely internal tool used by trained staff.</td></tr>
+<tr><td><strong>Objectives and risk tolerance</strong></td><td>A risk-averse organization sets a lower approval threshold than an innovation-forward one — deliberately.</td></tr>
+</table>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-label">Pitfall</div>
+  "We're too small to need formal AI governance" and "we're internal-only so it doesn't count" are both exam traps. Proportionality means the <em>rigor</em> of the program scales — it does not mean small or internal-only systems are exempt from governance altogether.
+</div>
+
+<h3>Developer, provider, deployer, user — task labels, not job titles</h3>
+<p>This is the single most commonly mis-tested concept in this domain. IAPP is explicit: these four terms describe <strong>what an organization is doing with a specific AI system</strong>, not a fixed identity the organization carries everywhere. Many organizations do more than one of these — sometimes all four — depending on which system you're asking about.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Role</th><th>What it means</th></tr>
+<tr><td><strong>Developer</strong></td><td>Designs, builds, or trains the AI system — writes and trains the model or engineers the algorithm.</td></tr>
+<tr><td><strong>Provider</strong></td><td>Makes the system available to others, under its own name or brand, and takes on market-facing responsibility for it — whether it built the system itself or substantially customized someone else's.</td></tr>
+<tr><td><strong>Deployer</strong></td><td>Puts the system into operational use within its own context — configures it, feeds it live inputs, and acts on its outputs.</td></tr>
+<tr><td><strong>User</strong></td><td>Directly interacts with the system's interface, or is affected by its output — an employee, a customer, or a member of the public.</td></tr>
+</table>
+</div>
+
+<div class="flow-wrap">
+  <div class="flow">
+    <div class="flow-box">
+      <div class="role-name">Developer</div>
+      <div class="role-desc">Builds / trains the system</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">
+      <div class="role-name">Provider</div>
+      <div class="role-desc">Offers it to others under its own name</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">
+      <div class="role-name">Deployer</div>
+      <div class="role-desc">Puts it into operational use</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">
+      <div class="role-name">User</div>
+      <div class="role-desc">Interacts with it / is affected by it</div>
+    </div>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">Key insight</div>
+  Read the arrows above as a value chain a single AI system passes through — <strong>not</strong> as four different companies. The same company routinely appears at more than one box for the same system, and can appear at completely different boxes for two different systems it runs at the same time.
+</div>
+
+<h3>Applied: one company, two systems, different roles</h3>
+<p>Consider a mid-size financial services firm running two AI systems at once:</p>
+
+<div class="example-cards">
+  <div class="example-card">
+    <h4>System A — in-house fraud model</h4>
+    <span class="role-tag">Developer</span><span class="role-tag">Deployer</span>
+    <p>Built entirely in-house on the firm's own transaction data, used only internally by its own fraud team. The firm designed it (developer) and operates it for its own decisions (deployer). It was never placed on the market for anyone else, so no separate provider relationship exists here.</p>
+  </div>
+  <div class="example-card">
+    <h4>System B — fine-tuned support chatbot</h4>
+    <span class="role-tag">Deployer of base model</span><span class="role-tag">Provider of the product</span>
+    <p>The firm fine-tunes a third-party foundation model and sells the resulting chatbot to other businesses. It didn't develop the base model — that vendor did — but by customizing it and offering it onward under its own name, the firm takes on provider obligations for what it ships. Its business customers become deployers; their end users become users.</p>
+  </div>
+</div>
+
+<p>Same company, same week, two completely different role assignments — because the roles attach to the system, not the org chart.</p>
+
+<div class="callout why">
+  <div class="callout-label">Why this matters</div>
+  Domain II builds directly on this. When you get to the EU AI Act's risk tiers, obligations are assigned by role — providers carry different documentation duties than deployers. If you can't correctly identify which role your organization holds for a given system, you can't correctly identify which legal obligations apply to it.
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<p class="quiz-q">1. Which characteristic of AI most directly explains why the same input can produce a different output on two separate runs of the same model?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt" data-why="Opacity is about not being able to explain why a specific output occurred, not about run-to-run variation.">Opacity — the system is a "black box"</div>
+  <div class="quiz-opt" data-why="Correct. Probabilistic systems produce outputs as statistical likelihoods rather than a single fixed answer, so identical inputs can yield different outputs across runs — unlike deterministic, rule-based software.">Probabilistic vs. deterministic outputs</div>
+  <div class="quiz-opt" data-why="Data dependency is about output quality reflecting training data quality, not about run-to-run variation on the same input.">Data dependency</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">2. A rejected job applicant asks why an AI screening tool rejected them, and the company can point to the specific factors that drove the decision. Which principle is this fulfilling?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt" data-why="Fairness is about equitable outcomes across groups — this scenario is about being able to explain one specific decision, not about group-level equity.">Fairness</div>
+  <div class="quiz-opt" data-why="Privacy and security is about protecting data and resisting attacks — not about explaining a decision's reasoning.">Privacy and security</div>
+  <div class="quiz-opt" data-why="Correct. Being able to explain why a specific output occurred is explainability — distinct from transparency, which is just disclosing that AI is in use at all.">Transparency and explainability (specifically explainability)</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">3. A recommendation system is optimized purely to maximize "time on platform." Over time it starts surfacing increasingly extreme, polarizing content because that keeps people watching longest — even though no one intended that outcome. This is best classified as:</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt" data-why="Correct. The system is faithfully optimizing the metric it was given, which has diverged from the actual intended goal — the textbook definition of misalignment with objectives.">Misalignment with objectives</div>
+  <div class="quiz-opt" data-why="Data dependency is about output quality reflecting training data — this scenario is about a metric diverging from intent, not about data quality.">Data dependency risk</div>
+  <div class="quiz-opt" data-why="Complexity/scalability risk is about a flaw replicating at machine scale — this scenario is specifically about the wrong metric being optimized, which is misalignment.">Complexity and scalability risk</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">4. A company builds a fraud-detection model in-house and uses it only internally to flag suspicious transactions for its own team. It separately fine-tunes a third-party foundation model into a support chatbot it sells to other businesses. Which statement is most accurate?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt" data-why="This is the exact trap the lesson warns about — developer/provider/deployer are task labels tied to a specific system, not a single company-wide identity.">The company must pick one role — developer or deployer — and apply it company-wide across every AI system it touches</div>
+  <div class="quiz-opt" data-why="Correct. For the fraud model, the company is developer and deployer. For the chatbot, it's a deployer of the underlying foundation model but a provider of the customized product it sells onward — the role attaches to the system, not to the company as a whole.">For the fraud model it's developer and deployer; for the chatbot it's a deployer of the base model but a provider of the product it sells onward</div>
+  <div class="quiz-opt" data-why="Fine-tuning and offering a customized product to other businesses is exactly the kind of activity that creates provider-level responsibility — it doesn't erase governance obligations.">Because it only fine-tuned rather than built the chatbot from scratch, the company holds no governance responsibility for that system</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">5. A five-person startup piloting one internal AI writing tool and a 40,000-employee bank running 300 AI systems are told to adopt the identical governance program, word for word. What's wrong with this advice?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt" data-why="Identical programs are exactly what proportionality argues against — the lesson is explicit that rigor should scale, not stay fixed.">Nothing is wrong — governance programs should always be identical regardless of organization</div>
+  <div class="quiz-opt" data-why="Correct. Governance should be proportionate to size, maturity, industry, product exposure, and risk tolerance. A one-size-fits-all program either overburdens the startup or leaves dangerous gaps for the bank.">Governance should scale with size, maturity, industry, and risk tolerance — a single fixed program either overburdens the startup or under-covers the bank</div>
+  <div class="quiz-opt" data-why="Headquarters jurisdiction affects which laws apply, but it isn't the reason a startup and a 300-system bank need different levels of governance rigor.">Governance programs only need to differ based on the company's headquarters country</div>
+</div>
+<div class="quiz-feedback"></div>
+
+</div>
+
+<footer>
+  Grounded in the official IAPP AIGP Body of Knowledge v2.1 (effective 2 Feb 2026), competencies I.A and I.B. See the <a href="https://iapp.org/certify/aigp" target="_blank">IAPP AIGP certification page</a> and the <a href="https://oecd.ai/en/ai-principles" target="_blank">OECD AI Principles overview</a> for the source frameworks referenced in the responsible-AI principles grid.<br>
+  Next: Lesson 3 — I.C: Building a Governance Program: Policies Across the AI Lifecycle.<br>
+  Have a question about this lesson? Ask your AI teacher anytime.
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = "✓ " + opt.dataset.why;
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = "✗ " + opt.dataset.why;
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

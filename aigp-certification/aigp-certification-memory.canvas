@@ -1,0 +1,554 @@
+{
+  "nodes": [
+    {
+      "id": "course-title",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 194,
+      "text": "## AIGP Exam Prep: AI Governance Professional\nExam prep for ONE specific test: IAPP's AIGP certification — 100 MC questions, 4 domains, 13 sub-domains, BoK v2.1. Not general AI-governance fluency — this exam's shape, weighting, and traps."
+    },
+    {
+      "id": "orientation",
+      "type": "text",
+      "x": 0,
+      "y": 244,
+      "width": 460,
+      "height": 224,
+      "text": "## L1 — Orientation\n165 min, 100 Q (85 scored / 15 unscored pilot — treat ALL as scored). Domains III+IV = ~half the exam; don't over-invest in Domain I comfort. ~30% scenario-based — tests Apply/Analyze, not just Remember."
+    },
+    {
+      "id": "domain-I-header",
+      "type": "text",
+      "x": 0,
+      "y": 518,
+      "width": 480,
+      "height": 164,
+      "text": "## Domain I — Foundations of AI Governance\n16–20 questions. What AI is, roles, building a governance program. Comfortable — but worth barely a fifth of the exam."
+    },
+    {
+      "id": "domain-II-header",
+      "type": "text",
+      "x": 0,
+      "y": 2952,
+      "width": 480,
+      "height": 150,
+      "text": "## Domain II — Laws, Standards & Frameworks\n19–23 questions. Existing law meets AI, AI-specific law (EU AI Act), global standards (OECD/NIST/ISO)."
+    },
+    {
+      "id": "domain-III-header",
+      "type": "text",
+      "x": 0,
+      "y": 6116,
+      "width": 480,
+      "height": 164,
+      "text": "## Domain III — Governing AI Development\n21–25 questions. Design/build → data/training/testing → release/monitoring. LARGEST domain on the exam."
+    },
+    {
+      "id": "domain-IV-header",
+      "type": "text",
+      "x": 0,
+      "y": 9538,
+      "width": 480,
+      "height": 150,
+      "text": "## Domain IV — Governing AI Deployment & Use\n21–25 questions. Deployment decisions, vendor/impact assessment, ongoing governance once the system is live."
+    },
+    {
+      "id": "capstone",
+      "type": "text",
+      "x": 0,
+      "y": 11988,
+      "width": 460,
+      "height": 164,
+      "text": "## L12 — Capstone\nScenario practice across all 13 sub-domains. ~30% of real questions are scenario-based — practice reaching across sub-domains in one item, not isolated recall."
+    },
+    {
+      "id": "l2-core",
+      "type": "text",
+      "x": 0,
+      "y": 942,
+      "width": 320,
+      "height": 164,
+      "text": "## I.A+I.B core\nDeveloper / provider / deployer / user = ROLES a system plays, not job titles. Same org, same week, different roles per system."
+    },
+    {
+      "id": "l2-trap",
+      "type": "text",
+      "x": 0,
+      "y": 1156,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: task, not identity\nThe SAME company can be provider on System B and deployer on System A — simultaneously. Never assume one fixed role per org."
+    },
+    {
+      "id": "l2-file",
+      "type": "file",
+      "x": 0,
+      "y": 1370,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html"
+    },
+    {
+      "id": "l2-assoc",
+      "type": "text",
+      "x": 0,
+      "y": 1600,
+      "width": 320,
+      "height": 164,
+      "text": "## → forward to II.C\nDomain II assigns EU AI Act obligations BY these same roles (provider/deployer/importer/distributor). Misjudge the role here, misjudge the tier obligations there."
+    },
+    {
+      "id": "grp-l2",
+      "type": "group",
+      "x": -60,
+      "y": 882,
+      "width": 440,
+      "height": 942,
+      "label": "L2 · I.A + I.B — Foundations & Roles"
+    },
+    {
+      "id": "l3-core",
+      "type": "text",
+      "x": 0,
+      "y": 2084,
+      "width": 320,
+      "height": 164,
+      "text": "## I.C core\n9-stage AI lifecycle: use case → risk → ethics → data → build → test → deploy → document → incident. Risk & documentation run continuously, not once."
+    },
+    {
+      "id": "l3-trap",
+      "type": "text",
+      "x": 0,
+      "y": 2298,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: not a blank page\nMost orgs already have privacy/security/data-governance/IP policies. The job is EVALUATE & UPDATE for AI-specific gaps, not write new ones from scratch."
+    },
+    {
+      "id": "l3-file",
+      "type": "file",
+      "x": 0,
+      "y": 2512,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748002-lifecycle-policies.html"
+    },
+    {
+      "id": "grp-l3",
+      "type": "group",
+      "x": -60,
+      "y": 2024,
+      "width": 440,
+      "height": 728,
+      "label": "L3 · I.C — Lifecycle Policy"
+    },
+    {
+      "id": "l4-core",
+      "type": "text",
+      "x": 0,
+      "y": 3362,
+      "width": 320,
+      "height": 194,
+      "text": "## II.A+II.B core\nAI didn't create new legal obligations — it made old ones (privacy, IP, nondiscrimination, consumer protection, product liability) harder to see, easier to violate at scale."
+    },
+    {
+      "id": "l4-trap",
+      "type": "text",
+      "x": 0,
+      "y": 3606,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: intent isn't required\nA resume screener that ranks women lower — with no coded rule about gender — is still disparate-impact discrimination under EXISTING law."
+    },
+    {
+      "id": "l4-file",
+      "type": "file",
+      "x": 0,
+      "y": 3820,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748003-existing-law-and-ai.html"
+    },
+    {
+      "id": "grp-l4",
+      "type": "group",
+      "x": -60,
+      "y": 3302,
+      "width": 440,
+      "height": 758,
+      "label": "L4 · II.A + II.B — Existing Law Applied to AI"
+    },
+    {
+      "id": "l5-core",
+      "type": "text",
+      "x": 0,
+      "y": 4320,
+      "width": 320,
+      "height": 164,
+      "text": "## II.C core — DENSEST sub-domain\n6–8 Q alone. EU AI Act: 4 risk tiers by USE CONTEXT, not underlying tech — Prohibited / High-risk / Limited-risk / Minimal-risk."
+    },
+    {
+      "id": "l5-trap",
+      "type": "text",
+      "x": 0,
+      "y": 4534,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: high-risk ≠ prohibited\nA resume-screening AI is high-risk (compliance-heavy but LEGAL), not banned. Confusing the two flips half the scenario answers in this domain."
+    },
+    {
+      "id": "l5-file",
+      "type": "file",
+      "x": 0,
+      "y": 4748,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    {
+      "id": "grp-l5",
+      "type": "group",
+      "x": -60,
+      "y": 4260,
+      "width": 440,
+      "height": 728,
+      "label": "L5 · II.C — EU AI Act Risk Tiers (densest sub-domain, 6–8 Q)"
+    },
+    {
+      "id": "l6-core",
+      "type": "text",
+      "x": 0,
+      "y": 5248,
+      "width": 320,
+      "height": 164,
+      "text": "## II.D core\nStandards ≠ law: voluntary (OECD, NIST AI RMF, ISO) — until a contract or certification scheme makes adoption de facto mandatory."
+    },
+    {
+      "id": "l6-trap",
+      "type": "text",
+      "x": 0,
+      "y": 5462,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: the ISO trio\n22989 / 42001 / 42005 look alike — anchor each to ONE word: 22989 = Vocabulary, 42001 = (certifiable) Management System, 42005 = Impact assessment."
+    },
+    {
+      "id": "l6-file",
+      "type": "file",
+      "x": 0,
+      "y": 5676,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748005-global-standards.html"
+    },
+    {
+      "id": "grp-l6",
+      "type": "group",
+      "x": -60,
+      "y": 5188,
+      "width": 440,
+      "height": 728,
+      "label": "L6 · II.D — Global Standards"
+    },
+    {
+      "id": "l7-core",
+      "type": "text",
+      "x": 0,
+      "y": 6540,
+      "width": 320,
+      "height": 164,
+      "text": "## III.A core\nDesign & build governance, 5 moves: define use case → impact assessment → apply policy → manage risk → document. Roughly in that order."
+    },
+    {
+      "id": "l7-trap",
+      "type": "text",
+      "x": 0,
+      "y": 6754,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: shifting purpose\nA system whose PURPOSE keeps shifting after build has started is the tell for skipping step 1 (define business context/use case) — not a step 3 or 4 problem."
+    },
+    {
+      "id": "l7-file",
+      "type": "file",
+      "x": 0,
+      "y": 6968,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    {
+      "id": "grp-l7",
+      "type": "group",
+      "x": -60,
+      "y": 6480,
+      "width": 440,
+      "height": 728,
+      "label": "L7 · III.A — Governing Design & Build"
+    },
+    {
+      "id": "l8-core",
+      "type": "text",
+      "x": 0,
+      "y": 7468,
+      "width": 320,
+      "height": 164,
+      "text": "## III.B core\nBefore training: rights to the data (lawful basis, not \"found online\"), then quality/quantity/integrity/fit-for-purpose, then lineage & provenance."
+    },
+    {
+      "id": "l8-trap",
+      "type": "text",
+      "x": 0,
+      "y": 7682,
+      "width": 320,
+      "height": 194,
+      "text": "## Exam trap: quality vs fit-for-purpose\nClean, accurate, untampered data from the WRONG population is a fit-for-purpose failure, not a quality failure. Quality asks \"correct?\"; fit-for-purpose asks \"correct for THIS job?\""
+    },
+    {
+      "id": "l8-file",
+      "type": "file",
+      "x": 0,
+      "y": 7926,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    {
+      "id": "grp-l8",
+      "type": "group",
+      "x": -60,
+      "y": 7408,
+      "width": 440,
+      "height": 758,
+      "label": "L8 · III.B — Data, Training & Testing"
+    },
+    {
+      "id": "l9-core",
+      "type": "text",
+      "x": 0,
+      "y": 8426,
+      "width": 320,
+      "height": 164,
+      "text": "## III.C core — LARGEST sub-domain\n8–10 Q. Model card + conformity assessment gate release; continuous monitoring + a maintenance schedule keep it safe after."
+    },
+    {
+      "id": "l9-trap",
+      "type": "text",
+      "x": 0,
+      "y": 8640,
+      "width": 320,
+      "height": 194,
+      "text": "## Exam trap: 4 checks, don't blur\nThreat modeling = the map (before build). Red teaming = the raid (attacks the live system). Security testing = the toolkit (scanners). Audit = checked homework (vs a standard)."
+    },
+    {
+      "id": "l9-file",
+      "type": "file",
+      "x": 0,
+      "y": 8884,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    {
+      "id": "l9-assoc",
+      "type": "text",
+      "x": 0,
+      "y": 9114,
+      "width": 320,
+      "height": 164,
+      "text": "## → echoes in IV.C\nModel drift: the WORLD changes, the model's assumptions go stale. Data drift: the INPUTS change, the relationship stays the same. Both reappear as monitoring triggers in IV.C."
+    },
+    {
+      "id": "grp-l9",
+      "type": "group",
+      "x": -60,
+      "y": 8366,
+      "width": 440,
+      "height": 972,
+      "label": "L9 · III.C — Release, Monitoring & Maintenance (largest sub-domain, 8–10 Q)"
+    },
+    {
+      "id": "l10-core",
+      "type": "text",
+      "x": 0,
+      "y": 9948,
+      "width": 320,
+      "height": 194,
+      "text": "## IV.A+IV.B core\nDomain III asks \"can we build it\"; Domain IV asks \"should we deploy it, here, now, under these terms.\" 4 model-type axes + 3 deployment locations (cloud/on-prem/edge)."
+    },
+    {
+      "id": "l10-trap",
+      "type": "text",
+      "x": 0,
+      "y": 10192,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: clean model card ≠ approve\nIf the USE CASE is wrong (no fallback, untrained staff, no real AI need), the right answer is pause / scope down — not ship it because the model tested clean."
+    },
+    {
+      "id": "l10-file",
+      "type": "file",
+      "x": 0,
+      "y": 10406,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    {
+      "id": "grp-l10",
+      "type": "group",
+      "x": -60,
+      "y": 9888,
+      "width": 440,
+      "height": 758,
+      "label": "L10 · IV.A + IV.B — Deployment Decisions & Vendor Assessment"
+    },
+    {
+      "id": "l11-core",
+      "type": "text",
+      "x": 0,
+      "y": 10906,
+      "width": 320,
+      "height": 164,
+      "text": "## IV.C core — 9–11 Q\nBiggest sub-domain in Domain IV. Governance doesn't stop at launch: data governance, risk management, issue management, user training, on a LIVE system."
+    },
+    {
+      "id": "l11-trap",
+      "type": "text",
+      "x": 0,
+      "y": 11120,
+      "width": 320,
+      "height": 164,
+      "text": "## Exam trap: deactivate vs localize\nDeactivate = full shutdown everywhere. Localize = scoped restriction (one region/feature) — system keeps running elsewhere. A regional feature ban is localization, not deactivation."
+    },
+    {
+      "id": "l11-file",
+      "type": "file",
+      "x": 0,
+      "y": 11334,
+      "width": 320,
+      "height": 180,
+      "file": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    {
+      "id": "l11-assoc",
+      "type": "text",
+      "x": 0,
+      "y": 11564,
+      "width": 320,
+      "height": 164,
+      "text": "## ← III.C vs IV.C, disguised\nSame activity (audit/red-team/monitor), different lifecycle side. \"In production / live / post-launch\" → IV.C. \"Before release / during testing\" → III.C."
+    },
+    {
+      "id": "grp-l11",
+      "type": "group",
+      "x": -60,
+      "y": 10846,
+      "width": 440,
+      "height": 942,
+      "label": "L11 · IV.C — Governing Deployment & Use (biggest sub-domain in IV, 9–11 Q)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "course-title",
+      "toNode": "orientation"
+    },
+    {
+      "id": "e2",
+      "fromNode": "orientation",
+      "toNode": "domain-I-header"
+    },
+    {
+      "id": "e3",
+      "fromNode": "domain-I-header",
+      "toNode": "grp-l2"
+    },
+    {
+      "id": "e4",
+      "fromNode": "grp-l3",
+      "toNode": "domain-II-header"
+    },
+    {
+      "id": "e5",
+      "fromNode": "domain-II-header",
+      "toNode": "grp-l4"
+    },
+    {
+      "id": "e6",
+      "fromNode": "grp-l6",
+      "toNode": "domain-III-header"
+    },
+    {
+      "id": "e7",
+      "fromNode": "domain-III-header",
+      "toNode": "grp-l7"
+    },
+    {
+      "id": "e8",
+      "fromNode": "grp-l9",
+      "toNode": "domain-IV-header"
+    },
+    {
+      "id": "e9",
+      "fromNode": "domain-IV-header",
+      "toNode": "grp-l10"
+    },
+    {
+      "id": "e10",
+      "fromNode": "grp-l11",
+      "toNode": "capstone"
+    },
+    {
+      "id": "e11",
+      "fromNode": "grp-l2",
+      "toNode": "grp-l3"
+    },
+    {
+      "id": "e12",
+      "fromNode": "grp-l4",
+      "toNode": "grp-l5"
+    },
+    {
+      "id": "e13",
+      "fromNode": "grp-l5",
+      "toNode": "grp-l6"
+    },
+    {
+      "id": "e14",
+      "fromNode": "grp-l7",
+      "toNode": "grp-l8"
+    },
+    {
+      "id": "e15",
+      "fromNode": "grp-l8",
+      "toNode": "grp-l9"
+    },
+    {
+      "id": "e16",
+      "fromNode": "grp-l10",
+      "toNode": "grp-l11"
+    },
+    {
+      "id": "e17",
+      "fromNode": "l2-assoc",
+      "toNode": "l5-core",
+      "label": "roles → risk-tier obligations"
+    },
+    {
+      "id": "e18",
+      "fromNode": "l9-assoc",
+      "toNode": "l11-core",
+      "label": "drift concepts reused"
+    },
+    {
+      "id": "e19",
+      "fromNode": "l11-assoc",
+      "toNode": "grp-l9",
+      "label": "III.C vs IV.C parallel"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGP I.C — Building a Governance Program: Policies Across the AI Lifecycle</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+    --accent: #fb7185; --accent2: #f472b6;
+    --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+    --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg);
+    color: var(--text); line-height: 1.7; font-size: 16px;
+    font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+  }
+  h1 { font-size: 1.9em; margin: 10px 0 6px; line-height: 1.3; }
+  h2 { font-size: 1.35em; margin: 44px 0 14px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 1.08em; margin: 24px 0 8px; color: var(--accent2); }
+  p { margin: 12px 0; }
+  a { color: var(--accent); }
+  .pill {
+    display: inline-block; background: var(--surface2); color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px; padding: 4px 14px;
+    font-size: .8em; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+  }
+  .subtitle { color: var(--muted); font-size: 1.05em; margin-top: 4px; }
+  header { margin-bottom: 8px; }
+
+  .callout {
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    background: var(--surface); border-radius: 10px; padding: 16px 18px; margin: 20px 0;
+  }
+  .callout-title { font-weight: 700; font-size: .82em; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .callout.key { border-left-color: var(--accent); }
+  .callout.key .callout-title { color: var(--accent); }
+  .callout.pitfall { border-left-color: var(--red); }
+  .callout.pitfall .callout-title { color: var(--red); }
+  .callout.why { border-left-color: var(--yellow); }
+  .callout.why .callout-title { color: var(--yellow); }
+  .callout p:first-of-type { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .example-tag {
+    display: inline-block; background: rgba(244,114,182,.12); color: var(--accent2);
+    border: 1px solid var(--accent2); border-radius: 6px; padding: 2px 10px; font-size: .78em;
+    font-weight: 600; margin-bottom: 10px;
+  }
+  .example-box {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: 10px;
+    padding: 16px 18px; margin: 16px 0;
+  }
+
+  /* Lifecycle flow diagram */
+  .flow-wrap { overflow-x: auto; margin: 22px 0 8px; padding-bottom: 10px; }
+  .flow { display: flex; align-items: stretch; gap: 0; min-width: 100%; width: max-content; }
+  .flow-stage {
+    min-width: 168px; max-width: 168px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .flow-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #1a0a0d;
+    font-weight: 800; font-size: .8em; display: flex; align-items: center; justify-content: center;
+  }
+  .flow-name { font-weight: 700; font-size: .92em; color: var(--text); }
+  .flow-desc { font-size: .78em; color: var(--muted); line-height: 1.45; }
+  .flow-tag { font-size: .68em; color: var(--accent2); margin-top: 2px; }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; min-width: 24px; color: var(--muted); font-size: 1.2em; }
+
+  table { border-collapse: collapse; width: 100%; font-size: .92em; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface2); color: var(--accent2); font-size: .85em; text-transform: uppercase; letter-spacing: .03em; }
+  tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+
+  ol.stage-list { padding-left: 22px; }
+  ol.stage-list li { margin: 6px 0; }
+
+  .quiz { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 26px 0; }
+  .quiz h3 { color: var(--accent); margin-top: 0; }
+  .quiz-q { font-weight: 600; margin: 18px 0 8px; }
+  .quiz-q:first-of-type { margin-top: 4px; }
+  .quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+  .quiz-opt:hover { background: var(--surface2); }
+  .quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+  .quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+  .quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+  .quiz-feedback.correct { color: var(--green); }
+  .quiz-feedback.wrong { color: var(--red); }
+
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85em; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 600px) {
+    body { padding: 32px 16px 60px; }
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    td { border: none; border-bottom: 1px solid var(--border); padding: 6px 4px; }
+    td::before { content: attr(data-label); display: block; font-size: .72em; color: var(--accent2); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 2px; }
+    tr { margin-bottom: 14px; display: block; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="pill">Lesson 3 of 12 · Domain I.C</span>
+  <h1>Building a Governance Program: Policies Across the AI Lifecycle</h1>
+  <p class="subtitle">How to build the policy backbone that oversees AI from first idea to retirement — and why most of it isn't brand new.</p>
+</header>
+
+<p>Lesson 2 gave you the vocabulary: risk types, responsible-AI principles, who counts as developer/provider/deployer/user. This lesson answers the next question a governance professional actually gets asked: <strong>"okay, so what policies do we need?"</strong></p>
+
+<p>BoK competency <strong>I.C</strong> is worth 6–8 exam questions and has exactly three performance indicators. Learn the shape of all three — you'll fill in operational depth in Lessons 7–11.</p>
+
+<div class="callout why">
+  <div class="callout-title">Why This Matters</div>
+  <p>I.C questions on the exam tend to test two things: whether you know the 9-stage lifecycle list (near-verbatim recall), and whether you understand the difference between "create a new policy" and "update an existing one" — plus where third-party/vendor risk fits. Get the map right here and Domains III and IV will feel like filling in a form you've already seen.</p>
+</div>
+
+<h2>The three jobs of I.C</h2>
+<ol class="stage-list">
+  <li><strong>Create and implement policies across all 9 AI lifecycle stages</strong> — the scaffolding, stage by stage.</li>
+  <li><strong>Evaluate and update existing policies</strong> (data privacy, security, data governance, IP) for AI-specific gaps — don't reinvent what already exists.</li>
+  <li><strong>Create, update, and implement policies, assessments, and contracts for third-party risk</strong> — procurement, supply chain, HR, acceptable use.</li>
+</ol>
+
+<div class="example-tag">Running example</div>
+<div class="example-box">
+  <p><strong>Alder Mutual</strong>, a mid-size insurance company (~1,200 employees), wants to deploy a third-party generative AI chatbot to handle customer support — password resets, claims-status lookups, policy FAQs, and eventually drafting adjuster correspondence. No AI governance program exists yet. We'll trace this one decision through all three jobs below.</p>
+</div>
+
+<h2>Job 1 — Policies across the 9 lifecycle stages</h2>
+<p>This is the BoK's own framing, and it's worth memorizing close to verbatim — later lessons (7–11) each go deep on two or three of these stages. Here you're building the map, not the terrain.</p>
+
+<div class="flow-wrap">
+  <div class="flow">
+    <div class="flow-stage">
+      <div class="flow-num">1</div>
+      <div class="flow-name">Use Case Assessment</div>
+      <div class="flow-desc">Is this a problem AI should solve? What's the risk tier before we build anything?</div>
+      <div class="flow-tag">→ threads into Lesson 10</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">2</div>
+      <div class="flow-name">Risk Management</div>
+      <div class="flow-desc">Identify, assess, mitigate, and track risk continuously — not a one-time gate.</div>
+      <div class="flow-tag">→ runs through Lessons 7–11</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">3</div>
+      <div class="flow-name">Ethics by Design</div>
+      <div class="flow-desc">Fairness, transparency, human oversight built in from the start, not bolted on.</div>
+      <div class="flow-tag">→ deep dive Lesson 7</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">4</div>
+      <div class="flow-name">Data Acquisition &amp; Use</div>
+      <div class="flow-desc">Sourcing, consent, provenance, and rights to use data that feeds the system.</div>
+      <div class="flow-tag">→ deep dive Lesson 8</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">5</div>
+      <div class="flow-name">Model &amp; System Development</div>
+      <div class="flow-desc">Build standards, architecture review, documentation as you go.</div>
+      <div class="flow-tag">→ deep dive Lesson 7</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">6</div>
+      <div class="flow-name">Training &amp; Testing</div>
+      <div class="flow-desc">Validation, bias testing, performance benchmarks before release.</div>
+      <div class="flow-tag">→ deep dive Lesson 8</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">7</div>
+      <div class="flow-name">Deployment &amp; Monitoring</div>
+      <div class="flow-desc">Go-live controls, drift detection, ongoing performance monitoring.</div>
+      <div class="flow-tag">→ deep dive Lessons 9 &amp; 11</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">8</div>
+      <div class="flow-name">Documentation &amp; Reporting</div>
+      <div class="flow-desc">Audit trails, model cards, decisions logged for accountability.</div>
+      <div class="flow-tag">→ runs through Lessons 7–11</div>
+    </div>
+    <div class="flow-arrow">▸</div>
+    <div class="flow-stage">
+      <div class="flow-num">9</div>
+      <div class="flow-name">Incident Management</div>
+      <div class="flow-desc">Detect, respond, remediate, and report when something goes wrong.</div>
+      <div class="flow-tag">→ deep dive Lessons 9 &amp; 11</div>
+    </div>
+  </div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">Key Insight</div>
+  <p>Notice the list runs <em>use case → risk → ethics → data → build → test → deploy → document → incident</em>. Risk management and documentation aren't single stages you pass through once — they're drawn as one box each here, but in practice they run continuously alongside every other stage. The exam sometimes tests this: don't assume risk management is "done" once you're past stage 2.</p>
+</div>
+
+<h3>Alder Mutual, stage by stage</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Stage</th><th>What Alder Mutual's policy actually requires</th></tr></thead>
+<tbody>
+<tr><td data-label="Stage">1. Use case assessment</td><td data-label="Policy">A short intake form: what decision does the bot make, does it touch claims/PII, what's the risk tier (see Lesson 5). Signed off before procurement talks start.</td></tr>
+<tr><td data-label="Stage">2. Risk management</td><td data-label="Policy">Risk register entry opened; tracked from intake through retirement, not closed at launch.</td></tr>
+<tr><td data-label="Stage">3. Ethics by design</td><td data-label="Policy">Requirement that the bot disclose it's AI, escalate to a human on request, and never deny a claim outright.</td></tr>
+<tr><td data-label="Stage">4. Data acquisition &amp; use</td><td data-label="Policy">Rules on what customer data the vendor may see, retain, or use to further train its own models.</td></tr>
+<tr><td data-label="Stage">5–6. Development, training &amp; testing</td><td data-label="Policy">Mostly the vendor's job here — Alder Mutual's policy requires evidence (test reports, bias audits) before go-live, since it's a third-party tool, not in-house build.</td></tr>
+<tr><td data-label="Stage">7. Deployment &amp; monitoring</td><td data-label="Policy">Staged rollout, accuracy sampling, a named internal owner watching for drift or complaints.</td></tr>
+<tr><td data-label="Stage">8. Documentation &amp; reporting</td><td data-label="Policy">Decision log of what was approved, by whom, under what risk tier — for regulators and internal audit.</td></tr>
+<tr><td data-label="Stage">9. Incident management</td><td data-label="Policy">Defined path to disable the bot, notify affected customers, and report to the AI governance committee within a set window.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Job 2 — Evaluate and update existing policies</h2>
+<p>The single most testable idea in this section: <strong>AI governance rarely means starting from a blank page.</strong> Most mid-size companies already have data privacy, security, data governance, and IP policies. The job is finding where AI breaks their existing assumptions.</p>
+
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Existing policy</th><th>AI-specific gap it usually has</th></tr></thead>
+<tbody>
+<tr><td data-label="Policy">Data privacy</td><td data-label="Gap">Consent language rarely covers "used to train or fine-tune a model." Automated-decision disclosure requirements (e.g. profiling notices) often aren't written yet.</td></tr>
+<tr><td data-label="Policy">Security</td><td data-label="Gap">Access controls assume human users, not model endpoints or API keys. Prompt injection, data exfiltration through outputs, and adversarial testing usually aren't in scope.</td></tr>
+<tr><td data-label="Policy">Data governance</td><td data-label="Gap">Classification schemes don't distinguish training data from operational data; retention rules rarely address provenance tracking or the right to have a customer's data excluded from training.</td></tr>
+<tr><td data-label="Policy">Intellectual property</td><td data-label="Gap">Who owns AI-generated output? Is training data itself infringing? Does the vendor indemnify Alder Mutual if the model reproduces copyrighted text in a customer reply?</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">Pitfall</div>
+  <p>Exam distractor pattern: an answer choice implies a company needs an entirely separate "AI privacy policy," "AI security policy," etc. Usually wrong. The correct answer is almost always "update/extend the existing policy to cover AI-specific scenarios" — new policies are the exception (mainly for genuinely new territory like incident management or acceptable use), not the default.</p>
+</div>
+
+<h2>Job 3 — Third-party risk: procurement, supply chain, HR, acceptable use</h2>
+<p>Alder Mutual isn't building a model — it's buying one. That shifts most of the governance burden into contracts and vendor management, which is exactly what this third performance indicator covers.</p>
+
+<h3>Where it shows up</h3>
+<ul>
+  <li><strong>Procurement</strong> — an AI-specific vendor questionnaire added to the RFP process: training data sources, bias testing performed, incident history, sub-processor list.</li>
+  <li><strong>Supply chain</strong> — does the vendor itself rely on a foundation model from another company? Alder Mutual needs visibility two layers up, not just its direct vendor.</li>
+  <li><strong>Human resources</strong> — onboarding and acceptable-use training so employees know what they may and may not do with AI tools, including ones IT didn't approve ("shadow AI").</li>
+  <li><strong>Acceptable use</strong> — a policy telling staff, plainly: never paste customer PHI or claims data into a public/unapproved AI tool; the approved chatbot only processes what the contract permits.</li>
+  <li><strong>Contracts</strong> — a data processing addendum, audit/testing rights, accuracy and uptime SLAs, liability and indemnification if the model causes harm or infringes IP.</li>
+</ul>
+
+<div class="example-box">
+  <p><strong>Alder Mutual, continued:</strong> before signing with the chatbot vendor, procurement runs the AI vendor questionnaire (job 3), which surfaces that the vendor uses a sub-processor for model hosting (supply chain risk) and retains conversation logs for 90 days by default (triggers the data privacy policy update from job 2). Legal adds a data processing addendum and an audit-rights clause. HR updates the acceptable-use policy so support staff know claims numbers may go into the approved bot but not into ChatGPT's free consumer tier. None of this required a new "AI policy" document from scratch — it required touching five existing processes.</p>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">Key Insight</div>
+  <p>The three performance indicators aren't sequential — they overlap constantly in practice. A single vendor decision (Job 3) can trigger updates to a privacy policy (Job 2) and reveal a gap in the deployment-monitoring stage (Job 1). On the exam, watch for scenario questions that describe one messy real event and ask which policy area it implicates — often more than one answer choice is technically touched, and you pick the *most direct* one.</p>
+</div>
+
+<h2>Check Yourself</h2>
+<div class="quiz">
+  <h3>✅ Check Yourself</h3>
+
+  <p class="quiz-q">1. Which is the correct order of the first three stages in the BoK's 9-stage AI lifecycle?</p>
+  <div class="quiz-options" data-answer="1">
+    <div class="quiz-opt">Risk management → use case assessment → ethics by design</div>
+    <div class="quiz-opt">Use case assessment → risk management → ethics by design</div>
+    <div class="quiz-opt">Ethics by design → data acquisition → risk management</div>
+    <div class="quiz-opt">Use case assessment → data acquisition and use → training and testing</div>
+  </div>
+  <div class="quiz-feedback"></div>
+
+  <p class="quiz-q">2. A company already has a mature data privacy policy before adopting AI. According to I.C, what should governance do first?</p>
+  <div class="quiz-options" data-answer="1">
+    <div class="quiz-opt">Retire the existing privacy policy and write a brand-new AI privacy policy from scratch</div>
+    <div class="quiz-opt">Evaluate the existing privacy policy for AI-specific gaps and update it</div>
+    <div class="quiz-opt">Ignore privacy policy entirely since it's a security team responsibility</div>
+    <div class="quiz-opt">Wait until an incident occurs before reviewing it</div>
+  </div>
+  <div class="quiz-feedback"></div>
+
+  <p class="quiz-q">3. Scenario: Alder Mutual's support staff start pasting customer claim numbers into a free public AI chatbot that IT never approved, to draft faster responses. Which I.C performance indicator most directly covers preventing this?</p>
+  <div class="quiz-options" data-answer="2">
+    <div class="quiz-opt">Ethics-by-design policy during model development</div>
+    <div class="quiz-opt">Documentation and reporting during deployment</div>
+    <div class="quiz-opt">Third-party risk management — specifically an acceptable-use policy</div>
+    <div class="quiz-opt">Use case assessment before build</div>
+  </div>
+  <div class="quiz-feedback"></div>
+
+  <p class="quiz-q">4. Which lifecycle stage is specifically about detecting, responding to, and reporting on AI failures after deployment?</p>
+  <div class="quiz-options" data-answer="3">
+    <div class="quiz-opt">Risk management</div>
+    <div class="quiz-opt">Deployment and monitoring</div>
+    <div class="quiz-opt">Documentation and reporting</div>
+    <div class="quiz-opt">Incident management</div>
+  </div>
+  <div class="quiz-feedback"></div>
+
+  <p class="quiz-q">5. Alder Mutual signs a contract with an AI vendor that includes a data processing addendum and audit rights, after a questionnaire revealed an undisclosed sub-processor. This activity primarily falls under which I.C performance indicator?</p>
+  <div class="quiz-options" data-answer="2">
+    <div class="quiz-opt">Creating policies across the 9 lifecycle stages</div>
+    <div class="quiz-opt">Evaluating and updating existing internal policies</div>
+    <div class="quiz-opt">Managing third-party risk through policies, assessments, and contracts</div>
+    <div class="quiz-opt">Ethics by design during model training</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<footer>
+  <p><strong>Source:</strong> IAPP AI Governance Professional (AIGP) Body of Knowledge v2.1, Domain I.C. Certification info: <a href="https://iapp.org/certify/aigp" target="_blank">iapp.org/certify/aigp</a></p>
+  <p>Studying with an AI teacher: treat this lesson as a study aid, not a substitute for the official BoK — verify anything exam-critical against the current IAPP materials before test day.</p>
+</footer>
+
+<script>
+const correctMessages = [
+  "✓ Correct! Use case assessment always comes first — you need to know what you're building and its risk tier before ethics, data, or design decisions follow.",
+  "✓ Correct! Updating existing policies is the default move — new policies are the exception, not the rule.",
+  "✓ Correct! This is a Job 3 gap — an acceptable-use policy exists precisely to draw the line on what staff may put into approved vs. unapproved AI tools.",
+  "✓ Correct! Incident management is the 9th and final stage — detect, respond, remediate, report.",
+  "✓ Correct! Vendor questionnaires, DPAs, and audit-rights clauses are exactly what third-party risk management (Job 3) covers."
+];
+
+document.querySelectorAll(".quiz-options").forEach((group, groupIndex) => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = correctMessages[groupIndex] || "✓ Correct!";
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = "✗ Not quite — re-read the stage order and the Job 1/2/3 distinction above, then try again.";
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

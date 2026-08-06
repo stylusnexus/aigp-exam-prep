@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>III.B — Governing Data, Training &amp; Testing</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+code { font-family: 'Consolas', 'JetBrains Mono', monospace; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.9em; }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* lineage/provenance mini-diagram */
+.lineage-wrap { overflow-x: auto; margin: 20px 0; }
+.lineage-chain { display: flex; align-items: center; gap: 6px; min-width: 560px; }
+.lineage-node {
+  flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 14px; text-align: center;
+}
+.lineage-node .ln-label { font-weight: 700; color: var(--accent2); font-size: 0.85em; margin-bottom: 3px; }
+.lineage-node .ln-desc { color: var(--muted); font-size: 0.78em; }
+.lineage-arrow { color: var(--muted); font-size: 1.3em; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .lineage-chain { min-width: 0; flex-direction: column; }
+  .lineage-arrow { transform: rotate(90deg); }
+}
+
+/* 7-card testing grid — primary visual */
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0; }
+.test-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.test-card .t-icon { font-size: 1.5em; }
+.test-card .t-title { font-weight: 700; font-size: 1em; color: var(--text); }
+.test-card .t-checks { color: var(--accent2); font-weight: 600; font-size: 0.85em; }
+.test-card .t-example { color: var(--muted); font-size: 0.85em; margin: 0; }
+.test-card.c-unit { border-color: rgba(148,163,184,0.4); }
+.test-card.c-integration { border-color: rgba(148,163,184,0.4); }
+.test-card.c-validation { border-color: rgba(52,211,153,0.4); }
+.test-card.c-validation .t-checks { color: var(--green); }
+.test-card.c-performance { border-color: rgba(251,191,36,0.4); }
+.test-card.c-performance .t-checks { color: var(--yellow); }
+.test-card.c-security { border-color: rgba(248,113,113,0.4); }
+.test-card.c-security .t-checks { color: var(--red); }
+.test-card.c-bias { border-color: rgba(251,113,133,0.4); }
+.test-card.c-interpretability { border-color: rgba(244,114,182,0.4); }
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 8 of 12 &middot; III.B</div>
+<h1>Governing Data, Training &amp; Testing</h1>
+<p class="subtitle">Lesson 7 covered how the design gets approved on paper &mdash; use-case definition, impact assessment, the design/build policy list, risk mitigation. This lesson picks up where that paper trail ends: the system now needs real data, has to be trained on it, and has to prove &mdash; through testing &mdash; that it actually works before anyone lets it near production.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>III.B is worth <strong>6&ndash;8 exam questions</strong> &mdash; one of the meatier performance-indicator clusters in Domain III. It's also where governance stops being abstract policy and starts being concrete verification: did we have the right to use this data, do we know where it came from, and did we actually test the seven things that can quietly go wrong? Exam writers love this material because each testing type has a distinct job, and mixing them up (using "validation testing" to mean "bias testing," say) is an easy wrong answer to plant.</p>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Lesson 4 covered the two legal buckets that make training data lawful or unlawful to use: <strong>IP law</strong> (copyright in the underlying works, licensing terms, text-and-data-mining exceptions) and <strong>privacy law</strong> (consent, legitimate interest, purpose limitation, data minimization for personal data). III.B doesn't re-teach that law &mdash; it teaches the <em>governance discipline</em> that operationalizes it: assessing and <strong>documenting</strong> that you actually checked those rights before a single record entered a training set, so the answer to "did we have the right to use this?" is a citation, not a guess.</p>
+</div>
+
+<h2>Data governance: rights, quality, quantity, integrity, fit-for-purpose</h2>
+<p>Before any dataset touches a model, governance has two separate jobs: confirm the organization is <em>allowed</em> to use the data, and confirm the data is <em>good enough</em> to use. Skipping either one doesn't just risk a bad model &mdash; it risks a model built on a foundation that unravels the moment someone asks where the data came from.</p>
+
+<h3>Lawful rights to collect and use data</h3>
+<p>This is a documentation exercise as much as a legal one. For each dataset, governance should be able to point to the basis on which it was lawfully collected and lawfully used for this specific purpose &mdash; a license, a contract, a consent record, a legitimate-interest assessment, or an applicable statutory exception. "We found it on the internet" is not a lawful basis; it's the absence of one, and it's exactly the gap regulators and plaintiffs' lawyers look for.</p>
+
+<h3>Data quality, quantity, integrity, and fit-for-purpose</h3>
+<p>Four distinct questions, often confused with each other on the exam:</p>
+<ul class="tip-list">
+  <li><strong>Quality</strong> &mdash; is the data accurate, complete, and free of errors or corruption? Mislabeled records, duplicate entries, and formatting inconsistencies are quality problems.</li>
+  <li><strong>Quantity</strong> &mdash; is there enough data, including enough examples of rare-but-important cases (edge cases, minority subgroups, uncommon scenarios), for the model to learn a reliable pattern rather than memorize noise?</li>
+  <li><strong>Integrity</strong> &mdash; has the data been protected from unauthorized alteration, tampering, or corruption between collection and use? This is the data-security half of data governance &mdash; think chain-of-custody, not just cleanliness.</li>
+  <li><strong>Fit-for-purpose</strong> &mdash; even accurate, sufficient, untampered data can be the <em>wrong</em> data. A dataset of loan approvals from one region isn't automatically fit to train a model that will make decisions nationwide. Fit-for-purpose asks whether the data actually represents the population and context the system will operate in.</li>
+</ul>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>An exam question may describe data that is perfectly clean, accurately labeled, and untampered &mdash; then reveal it was collected from a demographic that doesn't match the system's real-world users. That's a <strong>fit-for-purpose</strong> failure, not a quality failure. Quality asks "is this data correct?" Fit-for-purpose asks "is this data correct <em>for this job</em>?" Don't reach for "quality" as the catch-all answer.</p>
+</div>
+
+<h2>Data lineage and provenance</h2>
+<p><strong>Provenance</strong> is the origin story of a piece of data: where did this record come from, who created or collected it, and under what terms? <strong>Lineage</strong> is the full trail after that: every place the data moved, every transformation applied to it, every dataset it was merged into, on the way to becoming part of a training set. Provenance answers "where did this start?" Lineage answers "what happened to it on the way here?"</p>
+
+<div class="lineage-wrap">
+<div class="lineage-chain">
+  <div class="lineage-node">
+    <div class="ln-label">🌱 Provenance</div>
+    <div class="ln-desc">Original source, collector, license/consent basis</div>
+  </div>
+  <div class="lineage-arrow">→</div>
+  <div class="lineage-node">
+    <div class="ln-label">🔧 Transformation</div>
+    <div class="ln-desc">Cleaning, labeling, merging, filtering</div>
+  </div>
+  <div class="lineage-arrow">→</div>
+  <div class="lineage-node">
+    <div class="ln-label">📦 Aggregation</div>
+    <div class="ln-desc">Combined into the training/testing dataset</div>
+  </div>
+  <div class="lineage-arrow">→</div>
+  <div class="lineage-node">
+    <div class="ln-label">🧠 Model</div>
+    <div class="ln-desc">Data lineage = the full recorded path to here</div>
+  </div>
+</div>
+</div>
+
+<p>Governance cares about this trail for two blunt reasons. First, <strong>rights verification</strong>: if you can't trace a record back to its origin, you can't answer whether you had the right to use it &mdash; you can only assert that you probably did. Second, <strong>integrity and safety</strong>: if a dataset turns out to be compromised, mislabeled at the source, or deliberately poisoned, lineage is the only way to find out how far the damage spread and which downstream models need to be retrained or pulled. Without lineage records, a discovered problem in one source dataset becomes an unanswerable question about everything built on top of it.</p>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Lineage and provenance aren't nice-to-haves for a data science team &mdash; they're the evidence layer that makes every other III.B activity possible. Rights assessment, quality assessment, and incident response after a poisoning or breach all depend on being able to answer "where did this come from and what happened to it?" Treat lineage/provenance tracking as infrastructure, not paperwork.</p>
+</div>
+
+<h2>Training and testing: the seven checks</h2>
+<p>Once data clears governance, the model gets trained and then tested. "Testing" isn't one activity &mdash; the BoK names seven distinct types, each catching a different failure mode. A model can pass six of these and still be unsafe to ship if it fails the seventh.</p>
+
+<div class="test-grid">
+  <div class="test-card c-unit">
+    <div class="t-icon">🧩</div>
+    <div class="t-title">Unit Testing</div>
+    <div class="t-checks">Does this one piece work?</div>
+    <p class="t-example">Checks an individual component in isolation &mdash; e.g., does the data-preprocessing function correctly normalize a single input record?</p>
+  </div>
+  <div class="test-card c-integration">
+    <div class="t-icon">🔗</div>
+    <div class="t-title">Integration Testing</div>
+    <div class="t-checks">Do the pieces work together?</div>
+    <p class="t-example">Checks that components interact correctly &mdash; e.g., does the model's output flow correctly into the downstream decision system without breaking the API contract?</p>
+  </div>
+  <div class="test-card c-validation">
+    <div class="t-icon">✅</div>
+    <div class="t-title">Validation Testing</div>
+    <div class="t-checks">Does it meet requirements on unseen data?</div>
+    <p class="t-example">Evaluates the trained model against a held-out validation dataset it never trained on &mdash; e.g., confirming it generalizes rather than having memorized the training set.</p>
+  </div>
+  <div class="test-card c-performance">
+    <div class="t-icon">⚡</div>
+    <div class="t-title">Performance Testing</div>
+    <div class="t-checks">Is it accurate, fast, and scalable enough?</div>
+    <p class="t-example">Measures accuracy/precision/recall against targets and system behavior under real load &mdash; e.g., does latency stay acceptable at expected production traffic volume?</p>
+  </div>
+  <div class="test-card c-security">
+    <div class="t-icon">🛡️</div>
+    <div class="t-title">Security Testing</div>
+    <div class="t-checks">Can it be attacked or manipulated?</div>
+    <p class="t-example">Probes for adversarial inputs, data poisoning, prompt injection, or model extraction &mdash; e.g., red-teaming with crafted inputs designed to force misclassification.</p>
+  </div>
+  <div class="test-card c-bias">
+    <div class="t-icon">⚖️</div>
+    <div class="t-title">Bias Testing</div>
+    <div class="t-checks">Does it perform equitably across subgroups?</div>
+    <p class="t-example">Compares outcome and error rates across demographic or protected subgroups &mdash; e.g., comparing false-rejection rates for a hiring model across gender and race.</p>
+  </div>
+  <div class="test-card c-interpretability">
+    <div class="t-icon">🔍</div>
+    <div class="t-title">Interpretability Testing</div>
+    <div class="t-checks">Can a human understand why it decided this?</div>
+    <p class="t-example">Checks whether outputs can be explained in human-understandable terms &mdash; e.g., using a feature-importance method to confirm an explanation makes logical sense to a reviewer.</p>
+  </div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>The classic exam trap: <em>"A model shows 96% aggregate accuracy but performs far worse for one demographic subgroup. Which testing type would have caught this before deployment?"</em> The tempting-but-wrong answer is <strong>validation testing</strong>, because validation sounds like the general "does it work" check. Validation testing evaluates overall generalization on held-out data &mdash; it can pass while a subgroup-specific failure hides inside the aggregate number. Only <strong>bias testing</strong>, which explicitly disaggregates results by subgroup, is designed to surface that failure.</p>
+</div>
+
+<h2>Identifying and managing issues and risks during training and testing</h2>
+<p>Testing exists to surface problems &mdash; governance's job is to make sure surfaced problems don't get quietly shipped anyway. Common issues to watch for during this phase:</p>
+<ul class="tip-list">
+  <li><strong>Data leakage</strong> &mdash; information from the test or validation set contaminates training, producing performance numbers that look great and don't hold up in production.</li>
+  <li><strong>Overfitting</strong> &mdash; the model learns the training data's noise instead of the underlying pattern, and validation testing exists specifically to catch this.</li>
+  <li><strong>Bias amplification</strong> &mdash; a model doesn't just reflect imbalance in the training data, it can exaggerate it, which is why bias testing has to be a distinct, deliberate step rather than folded into general performance testing.</li>
+  <li><strong>Insufficient coverage of edge cases</strong> &mdash; rare-but-important scenarios are underrepresented, so the model has effectively never "seen" them and fails unpredictably when they occur.</li>
+  <li><strong>Security vulnerabilities discovered late</strong> &mdash; a model found to be susceptible to adversarial manipulation or extraction attacks after most of the build budget is spent, forcing a costly late-stage redesign.</li>
+</ul>
+<p>When testing surfaces a risk like these, governance needs a defined path: log it in a risk register, assess severity using the same probability/severity approach from Lesson 7, decide whether it needs mitigation, retraining, a scope change, or an escalation to a governance body &mdash; and require sign-off before the system proceeds past this gate. An issue found and fixed here is inexpensive. The same issue found after deployment is a monitoring failure, a possible harm event, and a much bigger conversation (that's Lesson 9's territory).</p>
+
+<h2>Documenting the training and testing process</h2>
+<p>Every dataset used, every rights basis checked, every test run, and every result &mdash; passing or failing &mdash; needs a record. This documentation serves three purposes at once:</p>
+<ul class="tip-list">
+  <li><strong>Validate results</strong> &mdash; so a claim like "this model is 94% accurate" is backed by a specific, reproducible test run rather than an unverifiable assertion.</li>
+  <li><strong>Establish compliance</strong> &mdash; so when a regulator, auditor, or customer asks "how do you know this system doesn't discriminate," there's a bias-testing report to hand over, not a promise.</li>
+  <li><strong>Manage risk</strong> &mdash; so an issue identified during testing has a paper trail showing it was assessed, mitigated or accepted, and signed off &mdash; not silently dropped.</li>
+</ul>
+<p>This documentation isn't a one-time artifact filed away and forgotten. It becomes an input to the release decision in Lesson 9, and later to vendor and deployment-impact assessments in Lesson 10 &mdash; a downstream deployer evaluating whether to trust a vendor's model will ask for exactly this record.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>Data, training, and testing are where an AI system either earns the right to be trusted or quietly accumulates the problems that surface later as a discrimination complaint, a security incident, or a regulator's inquiry. Everything in III.B &mdash; lawful rights, lineage, seven testing types, risk handling, documentation &mdash; exists to make that trust <em>demonstrable</em> rather than assumed.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. Scenario: a model shows strong aggregate accuracy overall but performs badly for one demographic subgroup. Which testing type would have caught this before deployment?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Validation testing</div>
+  <div class="quiz-opt">Integration testing</div>
+  <div class="quiz-opt">Bias testing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. An organization cannot say which original sources its training data came from, or trace what transformations were applied before it entered the training set. This is a failure to establish what?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Data quantity</div>
+  <div class="quiz-opt">Data lineage and provenance</div>
+  <div class="quiz-opt">Performance benchmarks</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. Which testing type specifically evaluates the trained model against a held-out dataset it never saw during training, to check whether it generalizes?</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt">Validation testing</div>
+  <div class="quiz-opt">Unit testing</div>
+  <div class="quiz-opt">Security testing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. A red team crafts adversarial inputs designed to trick a model into misclassifying an image, and separately checks whether the model's training data could be extracted. Which testing type is this?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Interpretability testing</div>
+  <div class="quiz-opt">Security testing</div>
+  <div class="quiz-opt">Unit testing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. A dataset is accurate, correctly labeled, and has never been tampered with, but was collected entirely from one region while the system will make decisions about a nationwide population. Which data-governance dimension does this fail?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Data integrity</div>
+  <div class="quiz-opt">Data quality</div>
+  <div class="quiz-opt">Fit-for-purpose</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">IAPP &mdash; AIGP Certification</a> &middot; <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank">NIST AI RMF Core &mdash; Measure function (risk measurement underpinning testing practice)</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026.</p>
+  <p>Mixing up which testing type catches which failure? Ask your AI teacher for three fresh scenario questions &mdash; that's exactly the shape III.B exam questions take.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! Bias testing explicitly disaggregates results by subgroup. Validation testing checks overall generalization and can pass while a subgroup-specific failure hides inside the aggregate number.",
+      "✓ Correct! That's exactly what lineage (the path data traveled and transformations applied) and provenance (its original source) are for — without them you can't verify rights to use the data or trace a compromised source.",
+      "✓ Correct! Validation testing evaluates the model against held-out data it never trained on, specifically to check it generalizes rather than having memorized the training set.",
+      "✓ Correct! Security testing probes for adversarial manipulation, data poisoning, prompt injection, and model extraction — exactly this kind of red-teaming.",
+      "✓ Correct! The data itself is clean and untampered (quality and integrity are fine) — the problem is it doesn't represent the population the system will actually serve. That's a fit-for-purpose failure.",
+    ],
+    wrong: [
+      "✗ Not quite — validation testing checks overall generalization on held-out data and can still pass with an aggregate score even when one subgroup fails badly. Bias testing is the one that disaggregates results by subgroup.",
+      "✗ Not quite — data quantity is about having enough examples; performance benchmarks are about accuracy/speed. Being unable to trace a source or its transformations is specifically a lineage/provenance gap.",
+      "✗ Not quite — unit testing checks individual components in isolation, and security testing probes for attacks. Checking generalization on unseen, held-out data is validation testing.",
+      "✗ Not quite — interpretability testing checks whether outputs can be explained to a human, and unit testing checks isolated components. Adversarial manipulation and extraction attacks are security testing's job.",
+      "✗ Not quite — integrity is about tampering/unauthorized alteration and quality is about accuracy/correctness; this dataset has neither problem. The issue is that clean, correct data still isn't representative of who the system will affect — that's fit-for-purpose.",
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

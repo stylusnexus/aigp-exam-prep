@@ -1,0 +1,39 @@
+{
+  "title": "AIGP Exam Prep: AI Governance Professional",
+  "topic": "aigp-certification",
+  "icon": "🛡️",
+  "description": "IAPP AIGP certification prep, mapped to the official Body of Knowledge v2.1 (effective 2 Feb 2026).",
+  "tags": ["ai", "governance"],
+  "colorScheme": "rose",
+  "starred": false,
+  "archived": false,
+  "createdAt": "2026-08-06",
+  "lessons": [
+    { "id": "lsn-1786043748000", "title": "Orientation: How the AIGP Exam Works", "file": "lsn-1786043748000-orientation.html", "source": "skill" },
+    { "id": "lsn-1786043748001", "title": "I.A + I.B — What AI Is & Why It Needs Governance; Roles & Org Expectations", "file": "lsn-1786043748001-foundations-and-org-expectations.html", "source": "skill" },
+    { "id": "lsn-1786043748002", "title": "I.C — Building a Governance Program: Policies Across the AI Lifecycle", "file": "lsn-1786043748002-lifecycle-policies.html", "source": "skill" },
+    { "id": "lsn-1786043748003", "title": "II.A + II.B — How Existing Law Applies to AI", "file": "lsn-1786043748003-existing-law-and-ai.html", "source": "skill" },
+    { "id": "lsn-1786043748004", "title": "II.C — AI-Specific Laws: Risk Tiers & Core Requirements", "file": "lsn-1786043748004-ai-specific-laws.html", "source": "skill" },
+    { "id": "lsn-1786043748005", "title": "II.D — Global Standards: OECD, NIST AI RMF & ISO 42001/22989/42005", "file": "lsn-1786043748005-global-standards.html", "source": "skill" },
+    { "id": "lsn-1786043748006", "title": "III.A — Governing AI Design & Build", "file": "lsn-1786043748006-governing-design-and-build.html", "source": "skill" },
+    { "id": "lsn-1786043748007", "title": "III.B — Governing Data, Training & Testing", "file": "lsn-1786043748007-governing-data-training-testing.html", "source": "skill" },
+    { "id": "lsn-1786043748008", "title": "III.C — Governing Release, Monitoring & Maintenance", "file": "lsn-1786043748008-governing-release-and-monitoring.html", "source": "skill" },
+    { "id": "lsn-1786043748009", "title": "IV.A + IV.B — Deployment Decisions & Vendor/Impact Assessment", "file": "lsn-1786043748009-deployment-decisions-and-vendor-assessment.html", "source": "skill" },
+    { "id": "lsn-1786043748010", "title": "IV.C — Governing Deployment & Use", "file": "lsn-1786043748010-governing-deployment-and-use.html", "source": "skill" },
+    { "id": "lsn-1786043748011", "title": "Capstone: Scenario Practice & Full Domain Recap", "file": "lsn-1786043748011-exam-strategy-and-recap.html", "source": "skill" }
+  ],
+  "completion": {
+    "lsn-1786043748000": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748001": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748002": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748003": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748004": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748005": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748006": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748007": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748008": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748009": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748010": { "viewed": false, "completed": false, "starred": false },
+    "lsn-1786043748011": { "viewed": false, "completed": false, "starred": false }
+  }
+}

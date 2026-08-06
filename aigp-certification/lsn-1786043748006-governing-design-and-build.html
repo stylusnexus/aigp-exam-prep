@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>III.A — Governing AI Design &amp; Build</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+code { font-family: 'Consolas', 'JetBrains Mono', monospace; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* 5-step process rail */
+.step-rail { display: flex; flex-direction: column; gap: 6px; margin: 20px 0 28px; }
+.step-item {
+  display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.92em;
+}
+.step-item.active { border-color: var(--accent); background: rgba(251,113,133,0.08); }
+.step-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); color: var(--muted);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85em;
+}
+.step-item.active .step-num { background: var(--accent); color: #1a1d27; }
+.step-label { color: var(--muted); }
+.step-item.active .step-label { color: var(--text); font-weight: 600; }
+
+/* 8 sub-element cards */
+.subel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.subel-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.subel-card .subel-num { font-family: 'Consolas', 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.85em; font-weight: 700; }
+.subel-card .subel-title { font-weight: 700; color: var(--text); font-size: 1.02em; }
+.subel-card .subel-ex { color: var(--muted); font-size: 0.88em; margin: 0; }
+.subel-card .subel-ex strong { color: var(--accent2); font-weight: 600; }
+
+/* Probability / severity harms matrix */
+.matrix-wrap { overflow-x: auto; margin: 22px 0; }
+.matrix-outer { display: inline-flex; gap: 10px; align-items: flex-end; min-width: 560px; }
+.matrix-yaxis {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
+  height: 100%; padding: 30px 0 24px;
+}
+.matrix-ylabel {
+  writing-mode: vertical-rl; transform: rotate(180deg); color: var(--muted); font-size: 0.78em;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 6px; align-self: center;
+}
+.matrix-core { }
+.matrix-grid {
+  display: grid; grid-template-columns: 130px repeat(4, 110px); grid-auto-rows: 62px; gap: 4px;
+}
+.matrix-corner { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.72em; text-align: center; padding: 4px; }
+.matrix-colhead, .matrix-rowhead {
+  display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted);
+  font-size: 0.78em; font-weight: 600; padding: 4px;
+}
+.matrix-rowhead { justify-content: flex-end; padding-right: 8px; }
+.cell {
+  border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;
+  font-size: 0.95em; color: rgba(15,17,23,0.75); position: relative;
+}
+.cell.green { background: rgba(52,211,153,0.55); }
+.cell.amber { background: rgba(251,191,36,0.6); }
+.cell.red { background: rgba(248,113,113,0.62); }
+.cell .badge {
+  width: 26px; height: 26px; border-radius: 50%; background: #0f1117; color: var(--text);
+  display: flex; align-items: center; justify-content: center; font-size: 0.85em; font-weight: 700;
+  border: 2px solid rgba(15,17,23,0.5);
+}
+.matrix-xlabel { text-align: center; color: var(--muted); font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 6px; }
+.matrix-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 6px; font-size: 0.88em; }
+.matrix-legend .lg-item { display: flex; align-items: center; gap: 8px; }
+.matrix-legend .lg-swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.matrix-legend .lg-swatch.green { background: var(--green); }
+.matrix-legend .lg-swatch.amber { background: var(--yellow); }
+.matrix-legend .lg-swatch.red { background: var(--red); }
+.risk-key-list { list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.9em; }
+.risk-key-list li { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+.risk-key-list .rk-badge {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.8em; font-weight: 700; color: #0f1117; margin-top: 2px;
+}
+.risk-key-list .rk-badge.green { background: var(--green); }
+.risk-key-list .rk-badge.amber { background: var(--yellow); }
+.risk-key-list .rk-badge.red { background: var(--red); }
+.risk-key-list .rk-text { color: var(--muted); }
+@media (max-width: 600px) {
+  .matrix-grid { grid-template-columns: 100px repeat(4, 88px); grid-auto-rows: 54px; }
+}
+
+/* Risk mitigation hierarchy flow */
+.hier-wrap { overflow-x: auto; margin: 22px 0; }
+.hier-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: stretch; min-width: 620px; }
+.hier-card { background: var(--surface); border-radius: 10px; padding: 14px 14px; text-align: center; border: 1px solid var(--border); }
+.hier-card .hier-name { font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; }
+.hier-card .hier-desc { color: var(--muted); font-size: 0.82em; }
+.hier-card.avoid { border-color: var(--green); background: rgba(52,211,153,0.08); }
+.hier-card.avoid .hier-name { color: var(--green); }
+.hier-card.reduce { border-color: var(--yellow); background: rgba(251,191,36,0.08); }
+.hier-card.reduce .hier-name { color: var(--yellow); }
+.hier-card.transfer { border-color: var(--accent2); background: rgba(244,114,182,0.08); }
+.hier-card.transfer .hier-name { color: var(--accent2); }
+.hier-card.accept { border-color: var(--red); background: rgba(248,113,113,0.08); }
+.hier-card.accept .hier-name { color: var(--red); }
+.hier-arrow { color: var(--muted); font-size: 1.3em; display: flex; align-items: center; }
+@media (max-width: 600px) {
+  .hier-flow { grid-template-columns: 1fr; }
+  .hier-arrow { transform: rotate(90deg); justify-content: center; }
+}
+.hier-caption { color: var(--muted); font-size: 0.85em; text-align: center; margin-top: 8px; }
+
+/* Risk tool cards */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tool-card .tool-icon { font-size: 1.3em; margin-bottom: 6px; }
+.tool-card .tool-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.tool-card p { color: var(--muted); font-size: 0.88em; margin: 0; }
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 7 of 12 &middot; III.A</div>
+<h1>Governing AI Design &amp; Build</h1>
+<p class="subtitle">Domains I and II were <strong>policy</strong> &mdash; the laws, standards, and written rules a governance program is built on. Starting now, Domain III is <strong>practice</strong> &mdash; what a governance professional actually does when a real AI project is being designed and built. Same knowledge, applied to a live decision instead of a document.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>Domain III &mdash; Governing AI Design, Build, Deployment, Use, Monitoring &amp; Maintenance &mdash; is the <strong>single largest domain</strong> on the AIGP exam. III.A, III.B, and III.C together account for <strong>21&ndash;25 of roughly 100 questions</strong>. This lesson covers <strong>III.A</strong> alone, worth an estimated 6&ndash;8 of those questions: what governance looks like at the moment an AI system is being designed and built, before a single line of production data has touched it.</p>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>A governance program that doesn't understand <em>why</em> a system exists can't right-size its oversight. Everything in III.A flows from one discipline: understand the business context and use case first, then match the depth of review, the human oversight design, and the risk controls to what's actually at stake &mdash; not a generic checklist applied identically to a chatbot FAQ tool and a hiring-decision engine.</p>
+</div>
+
+<h2>The five moves of III.A</h2>
+<p>The BoK lays out design-and-build governance as five things a governance professional does, roughly in this order, though in practice they loop and overlap:</p>
+
+<div class="step-rail">
+  <div class="step-item active"><span class="step-num">1</span><span class="step-label">Define the business context and use case</span></div>
+  <div class="step-item active"><span class="step-num">2</span><span class="step-label">Perform or review an impact assessment</span></div>
+  <div class="step-item active"><span class="step-num">3</span><span class="step-label">Apply policies, procedures, best practices &amp; ethics to design and build</span></div>
+  <div class="step-item active"><span class="step-num">4</span><span class="step-label">Identify and manage internal and external risks</span></div>
+  <div class="step-item active"><span class="step-num">5</span><span class="step-label">Document the process</span></div>
+</div>
+
+<h2>1. Define the business context and use case</h2>
+<p>Before touching architecture, data, or oversight design, a governance professional needs a precise answer to a simple question: <strong>what problem is this AI system solving, for whom, and why does it need to be AI at all?</strong> This sounds obvious, but it's the step most often skipped &mdash; teams reach for a model because the technology is available, not because a clearly-scoped need demands it.</p>
+<p>Getting this right shapes everything downstream. A fraud-detection tool that flags transactions for human review is a fundamentally lower-risk system than one that auto-declines transactions outright &mdash; same underlying model, radically different oversight requirements, because the <em>use case</em> and <em>business context</em> differ. Skip this step, and every later governance decision is built on a guess.</p>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>Exam questions in this area often describe a team that jumped straight to model selection or data collection without a documented business case. The tell is a system whose purpose keeps shifting after build has started &mdash; that's a symptom of skipping step 1, not a step 3 or step 4 problem.</p>
+</div>
+
+<h2>2. Perform or review an impact assessment</h2>
+<p>Once the use case is clear, a governance professional performs &mdash; or reviews a project team's own &mdash; <strong>impact assessment</strong> before design commitments harden. This is exactly where two frameworks from earlier lessons stop being abstractions and become a document a governance professional actually produces or signs off on:</p>
+<ul class="tip-list">
+  <li><strong>ISO/IEC 42005:2025</strong> (Lesson 6) &mdash; the guidance standard for scoping and conducting an AI system impact assessment: intended purpose, operational context, affected stakeholders, and foreseeable misuse, assessed across the lifecycle starting here at design.</li>
+  <li><strong>EU AI Act conformity and impact assessment obligations</strong> (Lesson 5) &mdash; for a high-risk system under the Act, this is where the conformity-assessment clock effectively starts. Waiting until pre-deployment to think about conformity assessment means re-doing design work that impact assessment findings should have shaped from the start.</li>
+</ul>
+<p>The output of this step is a living document, not a one-time form: known and foreseeable risks to individuals and groups, who is affected and how, and what design choices those findings should drive &mdash; feeding directly into steps 3 and 4 below.</p>
+
+<h2>3. Apply policies, procedures, best practices &amp; ethics to design and build</h2>
+<p>This is the operational core of III.A: turning governance policy into concrete decisions <em>while</em> the system is being built, across eight areas. Each one is a place a governance professional's judgment shows up in a real design review.</p>
+
+<div class="subel-grid">
+  <div class="subel-card">
+    <div class="subel-num">01</div>
+    <div class="subel-title">Purpose of AI</div>
+    <p class="subel-ex">Articulate precisely what the system is for. <strong>Example:</strong> a bank scopes its fraud tool's purpose as "flag for human review," not "auto-decline" &mdash; narrowing scope prevents automation creep later.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">02</div>
+    <div class="subel-title">Requirements gathering</div>
+    <p class="subel-ex">Capture regulatory, fairness, and explainability requirements alongside functional ones. <strong>Example:</strong> an EU-facing hiring tool captures Article 6 high-risk obligations &mdash; logging, human oversight, documentation &mdash; from day one, not bolted on later.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">03</div>
+    <div class="subel-title">Architecture &amp; model selection</div>
+    <p class="subel-ex">Weigh accuracy against explainability and control. <strong>Example:</strong> choosing a simpler, interpretable model for a credit decision over a marginally more accurate black-box model, because explainability is a hard requirement.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">04</div>
+    <div class="subel-title">Human oversight</div>
+    <p class="subel-ex">Design meaningful human-in-the-loop controls into the build, not after. <strong>Example:</strong> a medical-triage AI is built with a confidence threshold that routes uncertain cases to a human reviewer automatically.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">05</div>
+    <div class="subel-title">Data analysis</div>
+    <p class="subel-ex">Review training and evaluation data for representativeness and provenance before committing to an architecture. <strong>Example:</strong> checking a resume-screening dataset's demographic balance before deciding what features the model may use.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">06</div>
+    <div class="subel-title">Metric &amp; threshold evaluation</div>
+    <p class="subel-ex">Define what "good enough" means numerically before build starts. <strong>Example:</strong> setting an acceptable false-negative rate for a fraud model in advance, rather than deciding it's "fine" after seeing results.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">07</div>
+    <div class="subel-title">Stakeholder engagement &amp; feedback</div>
+    <p class="subel-ex">Bring in legal, security, and representative end-users during design. <strong>Example:</strong> convening a cross-functional review of a resume-screening tool's design before it's finalized, not after complaints arrive.</p>
+  </div>
+  <div class="subel-card">
+    <div class="subel-num">08</div>
+    <div class="subel-title">Operational controls</div>
+    <p class="subel-ex">Build logging, versioning, and rollback into the system from the start. <strong>Example:</strong> requiring a documented sign-off gate before any model update can reach production.</p>
+  </div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Notice the pattern across all eight: every single one is about doing the governance work <strong>during</strong> design and build, not retrofitting it after the system exists. That's the difference between Domain III practice and a Domain I policy document sitting in a binder &mdash; III.A is that policy actually touching a decision.</p>
+</div>
+
+<h2>4. Identify and manage internal and external risks</h2>
+<p>Alongside applying policy to design choices, a governance professional actively hunts for and manages risk during build &mdash; both risks the organization creates (internal: biased training approach, inadequate testing) and risks the surrounding environment creates (external: a competitor's incident shifting regulatory scrutiny, a vendor dependency, a shifting legal landscape). Six tools do most of this work.</p>
+
+<h3>Tool 1: The probability &times; severity harms matrix</h3>
+<p>The classic risk-assessment tool: plot each identified risk by <strong>how likely</strong> it is to occur against <strong>how severe</strong> the harm would be if it did. The combination &mdash; not either axis alone &mdash; determines the response.</p>
+
+<div class="matrix-wrap">
+<div class="matrix-outer">
+  <div class="matrix-yaxis"><span class="matrix-ylabel">Severity ↑</span></div>
+  <div class="matrix-core">
+    <div class="matrix-grid">
+      <div class="matrix-corner">Severity ↓ / Likelihood →</div>
+      <div class="matrix-colhead">Rare</div>
+      <div class="matrix-colhead">Unlikely</div>
+      <div class="matrix-colhead">Likely</div>
+      <div class="matrix-colhead">Almost&nbsp;Certain</div>
+
+      <div class="matrix-rowhead">Severe</div>
+      <div class="cell amber"></div>
+      <div class="cell red"></div>
+      <div class="cell red"><span class="badge">③</span></div>
+      <div class="cell red"></div>
+
+      <div class="matrix-rowhead">Major</div>
+      <div class="cell green"></div>
+      <div class="cell amber"></div>
+      <div class="cell red"></div>
+      <div class="cell red"></div>
+
+      <div class="matrix-rowhead">Moderate</div>
+      <div class="cell green"></div>
+      <div class="cell amber"></div>
+      <div class="cell amber"><span class="badge">②</span></div>
+      <div class="cell red"></div>
+
+      <div class="matrix-rowhead">Negligible</div>
+      <div class="cell green"></div>
+      <div class="cell green"><span class="badge">①</span></div>
+      <div class="cell amber"></div>
+      <div class="cell amber"></div>
+    </div>
+    <div class="matrix-xlabel">Likelihood →</div>
+  </div>
+</div>
+</div>
+
+<div class="matrix-legend">
+  <div class="lg-item"><span class="lg-swatch green"></span> Low risk &mdash; monitor, no action required</div>
+  <div class="lg-item"><span class="lg-swatch amber"></span> Medium risk &mdash; mitigate, reassess regularly</div>
+  <div class="lg-item"><span class="lg-swatch red"></span> High risk &mdash; escalate, redesign, or block release</div>
+</div>
+
+<ul class="risk-key-list">
+  <li><span class="rk-badge green">①</span><span class="rk-text"><strong>Negligible severity, unlikely:</strong> an internal meeting-notes summarizer occasionally drops a minor detail. Low stakes, low chance &mdash; accept and monitor.</span></li>
+  <li><span class="rk-badge amber">②</span><span class="rk-text"><strong>Moderate severity, likely:</strong> a customer-support chatbot occasionally recommends a discontinued product. Annoying and fairly frequent &mdash; worth mitigating, not urgent enough to halt the project.</span></li>
+  <li><span class="rk-badge red">③</span><span class="rk-text"><strong>Severe severity, likely:</strong> a loan-approval model shows a disparate impact against a protected class. High stakes and expected to recur &mdash; this blocks release until redesigned.</span></li>
+</ul>
+
+<h3>Tool 2: The risk mitigation hierarchy</h3>
+<p>Once a risk is plotted, the response follows a standard hierarchy of preference &mdash; drawn from general risk-management practice (see <a href="https://www.iso.org/standard/65694.html" target="_blank">ISO 31000:2018</a>) and applied here to AI-specific harms. Prefer the leftmost option that's actually feasible; don't default to acceptance just because it's easiest.</p>
+
+<div class="hier-wrap">
+<div class="hier-flow">
+  <div class="hier-card avoid">
+    <div class="hier-name">AVOID</div>
+    <div class="hier-desc">Eliminate the risk source entirely &mdash; drop the feature, the use case, or the data source that creates it</div>
+  </div>
+  <div class="hier-arrow">→</div>
+  <div class="hier-card reduce">
+    <div class="hier-name">REDUCE</div>
+    <div class="hier-desc">Lower the likelihood or the severity through design controls &mdash; better data, added human review, tighter thresholds</div>
+  </div>
+  <div class="hier-arrow">→</div>
+  <div class="hier-card transfer">
+    <div class="hier-name">TRANSFER</div>
+    <div class="hier-desc">Shift the consequence to another party &mdash; insurance, contractual indemnity, a vendor's warranty &mdash; ownership of the risk stays with you</div>
+  </div>
+  <div class="hier-arrow">→</div>
+  <div class="hier-card accept">
+    <div class="hier-name">ACCEPT</div>
+    <div class="hier-desc">Consciously accept the residual risk, with documented sign-off and ongoing monitoring &mdash; the deliberate last resort</div>
+  </div>
+</div>
+</div>
+<p class="hier-caption">Applied to the matrix above: risk ③ (red) demands avoid or reduce before this system can proceed; risk ② (amber) is a reasonable candidate for reduce or transfer; risk ① (green) can reasonably be accepted with monitoring.</p>
+
+<h3>Four more tools in the risk toolkit</h3>
+<div class="tool-grid">
+  <div class="tool-card">
+    <div class="tool-icon">🗺️</div>
+    <div class="tool-title">Stakeholder mapping</div>
+    <p>Identify everyone affected by or influential over the system &mdash; end users, affected third parties, regulators, internal teams &mdash; and how much power and how much exposure each one has.</p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-icon">🎯</div>
+    <div class="tool-title">Use-case evaluation</div>
+    <p>Assess whether this particular application of the technology is appropriate at all, given its risk profile &mdash; the same model can be fine for one use case and prohibited or high-risk for another (Lesson 5).</p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-icon">📊</div>
+    <div class="tool-title">Benchmarking</div>
+    <p>Compare the system's expected performance and risk profile against industry baselines, prior internal systems, or published benchmarks &mdash; a lone number means little without a comparison point.</p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-icon">🧪</div>
+    <div class="tool-title">Pre-deployment pilots &amp; testing</div>
+    <p>Run a limited, controlled rollout before full launch to surface issues the matrix and mapping exercises missed &mdash; real-world behavior beats a design-time estimate every time.</p>
+  </div>
+</div>
+
+<h2>5. Document the designing and building process</h2>
+<p>Every decision above is worth nothing to a regulator, an auditor, or a future teammate if it isn't written down. Documentation at this stage isn't paperwork for its own sake &mdash; it's the evidence trail that lets an organization <em>prove</em> it governed the build, not just that it happened to ship something safe.</p>
+<ul class="tip-list">
+  <li><strong>Design rationale</strong> &mdash; why this architecture, this model, this scope, and what alternatives were rejected and why.</li>
+  <li><strong>Impact assessment records</strong> &mdash; the ISO/IEC 42005-style findings from step 2, and how they changed the design.</li>
+  <li><strong>Risk register</strong> &mdash; every risk identified through the matrix and other tools, its mitigation-hierarchy response, and current status.</li>
+  <li><strong>Decision and sign-off logs</strong> &mdash; who approved what, and when, especially for accepted residual risk.</li>
+</ul>
+<p>This documentation is also the raw material for the EU AI Act's technical documentation requirements for high-risk systems (Lesson 5) and for maintaining an ISO/IEC 42001 management system's records (Lesson 6). Build it as you go &mdash; reconstructing it after the fact is far harder and far less credible.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>III.B (next lesson) goes deep on governing the data, training, and testing that sits underneath model selection here. III.C then covers what happens after this system ships &mdash; release, monitoring, and maintenance. III.A is the foundation all of that stands on: get the business context, impact assessment, and risk posture wrong here, and every later governance activity is managing a problem that could have been avoided at the design table.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. During design, a team identifies that their hiring-screening model would likely produce biased shortlists against older candidates &mdash; a severe, discriminatory outcome with real legal exposure. Where does this land on the probability/severity matrix, and what should the governance professional's first move be?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Green zone &mdash; low risk, log it and move on</div>
+  <div class="quiz-opt">Red zone (severe severity &times; likely) &mdash; apply the risk mitigation hierarchy starting with avoid or reduce, not release as-is</div>
+  <div class="quiz-opt">Amber zone &mdash; acceptable with a warning label in the user interface</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. A team sets an acceptable false-negative rate for a fraud-detection model <em>before</em> training begins, rather than deciding after seeing results whether the numbers look "good enough." Which of the eight design-and-build sub-elements does this illustrate?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Requirements gathering</div>
+  <div class="quiz-opt">Stakeholder engagement and feedback</div>
+  <div class="quiz-opt">Metric and threshold evaluation</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. Which standard from Lesson 6 becomes a concrete, produced document at III.A step 2 &mdash; the impact assessment?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">ISO/IEC 22989 (vocabulary)</div>
+  <div class="quiz-opt">ISO/IEC 42005 (impact assessment guidance)</div>
+  <div class="quiz-opt">ISO/IEC 42001 (certifiable management system)</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. In the risk mitigation hierarchy (avoid → reduce → transfer → accept), which response should be preferred when it's genuinely feasible to eliminate the risk source entirely &mdash; for example, dropping a feature rather than trying to manage its fallout?</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt">Avoid</div>
+  <div class="quiz-opt">Transfer</div>
+  <div class="quiz-opt">Accept</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. An internal meeting-notes summarizer occasionally drops a minor, non-critical detail &mdash; low severity, low likelihood. What's the appropriate response under the risk mitigation hierarchy?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Halt the project and redesign the architecture from scratch</div>
+  <div class="quiz-opt">Transfer the risk via a vendor indemnity clause</div>
+  <div class="quiz-opt">Accept the residual risk, with documented sign-off and ongoing monitoring</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">IAPP &mdash; AIGP: Artificial Intelligence Governance Professional</a> &middot; <a href="https://www.iso.org/standard/42005" target="_blank">ISO/IEC 42005:2025</a> (referenced from Lesson 6) &middot; <a href="https://www.iso.org/standard/65694.html" target="_blank">ISO 31000:2018 &mdash; Risk Management Guidelines</a>, source for the avoid/reduce/transfer/accept risk mitigation hierarchy applied here to AI-specific harms. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026.</p>
+  <p>Want to walk through your own project's business case or a risk-matrix placement? Ask your AI teacher &mdash; that's exactly the kind of scenario III.A questions test.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! Severe consequence combined with a likely occurrence lands squarely in the red zone — that calls for avoid or reduce from the risk mitigation hierarchy before this system can move forward, not a note in the documentation.",
+      "✓ Correct! Setting a numeric threshold for acceptable performance before training starts — rather than rationalizing whatever numbers come out — is exactly what \"metric and threshold evaluation\" means.",
+      "✓ Correct! ISO/IEC 42005 is the guidance standard for scoping and conducting an AI system impact assessment — precisely what III.A step 2 asks a governance professional to perform or review.",
+      "✓ Correct! Avoid is the most preferred response in the hierarchy when it's genuinely feasible — removing the risk source outright beats managing its consequences.",
+      "✓ Correct! A green-zone risk (low severity, low likelihood) is a reasonable candidate for conscious, documented acceptance with ongoing monitoring — that's the deliberate last step of the hierarchy, not a failure to act."
+    ],
+    wrong: [
+      "✗ Not quite — severe harm plus a likely occurrence is the red zone, the highest-risk combination on the matrix. That demands avoid or reduce, not a pass-through.",
+      "✗ Not quite — requirements gathering captures what's needed broadly, and stakeholder engagement is about who's consulted. Defining a specific numeric pass/fail threshold in advance is metric and threshold evaluation.",
+      "✗ Not quite — 22989 is vocabulary and 42001 is the certifiable management-system standard. The impact-assessment guidance standard is specifically 42005.",
+      "✗ Not quite — transfer shifts consequences to a third party and accept is a deliberate last resort. When eliminating the risk source is genuinely feasible, avoid is preferred over both.",
+      "✗ Not quite — halting the project or arranging a transfer is disproportionate for a low-severity, low-likelihood risk. Documented acceptance with monitoring is the right-sized response here."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

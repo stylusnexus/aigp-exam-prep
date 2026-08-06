@@ -1,0 +1,21 @@
+# Line-ending normalization -------------------------------------------------
+* text=auto eol=lf
+
+*.html   text
+*.md     text
+*.json   text
+*.canvas text
+
+# GitHub Linguist ------------------------------------------------------------
+# Course material, not an application. Left alone, Linguist reports this as
+# ~100% HTML, which reads as a web project and says nothing true about what is
+# here. The HTML is prose with inline styling; the JSON and Canvas files are
+# study artifacts, not source. Marking everything as documentation removes the
+# language bar, which is the honest result for a repo containing no code.
+
+*.html                          linguist-documentation
+*.md                            linguist-documentation
+aigp-certification/review/*.json linguist-documentation
+
+# Machine-generated JSON Canvas — collapse in diffs.
+*.canvas linguist-generated

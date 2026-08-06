@@ -1,0 +1,348 @@
+{
+  "note": "engram-quest/lessons/aigp-certification/meta.json",
+  "generated": "2026-08-06",
+  "cards": {
+    "The AIGP exam scores 85 of its 100 questions and weights Domains III and IV heaviest — why should a self-studier resist spending the majority of study time on Domain I definitions?": {
+      "l1": "Recall the domain question-count table and why comfort with definitions is a study-time trap.",
+      "l2": "",
+      "l3": "domain weighting, study allocation",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748000-orientation.html"
+    },
+    "According to Bloom's Taxonomy, the AIGP exam concentrates on which two levels, and what does that mean for how you should study?": {
+      "l1": "Recall the exam's Bloom's-ladder focus and the practical study implication.",
+      "l2": "",
+      "l3": "exam cognitive level, scenario testing",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748000-orientation.html"
+    },
+    "You're budgeting your 165 exam minutes and wondering whether to skip questions that \"feel like\" one of the 15 unscored pilot items. Why is that a bad pacing strategy?": {
+      "l1": "Recall the scored-vs-pilot-question split and its pacing implication.",
+      "l2": "",
+      "l3": "exam mechanics, pacing",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748000-orientation.html"
+    },
+    "Domain III and Domain IV each span roughly how many questions, and what does that number tell you about study-time allocation across this 12-lesson course?": {
+      "l1": "Recall the domain III/IV question ranges and the course-lesson mapping they imply.",
+      "l2": "",
+      "l3": "domain weighting, lesson allocation",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748000-orientation.html"
+    },
+    "A vendor pitches its product as having \"general intelligence\" because it performs impressively across writing, coding, and analysis tasks. Why is this a common exam distractor, and what's the correct classification?": {
+      "l1": "Recall the narrow-vs-general AI distinction and the exam's favorite distractor pattern.",
+      "l2": "",
+      "l3": "AI capability classification",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html"
+    },
+    "A rejected job applicant is told an AI system was used to screen applications, but the company still can't explain which specific factors caused the rejection. Which responsible-AI principle is unmet, and why is it distinct from the one that's satisfied?": {
+      "l1": "Recall which of the six responsible-AI principles this scenario is testing and why it's often paired/confused with a neighbor.",
+      "l2": "",
+      "l3": "responsible AI principles, paired concepts",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html"
+    },
+    "A recommendation engine optimized purely for \"time on platform\" starts surfacing increasingly extreme content because that keeps people watching longer, even though nobody intended that outcome. Which AI risk category is this, and how does it differ from complexity/scalability risk?": {
+      "l1": "Recall which AI risk-type category this scenario matches and its distinguishing feature from a neighboring category.",
+      "l2": "",
+      "l3": "AI risk types",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html"
+    },
+    "A firm builds a fraud model in-house for its own team's use, and separately fine-tunes a third-party foundation model into a chatbot it sells to other businesses. What roles does the firm hold, and why is \"pick one role company-wide\" the wrong framing?": {
+      "l1": "Recall the developer/provider/deployer/user framework and why it attaches to the system, not the company.",
+      "l2": "",
+      "l3": "AI role framework",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html"
+    },
+    "What are the 9 stages of the BoK's AI lifecycle policy framework, in order?": {
+      "l1": "Recall the 9-stage lifecycle list near-verbatim, in order.",
+      "l2": "",
+      "l3": "AI lifecycle stages, policy scaffolding",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748002-lifecycle-policies.html"
+    },
+    "A mid-size company adopting AI already has a mature data privacy policy. What's the correct governance move under I.C's \"Job 2,\" and why is \"write a brand-new AI privacy policy\" usually the wrong exam answer?": {
+      "l1": "Recall which of I.C's three \"jobs\" governs updating existing policy versus writing new policy.",
+      "l2": "",
+      "l3": "policy update vs new policy",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748002-lifecycle-policies.html"
+    },
+    "Support staff start pasting customer claim numbers into a free, IT-unapproved public AI chatbot to draft faster responses. Which I.C performance indicator most directly covers preventing this, and which specific policy artifact addresses it?": {
+      "l1": "Recall which of I.C's three jobs covers staff behavior with unapproved AI tools.",
+      "l2": "",
+      "l3": "shadow AI, acceptable use",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748002-lifecycle-policies.html"
+    },
+    "In the BoK's 9-stage lifecycle, what's the difference between \"risk management\" (stage 2) and \"incident management\" (stage 9), and why does the lesson warn against treating risk management as \"done\" once you're past stage 2?": {
+      "l1": "Recall why two of the nine lifecycle stages aren't truly sequential the way the list implies.",
+      "l2": "",
+      "l3": "continuous vs sequential lifecycle stages",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748002-lifecycle-policies.html"
+    },
+    "What is the \"core reframe\" this lesson teaches about the relationship between existing law and AI, and why does it matter practically for a governance professional evaluating a new AI feature?": {
+      "l1": "Recall the lesson's central reframe about existing law versus AI-specific law.",
+      "l2": "",
+      "l3": "existing law vs AI-specific law",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748003-existing-law-and-ai.html"
+    },
+    "An AI resume screener consistently ranks female applicants lower for warehouse-management roles, learned from ten years of male-skewed historical hiring data, with no one intending discrimination. Which body of existing law is implicated, and does intent matter?": {
+      "l1": "Recall which of the four II.B existing-law categories this hiring scenario implicates.",
+      "l2": "",
+      "l3": "existing law categories, disparate impact",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748003-existing-law-and-ai.html"
+    },
+    "A lending chatbot introduces itself as \"Alex, a senior loan specialist,\" never discloses it's software even when asked directly, and a customer relies on its reassurance before being denied. What makes this a consumer-protection issue specifically, as opposed to a lending-decision issue?": {
+      "l1": "Recall which existing-law category this chatbot-impersonation scenario implicates, and why it's not about the underlying decision.",
+      "l2": "",
+      "l3": "consumer protection, deceptive practices",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748003-existing-law-and-ai.html"
+    },
+    "Data minimization and privacy-by-design sit in direct tension with a common ML instinct. What is that instinct, and what should governance do about it?": {
+      "l1": "Recall the ML-instinct-vs-privacy-principle tension the exam likes to test in II.A.",
+      "l2": "",
+      "l3": "data minimization, privacy by design",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748003-existing-law-and-ai.html"
+    },
+    "A company deploys an AI hiring-screening tool that ranks candidates for interviews. Why is \"high-risk\" the correct EU AI Act tier rather than \"prohibited,\" and what does that classification actually require?": {
+      "l1": "Recall why job-screening AI lands in the high-risk tier and not the prohibited tier.",
+      "l2": "",
+      "l3": "EU AI Act risk tiers",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "A company imports a non-EU vendor's GPAI model and fine-tunes it using compute equal to 40% of the original model's training compute before offering it as a customer chatbot. What legal role change does this trigger, and why?": {
+      "l1": "Recall the one-third compute threshold that reclassifies a fine-tuner as a GPAI provider.",
+      "l2": "",
+      "l3": "GPAI substantial modification",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "Under the EU AI Act, how do provider, deployer, importer, and distributor obligations differ, and what single act can reclassify a deployer, importer, or distributor as a provider?": {
+      "l1": "Recall the four EU AI Act operator roles and the reclassification trigger that collapses them into \"provider.\"",
+      "l2": "",
+      "l3": "operator roles, role reclassification",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "What are the four EU AI Act risk tiers from highest to lowest, and what determines which tier a system lands in — the underlying technology or something else?": {
+      "l1": "Recall the four-tier risk pyramid and the key insight about what determines tier placement.",
+      "l2": "",
+      "l3": "risk tier classification logic",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "What are the six core requirements (Articles 9–17) every high-risk EU AI Act system must meet, and which two get tested hardest for being confused with the Article 50 disclosure duty?": {
+      "l1": "Recall the Articles 9–17 requirement list and which two get confused with Article 50.",
+      "l2": "",
+      "l3": "high-risk requirements, Art 13/14 vs Art 50",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "A deployer takes a high-risk hiring-screening system bought from a provider and substantially modifies its scoring logic before rollout. What happens to its obligations, and why doesn't \"we just use the tool, we didn't build it\" work as a shield?": {
+      "l1": "Recall what happens to a deployer's obligations after it substantially modifies a high-risk system.",
+      "l2": "",
+      "l3": "substantial modification, obligation shift",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748004-ai-specific-laws.html"
+    },
+    "An organization wants third-party audit and formal certification that its AI governance program meets a recognized standard. Why is ISO/IEC 42001 the right answer and not 22989 or 42005?": {
+      "l1": "Recall which of the three ISO AI standard numbers is the certifiable one.",
+      "l2": "",
+      "l3": "ISO AI trio, certifiable standard",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748005-global-standards.html"
+    },
+    "Within the NIST AI RMF, why is \"Govern\" described as cross-cutting rather than sequential relative to Map, Measure, and Manage?": {
+      "l1": "Recall why Govern doesn't behave like the other three NIST AI RMF functions.",
+      "l2": "",
+      "l3": "NIST AI RMF functions",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748005-global-standards.html"
+    },
+    "Law versus standard — what's the one-line distinction, and why does ISO/IEC 42001 certification matter in practice even though it's technically voluntary?": {
+      "l1": "Recall the law-vs-standard distinction and why a voluntary standard still carries practical weight.",
+      "l2": "",
+      "l3": "law vs standard",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748005-global-standards.html"
+    },
+    "A team is scoping an assessment of how a new hiring-screening AI system might affect applicants, including foreseeable misuse. Which document guides that process, and how is it different from what 42001 covers?": {
+      "l1": "Recall which of the ISO AI trio governs impact-assessment scoping, and how it differs from the certifiable one.",
+      "l2": "",
+      "l3": "ISO 42005 impact assessment",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748005-global-standards.html"
+    },
+    "During design, a team identifies that their hiring-screening model would likely produce a severe, discriminatory outcome against older candidates, assessed as both likely and severe. Where does this land on the probability/severity matrix, and what's the required first move?": {
+      "l1": "Recall where a severe-and-likely risk lands on the probability/severity matrix and what response tier that demands.",
+      "l2": "",
+      "l3": "probability x severity matrix",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    "A team sets an acceptable false-negative rate for a fraud-detection model before training begins, rather than deciding afterward whether the resulting numbers look \"good enough.\" Which of III.A's eight design/build sub-elements does this illustrate, and how does it differ from requirements gathering?": {
+      "l1": "Recall which of the eight III.A design/build sub-elements this pre-set-threshold behavior illustrates.",
+      "l2": "",
+      "l3": "design/build sub-elements",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    "What are the four responses in the risk mitigation hierarchy, in preferred order, and which is the \"deliberate last resort\"?": {
+      "l1": "Recall the avoid→reduce→transfer→accept hierarchy and which step is the last resort.",
+      "l2": "Your GRC Fundamentals and AI Governance course (2026-07-11) taught the same four dispositions under different labels — accept, mitigate, transfer, avoid — with its own warning that \"logged\" is not a treatment: only a deliberately chosen disposition, made by someone with the authority to make it, counts as managed risk.",
+      "l3": "risk mitigation hierarchy",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    "An internal meeting-notes summarizer occasionally drops a minor, non-critical detail, assessed as low severity and low likelihood. What's the appropriate risk-mitigation response, and why would halting the project be disproportionate?": {
+      "l1": "Recall the appropriate mitigation-hierarchy response for a green-zone (low-severity, low-likelihood) risk.",
+      "l2": "",
+      "l3": "risk acceptance, proportional response",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    "What's the first of III.A's \"five moves,\" and what exam-tested symptom indicates a team skipped it?": {
+      "l1": "Recall the first of III.A's five moves and the symptom that signals it was skipped.",
+      "l2": "",
+      "l3": "business context, use case definition",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748006-governing-design-and-build.html"
+    },
+    "A model shows 96% aggregate accuracy but performs far worse for one demographic subgroup. Why is \"validation testing\" the tempting-but-wrong answer for which testing type would have caught this, and what's the right answer?": {
+      "l1": "Recall which of the seven testing types disaggregates results by subgroup, and which one is the tempting wrong answer.",
+      "l2": "",
+      "l3": "bias testing vs validation testing",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    "A dataset is accurate, correctly labeled, and never tampered with, but was collected entirely from one region while the system will make decisions nationwide. Which data-governance dimension does this fail, and why isn't \"quality\" the right answer?": {
+      "l1": "Recall which of the four data-governance dimensions this regional-mismatch scenario fails.",
+      "l2": "",
+      "l3": "fit-for-purpose vs quality",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    "What's the difference between data provenance and data lineage, and why does governance treat tracking them as infrastructure rather than paperwork?": {
+      "l1": "Recall the provenance-vs-lineage distinction and why both matter operationally, not just as paperwork.",
+      "l2": "",
+      "l3": "data provenance vs lineage",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    "A red team crafts adversarial inputs to force a model into misclassification and separately checks whether training data can be extracted from it. Which of the seven testing types is this, and how does it differ from interpretability testing?": {
+      "l1": "Recall which of the seven testing types covers adversarial attack and extraction probing.",
+      "l2": "",
+      "l3": "security testing vs interpretability testing",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    "Data governance in III.B evaluates four distinct dimensions of a dataset before it touches a model — what are they, and what question does each answer?": {
+      "l1": "Recall the four data-governance dimensions and the distinct question each one answers.",
+      "l2": "",
+      "l3": "data governance dimensions",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748007-governing-data-training-testing.html"
+    },
+    "A hospital upgrades to higher-resolution cameras with different color calibration, and a diagnostic model trained on the old camera's images starts performing worse — even though the true relationship between an image and the correct diagnosis hasn't changed. Is this data drift or model drift, and why?": {
+      "l1": "Recall the data-drift-vs-model-drift distinction and identify which one this camera-upgrade scenario is.",
+      "l2": "Your GRC Fundamentals and AI Governance course (2026-07-11) already flagged drift as a risk category traditional IT risk checklists miss: \"model behavior can change over time with no code deployment to trigger a review\" — this lesson's data-drift/model-drift split is the more precise version of that same idea.",
+      "l3": "data drift vs model drift",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "A recommendation model still reflects pre-pandemic purchasing patterns, and consumer behavior has permanently shifted so the actual relationship between customer features and preferences has changed — not just the raw inputs. Is this data drift or model drift, and why does the fix differ from the other type?": {
+      "l1": "Recall which drift type describes a changed real-world relationship rather than a changed input distribution.",
+      "l2": "Your GRC Fundamentals and AI Governance course (2026-07-11) named drift as a risk category outside traditional IT risk's reach; this lesson sharpens that into two distinct mechanisms — useful to connect back to your own \"no deployment event triggers a review\" framing from that course.",
+      "l3": "data drift vs model drift",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "A governance team maps out likely attackers, valuable assets, attack surfaces, and plausible attack vectors entirely on paper before the system is even built. Which of the four assessment activities is this, and how does it differ from red teaming?": {
+      "l1": "Recall which of the four assessment activities is the on-paper, pre-build one, and its output.",
+      "l2": "",
+      "l3": "threat modeling vs red teaming",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "A team runs automated vulnerability scanners and manual penetration tests against a model's live API, probing for prompt injection and data exfiltration paths. Which assessment activity is this, and how does it differ from an audit?": {
+      "l1": "Recall which of the four assessment activities is the hands-on technical probing one, versus the standard-comparison one.",
+      "l2": "Your GRC Fundamentals and AI Governance course's \"Auditing AI Systems\" lesson (2026-07-11) drilled a parallel confusable-pairs discipline — e.g. trustworthiness (broad governance judgment) vs. reliability (narrow, measurable consistency): \"a tool can be reliable but not fully trustworthy.\"",
+      "l3": "security testing vs audit",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "What is a model card, most precisely, and what's the difference between it and the deep technical documentation file an EU AI Act conformity assessment might require?": {
+      "l1": "Recall what a model card is, precisely, and what it is not.",
+      "l2": "Your GRC Fundamentals and AI Governance course's \"Auditing AI Systems\" lesson (2026-07-11) draws a related pair: accountability audits (who's answerable when the AI makes a bad call) vs. documentation audits (whether artifacts like model cards and datasheets actually exist and are accurate) — \"a system can pass one and fail the other.\"",
+      "l3": "model card definition",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "What are the five root causes of AI incidents named in III.C, and which one is \"the system was fine at release and has degraded since\"?": {
+      "l1": "Recall the five named root causes of AI incidents and which one describes post-release degradation.",
+      "l2": "",
+      "l3": "incident root causes",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html"
+    },
+    "A team wants to ground a generative model's answers in current internal documentation without retraining the model's weights. Which deployment-adaptation technique is this, and how does it differ from fine-tuning?": {
+      "l1": "Recall which adaptation technique grounds answers without touching model weights, and how it differs from fine-tuning.",
+      "l2": "",
+      "l3": "RAG vs fine-tuning",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    "A vendor's standard AI-tool contract is silent on whether it can use your prompts to train its own models, and fully disclaims liability for AI-generated errors onto your organization. What should a governance professional do, and why is \"proceed, it's standard\" the wrong answer?": {
+      "l1": "Recall the correct governance response to a vendor contract silent on data usage with one-sided liability.",
+      "l2": "",
+      "l3": "vendor contract red flags",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    "Why does deploying your own proprietary model generally carry higher potential liability than licensing a comparable vendor model, and why is \"full control means lower liability\" the wrong framing?": {
+      "l1": "Recall why building your own model raises liability exposure rather than lowering it.",
+      "l2": "Your GRC Fundamentals and AI Governance course's \"AI's New Risk Surface\" lesson (2026-07-11) names three adoption-model footprints — SaaS consumer, API integrator, model host — where governance responsibility scales with how much control you have; that \"more control, more owned risk\" logic is the same one driving this lesson's own-model-vs-vendor liability framing.",
+      "l3": "own model vs vendor model liability",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    "What's the core distinction between Domain III and Domain IV governance, using the \"fit\" and \"proof\" framing from IV.A/IV.B?": {
+      "l1": "Recall the fit-vs-proof framing that distinguishes IV.A from IV.B within Domain IV.",
+      "l2": "",
+      "l3": "domain III vs IV, fit vs proof",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    "An AI system doesn't just generate text — it plans a multi-step sequence and autonomously calls external tools/APIs to accomplish a goal with minimal human oversight at each step. What is this architecture called, and why does the lesson flag broad tool access with minimal oversight as almost always the \"wrong\" exam pattern?": {
+      "l1": "Recall the name of the highest-complexity rung on the deployment-adaptation ladder, and why it's the riskiest.",
+      "l2": "",
+      "l3": "agentic architecture",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html"
+    },
+    "A regulator orders an organization to stop offering a biometric-categorization feature to residents of one jurisdiction; the feature and the rest of the system keep running normally everywhere else. Is this deactivation or localization, and what's the tell?": {
+      "l1": "Recall the deactivate-vs-localize distinction and the tell that separates them.",
+      "l2": "",
+      "l3": "deactivate vs localize",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "A team runs a penetration test against a live, in-production AI feature eighteen months after launch, probing whether a newly discovered jailbreak technique compromises it. Which sub-domain governs this — III.C or IV.C — and what's the deciding signal?": {
+      "l1": "Recall the lifecycle-stage test for telling III.C activities apart from IV.C activities that share a tool name.",
+      "l2": "",
+      "l3": "III.C vs IV.C lifecycle signal",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "A deployed hiring-support chatbot ends up being used by managers to auto-draft performance-improvement warnings — a use case the original design documentation never anticipated. Whose governance responsibility is it to catch this, and why can't the builder's pre-release threat modeling have covered it?": {
+      "l1": "Recall whose responsibility secondary/unintended-use forecasting is, and why the builder's threat modeling can't substitute for it.",
+      "l2": "",
+      "l3": "secondary use forecasting",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "What are IV.C's four pillars for applying governance to a live deployment, and which one covers teaching humans when to override or escalate rather than trust the output?": {
+      "l1": "Recall the four IV.C governance pillars and which one is about teaching humans, not the system.",
+      "l2": "",
+      "l3": "IV.C four pillars",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "What is the purpose of an external communication plan under IV.C, and why does it need to be set up in advance rather than improvised?": {
+      "l1": "Recall the purpose of an external communication plan and why advance planning matters more than good intentions in the moment.",
+      "l2": "",
+      "l3": "external communication plan",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "Why does IV.C list \"audits, red teaming, threat modeling, and security testing\" as a distinct sub-domain from III.C rather than folding them in as already-covered, given they're literally the same four tools?": {
+      "l1": "Recall why the same four assessment tools earn a separately-tested sub-domain in IV.C instead of being treated as redundant with III.C.",
+      "l2": "",
+      "l3": "III.C vs IV.C tool reapplication",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html"
+    },
+    "Meridian Consumer Finance integrates a third-party general-purpose LLM into its loan portal; the model reviews applicant data and returns an automated approve/deny decision with no human review, and the product team internally calls it \"just a chatbot feature.\" What's the correct EU AI Act classification, and why doesn't the GPAI label or the \"chatbot\" framing change it?": {
+      "l1": "Recall why an internal \"chatbot\" label and a general-purpose underlying model don't override the actual use-case-driven risk classification.",
+      "l2": "",
+      "l3": "credit scoring classification, GPAI vs use-case tier",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748011-exam-strategy-and-recap.html"
+    },
+    "Anchorpoint Bank's fraud model's false-negative rate has crept up over two quarters with no retraining or code changes, traced to a shift in customer transaction patterns after a new payment feature launched. What phenomenon is this, and which lifecycle stage does the response belong to?": {
+      "l1": "Recall which drift phenomenon this is, and which numbered lifecycle stage the resulting response belongs to.",
+      "l2": "",
+      "l3": "drift plus lifecycle-stage response",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748011-exam-strategy-and-recap.html"
+    },
+    "Volt Analytics licenses a resume-screening model to Harborline Retail, which fine-tunes it on its own data and changes its intended purpose from \"keyword matching\" to \"final hiring recommendation\" without further input from Volt. What happens to Harborline's obligations under the EU AI Act's role framework?": {
+      "l1": "Recall what happens to a licensee's obligations after it substantially modifies and repurposes a licensed system.",
+      "l2": "",
+      "l3": "substantial modification, changed intended purpose",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748011-exam-strategy-and-recap.html"
+    },
+    "Fernbridge Analytics completes ISO/IEC 42001 certification and tells customers its AI products are \"fully governed and compliant,\" but hasn't updated post-launch monitoring, incident-reporting, or downstream-harm review since the audit six months ago. What's the accurate read on this claim?": {
+      "l1": "Recall the gap between what an ISO 42001 certification actually proves and what an ongoing deployment governance claim requires.",
+      "l2": "",
+      "l3": "certification vs ongoing compliance",
+      "source": "engram-quest/lessons/aigp-certification/lsn-1786043748011-exam-strategy-and-recap.html"
+    }
+  }
+}

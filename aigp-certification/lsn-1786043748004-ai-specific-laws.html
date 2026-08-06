@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>II.C — AI-Specific Laws: Risk Tiers &amp; Core Requirements</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; min-width: 560px; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+.num { font-variant-numeric: tabular-nums; color: var(--accent2); font-weight: 600; }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.stat-card .num { display: block; font-size: 1.4em; margin-bottom: 2px; }
+.stat-card .label { color: var(--muted); font-size: 0.85em; }
+
+/* Risk pyramid */
+.pyramid-wrap { overflow-x: auto; margin: 24px 0; }
+.pyramid { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 280px; }
+.pyr-tier {
+  border-radius: 8px; padding: 12px 16px; text-align: center; color: #0f1117; font-weight: 600;
+}
+.pyr-tier .pyr-name { font-size: 0.95em; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 4px; }
+.pyr-tier .pyr-examples { font-weight: 400; font-size: 0.82em; line-height: 1.5; }
+.pyr-prohibited { width: 40%; background: linear-gradient(135deg, var(--red), #dc2626); }
+.pyr-high { width: 62%; background: linear-gradient(135deg, var(--yellow), #f59e0b); }
+.pyr-limited { width: 84%; background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #1a0a0f; }
+.pyr-minimal { width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.pyr-minimal .pyr-name { color: var(--muted); }
+@media (max-width: 600px) {
+  .pyr-tier { width: 100% !important; }
+}
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+.role-tag {
+  display: inline-block; font-size: 0.75em; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.03em; padding: 2px 9px; border-radius: 999px; margin-bottom: 4px;
+}
+.role-provider { color: var(--red); border: 1px solid rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); }
+.role-deployer { color: var(--yellow); border: 1px solid rgba(251,191,36,0.4); background: rgba(251,191,36,0.08); }
+.role-importer { color: var(--accent2); border: 1px solid rgba(244,114,182,0.4); background: rgba(244,114,182,0.08); }
+.role-distributor { color: var(--green); border: 1px solid rgba(52,211,153,0.4); background: rgba(52,211,153,0.08); }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 5 of 12 &middot; II.C</div>
+<h1>AI-Specific Laws: Risk Tiers &amp; Core Requirements</h1>
+<p class="subtitle">Domain II.C alone is worth 6&ndash;8 of the exam's 100 questions &mdash; the single densest sub-domain in the whole BoK. This lesson uses the EU AI Act as the worked example, because it's the most fully-implemented AI-specific risk-tiered law and the one the BoK names directly.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>AI-specific law is genuinely new territory: unlike Lesson 4's "existing law applied to AI," these are laws written <em>for</em> AI from the ground up, with their own vocabulary (provider, deployer, conformity assessment, systemic risk). The exam rewards precision here &mdash; knowing that a chatbot and a hiring tool sit in <em>different</em> tiers with <em>different</em> obligations is exactly the kind of distinction a scenario question will probe.</p>
+</div>
+
+<h2>One law, four risk tiers</h2>
+<p>The EU AI Act (Regulation (EU) 2024/1689) doesn't regulate "AI" as one thing. It sorts every AI system into one of four tiers based on the risk it poses to health, safety, or fundamental rights &mdash; and each tier carries a completely different weight of obligation. Higher risk, heavier compliance; lower risk, lighter touch.</p>
+
+<div class="pyramid-wrap">
+<div class="pyramid">
+  <div class="pyr-tier pyr-prohibited">
+    <div class="pyr-name">Prohibited (Art. 5)</div>
+    <div class="pyr-examples">Social scoring &middot; subliminal/manipulative techniques &middot; exploiting vulnerabilities &middot; untargeted facial-image scraping &middot; emotion inference in workplaces/schools &middot; biometric categorization inferring race, politics, religion, sexual orientation &middot; real-time remote biometric ID in public spaces by law enforcement (narrow exceptions)</div>
+  </div>
+  <div class="pyr-tier pyr-high">
+    <div class="pyr-name">High-Risk (Annex III &amp; I)</div>
+    <div class="pyr-examples">Hiring/HR screening &middot; credit scoring &middot; critical infrastructure &middot; education/exam scoring &middot; law enforcement risk-assessment &middot; migration/border control &middot; justice &amp; democratic processes &middot; AI embedded in regulated products (medical devices, machinery, toys)</div>
+  </div>
+  <div class="pyr-tier pyr-limited">
+    <div class="pyr-name">Limited Risk (Art. 50)</div>
+    <div class="pyr-examples">Chatbots &middot; deepfakes &amp; AI-generated content &middot; emotion-recognition systems (non-prohibited uses) &mdash; disclosure/labeling obligations only</div>
+  </div>
+  <div class="pyr-tier pyr-minimal">
+    <div class="pyr-name">Minimal Risk</div>
+    <div class="pyr-examples">Spam filters &middot; AI-enabled video games &middot; most recommender systems &mdash; the vast majority of everyday AI, no mandatory obligations</div>
+  </div>
+</div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>The tiers are about <strong>use context</strong>, not underlying technology. The same large language model can power a minimal-risk customer-service FAQ bot, a limited-risk chatbot needing disclosure, and a high-risk resume-screening tool &mdash; depending entirely on what it's <em>used for</em>. The exam will test whether you can classify a described <em>use</em>, not a described <em>model</em>.</p>
+</div>
+
+<h2>Tier 1: Prohibited (Article 5) &mdash; no compliance pathway</h2>
+<p>These practices are banned outright inside the EU. There is no conformity assessment, no documentation package, no mitigation that makes them legal &mdash; the only compliant option is not deploying them. Article 5 covers eight practices, including:</p>
+<ul>
+  <li><strong>Subliminal, manipulative, or deceptive techniques</strong> that materially distort behavior and cause significant harm.</li>
+  <li><strong>Exploiting vulnerabilities</strong> of a person or group due to age, disability, or socio-economic situation.</li>
+  <li><strong>Social scoring</strong> by public or private actors that leads to detrimental or unfavorable treatment in unrelated contexts.</li>
+  <li><strong>Individual criminal-risk prediction</strong> based solely on profiling or personality traits (predictive policing without other objective evidence).</li>
+  <li><strong>Untargeted scraping</strong> of facial images from the internet or CCTV to build or expand facial-recognition databases.</li>
+  <li><strong>Emotion inference</strong> in workplaces and educational institutions (narrow medical/safety exceptions).</li>
+  <li><strong>Biometric categorization</strong> to infer race, political opinions, trade union membership, religious beliefs, or sexual orientation.</li>
+  <li><strong>Real-time remote biometric identification</strong> in publicly accessible spaces for law enforcement &mdash; permitted only under narrow, judicially-authorized exceptions (searching for a specific victim, preventing an imminent threat, or prosecuting a serious crime).</li>
+</ul>
+
+<h2>Tier 2: High-risk &mdash; Annex III &amp; Annex I</h2>
+<p>High-risk systems are legal to deploy &mdash; but only after clearing a substantial compliance bar. Two annexes define this tier:</p>
+<ul>
+  <li><strong>Annex III (standalone high-risk systems)</strong> covers eight sensitive areas: biometrics, critical infrastructure, education (e.g., exam scoring, admissions), employment (hiring/HR screening tools), access to essential private and public services (credit scoring, insurance, benefits eligibility), law enforcement, migration/asylum/border control, and administration of justice &amp; democratic processes.</li>
+  <li><strong>Annex I (embedded high-risk systems)</strong> covers AI used as a safety component in products already regulated under EU product-safety law &mdash; medical devices, machinery, toys, lifts, aviation, and vehicles &mdash; where the AI's failure could cause physical harm.</li>
+</ul>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>"High-risk" does not mean "banned." It means "deployable, but only with a full conformity assessment, documented risk management, human oversight, and registration before it ever reaches the market." Exam questions often test whether you'll confuse a high-risk system (compliance-heavy but legal) with a prohibited one (illegal regardless of compliance effort). A resume-screening AI is high-risk, not prohibited &mdash; get that distinction wrong and you'll misjudge half the scenario questions in this domain.</p>
+</div>
+
+<h2>Tier 3: Limited risk &mdash; Article 50 transparency</h2>
+<p>Limited-risk systems carry one obligation: tell people they're interacting with AI, or that content is AI-generated. No conformity assessment, no technical documentation package &mdash; just disclosure. Covered systems include chatbots (must disclose they're AI, unless obvious from context), AI-generated or manipulated image/audio/video content ("deepfakes," which must be labeled as artificially generated), and emotion-recognition or biometric-categorization systems used in non-prohibited contexts (subjects must be informed).</p>
+
+<h2>Tier 4: Minimal risk</h2>
+<p>This is where most AI actually lives: spam filters, AI-enabled video games, inventory-forecasting tools, most recommender systems. No mandatory obligations attach under the Act &mdash; providers are only <em>encouraged</em> to adopt voluntary codes of conduct. If a described system doesn't touch a sensitive Annex III domain, isn't prohibited under Article 5, and doesn't involve generative content or a chatbot interface, minimal risk is very likely the right answer.</p>
+
+<h2>Six requirements every high-risk system must meet (Articles 9&ndash;17)</h2>
+<p>Once a system lands in the high-risk tier, its provider must satisfy a structured set of obligations before placing it on the market and throughout its lifecycle.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Article</th><th>Requirement</th><th>What it means in practice</th></tr></thead>
+<tbody>
+<tr><td class="num">Art. 9</td><td>Risk management system</td><td>A continuous, documented, lifecycle-long process: identify foreseeable risks, estimate/evaluate them under intended use <em>and</em> reasonably foreseeable misuse, feed in post-market monitoring data, adopt targeted mitigations, review regularly.</td></tr>
+<tr><td class="num">Art. 10</td><td>Data &amp; data governance</td><td>Training/validation/testing data must be relevant, representative, and examined for bias; appropriate statistical properties for the population the system will affect.</td></tr>
+<tr><td class="num">Art. 11</td><td>Technical documentation</td><td>A detailed file (Annex IV) describing the system's design, purpose, performance metrics, and risk-management measures &mdash; kept current and available to regulators.</td></tr>
+<tr><td class="num">Art. 12</td><td>Record-keeping</td><td>Automatic logging of events across the system's lifetime, enabling traceability of outputs and post-incident investigation.</td></tr>
+<tr><td class="num">Art. 13</td><td>Transparency to deployers</td><td>Clear instructions for use: capabilities, limitations, expected accuracy, and the human-oversight measures deployers need to put in place.</td></tr>
+<tr><td class="num">Art. 14</td><td>Human oversight</td><td>Built-in measures letting a human understand, monitor, and if necessary override or stop the system &mdash; not just a theoretical "human in the loop."</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Two more pieces close the loop: <strong>Article 15</strong> requires accuracy, robustness, and cybersecurity appropriate to the system's purpose, and <strong>Article 17</strong> requires providers to run a documented <strong>quality management system</strong> covering their whole compliance process &mdash; not just the AI system itself, but the organizational processes (design controls, testing procedures, post-market monitoring plan) that produced it.</p>
+
+<h2>Human oversight, transparency, and quality management &mdash; the three that get tested hardest</h2>
+<p>The BoK singles these three out, and for good reason &mdash; they're the requirements most often confused with each other or with the limited-risk Article 50 disclosure duty.</p>
+<ul class="tip-list">
+  <li><strong>Human oversight (Art. 14)</strong> is about the <em>deployer's</em> ability to intervene in a live high-risk system &mdash; understand its outputs, spot when it's wrong, and stop or override it. This is designed into the system by the provider, but exercised by the deployer's staff.</li>
+  <li><strong>Transparency &amp; notification</strong> splits in two: Article 13 is provider-to-deployer (instructions for safe use of a high-risk system), while Article 50 is provider/deployer-to-<em>end user</em> (disclosing AI interaction or AI-generated content) &mdash; and Article 50 applies far more broadly, to limited-risk systems too, not just high-risk ones.</li>
+  <li><strong>Quality management (Art. 17)</strong> is organizational, not technical: it's the provider's internal system of policies and procedures ensuring every high-risk product they ship actually complies, release after release &mdash; closer to ISO 9001 territory than to a single system's risk log.</li>
+</ul>
+
+<p>Before a high-risk system reaches the market, its provider must also complete a <strong>conformity assessment</strong> (self-assessment for most Annex III systems, or third-party "notified body" assessment for certain categories like biometrics), issue an EU declaration of conformity, affix the CE marking, and register the system in the EU's public high-risk AI database. Certain deployers &mdash; notably public bodies and providers of essential private services like banking and insurance &mdash; must also run a <strong>Fundamental Rights Impact Assessment (Art. 27)</strong> before putting a high-risk system into use.</p>
+
+<h2>GPAI: a separate obligation track entirely</h2>
+<p>General-purpose AI (GPAI) models &mdash; think large foundation/language models sold to be built on top of, rather than deployed for one specific use &mdash; don't fit the risk-tier ladder above. They get their own chapter (Chapter V) with two obligation levels.</p>
+
+<div class="stat-grid">
+  <div class="stat-card"><span class="num">All GPAI</span><span class="label">Art. 53 baseline: applies since 2 Aug 2025</span></div>
+  <div class="stat-card"><span class="num">10²⁵ FLOP</span><span class="label">presumed systemic-risk training-compute threshold</span></div>
+  <div class="stat-card"><span class="num">1/3 rule</span><span class="label">fine-tuning past this share of original compute ⇒ you're a provider</span></div>
+</div>
+
+<p><strong>Article 53 (baseline, every GPAI provider):</strong> maintain technical documentation (Annex XI), provide documentation to downstream integrators (Annex XII), publish a copyright policy addressing text-and-data-mining opt-outs, and publish a sufficiently detailed public summary of training content per the Commission's template.</p>
+
+<p><strong>Article 55 (systemic-risk GPAI providers only):</strong> a model is presumed to carry systemic risk once cumulative training compute reaches roughly <strong>10²⁵ FLOPs</strong> &mdash; a rebuttable presumption, and the Commission can also designate a model as systemic-risk by other criteria (capabilities, reach, user count). These providers face four additional duties on top of Article 53: state-of-the-art model evaluation including adversarial testing, systemic-risk assessment and mitigation, serious-incident reporting to the AI Office, and cybersecurity protection for the model and its infrastructure.</p>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Fine-tuning someone else's GPAI model can make <em>you</em> a provider under the Act. The Commission's GPAI Guidelines set an indicative threshold: if the compute used for your modification exceeds <strong>one-third of the original model's training compute</strong>, the modification is presumed "substantial," and you step into the shoes of a provider for that modified model &mdash; with your own Article 53 (or 55) obligations attached to it.</p>
+</div>
+
+<h2>Enforcement and penalties (Article 99)</h2>
+<p>Enforcement runs on two tracks: the <strong>AI Office</strong>, established within the European Commission, supervises GPAI models directly and coordinates overall enforcement; each member state's <strong>national market surveillance authority</strong> handles ex-post checks on AI systems already on the market, with powers to demand documents, evaluate systems, and impose fines. A <strong>European AI Board</strong> (member-state representatives), a <strong>Scientific Panel</strong> (independent experts), and an <strong>Advisory Forum</strong> (stakeholders) round out the governance structure.</p>
+
+<p>Penalties scale with the severity of the violation, using a "whichever is higher" formula between a flat euro amount and a percentage of global annual turnover:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Violation</th><th>Maximum fine</th></tr></thead>
+<tbody>
+<tr><td>Article 5 prohibited practices</td><td class="num">€35M or 7% global turnover</td></tr>
+<tr><td>Other operator/notified-body obligations</td><td class="num">€15M or 3% global turnover</td></tr>
+<tr><td>Incorrect/incomplete/misleading info to authorities</td><td class="num">€7.5M or 1% global turnover</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>SMEs and startups get relief on this scale: their fines are capped at whichever figure is <em>lower</em> between the flat amount and the percentage, instead of whichever is higher.</p>
+
+<h2>Same law, different obligations: provider vs. deployer vs. importer vs. distributor</h2>
+<p>This is a classic exam trap. The Act defines four distinct operator roles, and a question will often describe a company's situation and ask which role &mdash; and therefore which obligations &mdash; applies. The roles are not interchangeable, and one company can hold more than one role for different systems.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Role</th><th>Who they are</th><th>Core obligations</th></tr></thead>
+<tbody>
+<tr>
+  <td><span class="role-tag role-provider">Provider</span></td>
+  <td>Develops the system (or has it developed) and places it on the market or puts it into service under its own name.</td>
+  <td>The heavy lift: risk management system, data governance, technical documentation, conformity assessment, quality management system, CE marking, EU database registration, post-market monitoring.</td>
+</tr>
+<tr>
+  <td><span class="role-tag role-deployer">Deployer</span></td>
+  <td>Uses the system under its own authority in a professional capacity (not personal, non-professional use).</td>
+  <td>Follow the provider's instructions, ensure competent human oversight in practice, monitor operation, keep logs, run a Fundamental Rights Impact Assessment where required, inform affected individuals, report serious incidents to the provider.</td>
+</tr>
+<tr>
+  <td><span class="role-tag role-importer">Importer</span></td>
+  <td>EU-based entity that places a non-EU provider's system on the EU market.</td>
+  <td>Verify the provider completed conformity assessment, holds technical documentation and instructions, and has an EU authorized representative; confirm CE marking before importing; keep a copy of the conformity documentation.</td>
+</tr>
+<tr>
+  <td><span class="role-tag role-distributor">Distributor</span></td>
+  <td>Makes a system available on the EU market without being its provider or importer (e.g., a reseller).</td>
+  <td>Verify CE marking, declaration of conformity, and instructions are present before distributing; ensure storage/transport conditions don't compromise compliance; take corrective action if issues surface post-release.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p><strong>Role reclassification:</strong> a deployer, importer, or distributor that puts its own name/trademark on a high-risk system, or makes a <em>substantial modification</em> to one, is automatically reclassified as a <strong>provider</strong> and inherits the full provider obligation set &mdash; risk management, technical documentation, conformity assessment, all of it. "We just use the tool, we didn't build it" is not a reliable shield once you've substantially modified what you're using. The same substantial-modification logic applies to GPAI models via the one-third compute rule above.</p>
+</div>
+
+<h2>Beyond the EU: other AI-specific laws exist</h2>
+<p>The EU AI Act is the BoK's primary worked example because it's the most complete risk-tiered regime in force, but it isn't the only AI-specific law. <strong>South Korea's AI Basic Act</strong> took effect 22 January 2026 and uses a similar structure &mdash; "high-impact" AI in sectors like healthcare, energy, employment, and public safety carries mandatory risk management and impact-assessment duties, plus a separate "high-performance AI" category (compute-based, roughly 10&times; the EU's GPAI threshold) with its own obligations; the law includes a roughly one-year grace period on fines. In the United States, there's no single federal AI-specific statute yet &mdash; instead a patchwork of state and local laws (e.g., Colorado's AI Act framework for high-risk automated decisions, New York City's Local Law 144 bias audits for hiring tools) applies risk-tiered concepts narrowly by sector. Expect the exam to test that you recognize the <em>pattern</em> (risk-tiering, provider/deployer-style role splits) generalizes beyond the EU, more than it tests deep detail on any non-EU regime.</p>
+
+<h2>Timeline: what's actually in force right now</h2>
+<p>The Act phases in over several years, and one deadline moved recently &mdash; know the current state, not just the original 2024 text.</p>
+
+<div class="stat-grid">
+  <div class="stat-card"><span class="num">2 Feb 2025</span><span class="label">Prohibited practices (Art. 5) + AI literacy duties in force</span></div>
+  <div class="stat-card"><span class="num">2 Aug 2025</span><span class="label">GPAI obligations (Ch. V) + governance bodies stood up</span></div>
+  <div class="stat-card"><span class="num">2 Aug 2026</span><span class="label">Art. 50 transparency/labeling duties in force</span></div>
+  <div class="stat-card"><span class="num">2 Dec 2027</span><span class="label">High-risk Annex III obligations (delayed from Aug 2026)</span></div>
+  <div class="stat-card"><span class="num">2 Aug 2028</span><span class="label">High-risk Annex I (embedded-product) obligations</span></div>
+</div>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>In 2026, the EU's "Digital Omnibus" simplification package pushed the standalone high-risk (Annex III) compliance deadline from 2 August 2026 to <strong>2 December 2027</strong> &mdash; a 16-month reprieve, finalized by the Council on 29 June 2026. Article 50 transparency duties were <em>not</em> delayed and remain on the original August 2026 date. If your knowledge of this Act predates mid-2026, this is exactly the kind of detail that will have quietly gone stale &mdash; AI-specific law moves fast, and the exam is dated to the current BoK, not to whatever you last read.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. A company classifies a job-screening AI tool that ranks candidates for interviews. Which risk tier applies, and what does that trigger?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Prohibited &mdash; profiling people for employment decisions is banned outright</div>
+  <div class="quiz-opt">High-risk (Annex III, employment) &mdash; triggers risk management, data governance, technical documentation, human oversight, and conformity assessment before market placement</div>
+  <div class="quiz-opt">Limited-risk &mdash; the company just needs to disclose that AI is involved in screening</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. A company imports a GPAI model built by a vendor outside the EU and fine-tunes it, using compute equal to 40% of the original model's training compute, before offering it as a customer-facing chatbot. What follows?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Nothing changes &mdash; only the original vendor ever holds GPAI provider obligations</div>
+  <div class="quiz-opt">The company is purely a deployer; fine-tuning doesn't affect legal role under the Act</div>
+  <div class="quiz-opt">Because the fine-tuning compute exceeds the one-third threshold, the company becomes a provider of the modified GPAI model (inheriting Art. 53 obligations for it) and also carries Art. 50 transparency duties for the chatbot itself</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. An EU-based HR software firm buys a hiring-screening AI system from a US vendor and offers it to its EU clients under its own resale terms, unmodified. Which operator role does it hold?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Deployer &mdash; because it's an HR software company</div>
+  <div class="quiz-opt">Importer &mdash; it's bringing a non-EU provider's system onto the EU market and must verify the provider's conformity documentation before doing so</div>
+  <div class="quiz-opt">Provider &mdash; reselling a system makes you its provider</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. A large company violates Article 5's prohibition on social scoring. What's the maximum administrative fine?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Up to €15M or 3% of global annual turnover, whichever is higher</div>
+  <div class="quiz-opt">Up to €7.5M or 1% of global annual turnover, whichever is higher</div>
+  <div class="quiz-opt">Up to €35M or 7% of global annual turnover, whichever is higher</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. A deployer takes a high-risk hiring-screening system it bought from a provider and substantially modifies its scoring logic before rolling it out. What happens to its obligations?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Nothing &mdash; obligations always stay with whoever originally built the system</div>
+  <div class="quiz-opt">It becomes a distributor and only needs to verify CE marking</div>
+  <div class="quiz-opt">It is reclassified as a provider and inherits the full provider obligation set: risk management, technical documentation, conformity assessment, and the rest</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">iapp.org/certify/aigp</a> (AIGP Body of Knowledge v2.1, effective 2 Feb 2026) &middot; <a href="https://artificialintelligenceact.eu/article/5/" target="_blank">EU AI Act &mdash; Article 5 (Prohibited Practices)</a> &middot; <a href="https://artificialintelligenceact.eu/article/26/" target="_blank">Article 26 (Deployer Obligations)</a> &middot; <a href="https://artificialintelligenceact.eu/article/55/" target="_blank">Article 55 (Systemic-Risk GPAI)</a> &middot; <a href="https://artificialintelligenceact.eu/article/99/" target="_blank">Article 99 (Penalties)</a> &middot; <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/" target="_blank">Council of the EU &mdash; Digital Omnibus final approval, 29 June 2026</a> (high-risk Annex III deadline moved to 2 Dec 2027) &middot; <a href="https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways" target="_blank">Cooley &mdash; South Korea's AI Basic Act overview</a>.</p>
+  <p>Have a question about how a specific scenario would classify, or want to stress-test your own understanding of provider vs. deployer? Ask your AI teacher &mdash; that's what it's here for.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! Employment is one of Annex III's eight high-risk domains. That triggers the full Articles 9–17 package: risk management, data governance, technical documentation, human oversight, and conformity assessment before the tool ever screens a real candidate.",
+      "✓ Correct! The Commission's GPAI Guidelines treat fine-tuning above one-third of the original model's training compute as a substantial modification — the fine-tuner steps into provider obligations for that modified model, on top of Article 50 disclosure duties for the resulting chatbot.",
+      "✓ Correct! Bringing a non-EU provider's system onto the EU market — without modifying it — is the textbook importer role: verify the provider's conformity assessment, technical documentation, and CE marking before placing it on the market.",
+      "✓ Correct! Article 5 violations carry the Act's steepest tier: up to €35M or 7% of global annual turnover, whichever is higher — the maximum penalty in the entire enforcement structure.",
+      "✓ Correct! Substantially modifying a high-risk system reclassifies you as its provider under the Act — you inherit the full compliance burden for what you changed, regardless of who built the original."
+    ],
+    wrong: [
+      "✗ Not quite — job screening isn't banned; it's high-risk. High-risk means deployable-with-heavy-compliance, not prohibited. Don't confuse the two tiers.",
+      "✗ Not quite — 40% training compute exceeds the one-third substantial-modification threshold, which shifts provider obligations onto the fine-tuning company for the modified model, in addition to chatbot transparency duties.",
+      "✗ Not quite — a deployer uses a system in its own operations; a provider builds it. Bringing an unmodified non-EU system onto the EU market for resale is the importer role specifically.",
+      "✗ Not quite — €35M/7% is the top tier, reserved for Article 5 prohibited-practice violations specifically; the other figures apply to lesser violations.",
+      "✗ Not quite — obligations aren't fixed to the original manufacturer. A substantial modification shifts provider-level obligations onto whoever made the change."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      const idx = Array.from(document.querySelectorAll(".quiz-options")).indexOf(group);
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[idx];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[idx];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

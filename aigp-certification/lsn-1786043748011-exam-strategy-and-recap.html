@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone: Scenario Practice &amp; Full Domain Recap</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Domain weight map */
+.domain-map { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.domain-block {
+  flex: 1 1 180px; background: var(--surface); border-radius: 12px; padding: 16px 16px 14px;
+  border: 1px solid var(--border); border-top: 4px solid var(--accent);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.domain-block.d2 { border-top-color: var(--accent2); }
+.domain-block.d3 { border-top-color: var(--yellow); }
+.domain-block.d4 { border-top-color: var(--green); }
+.domain-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.domain-letter { font-size: 1.5em; font-weight: 800; color: var(--text); }
+.domain-qcount { font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.domain-title { font-size: 0.9em; color: var(--muted); margin-top: -6px; }
+.sub-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip {
+  font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.8em; font-weight: 700;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--text);
+}
+.chip.dense { background: rgba(244,114,182,0.18); border-color: var(--accent2); color: var(--accent2); }
+.map-caption { color: var(--muted); font-size: 0.85em; margin-top: -6px; }
+
+/* Recap list */
+.recap-domain { margin: 22px 0 6px; }
+.recap-domain-title { font-size: 0.85em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.recap-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.recap-item:last-child { border-bottom: none; }
+.recap-badge {
+  flex: 0 0 auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.85em;
+  color: var(--accent); background: rgba(251,113,133,0.1); border: 1px solid rgba(251,113,133,0.3);
+  border-radius: 6px; padding: 4px 8px; height: fit-content; min-width: 42px; text-align: center;
+}
+.recap-text { flex: 1 1 auto; font-size: 0.96em; }
+.recap-text strong { color: var(--text); }
+
+/* Study checklist */
+.priority-list { padding-left: 0; list-style: none; margin: 16px 0; counter-reset: pr; }
+.priority-list li {
+  position: relative; padding: 12px 14px 12px 46px; margin-bottom: 10px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; counter-increment: pr;
+}
+.priority-list li::before {
+  content: counter(pr); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #1a1010;
+  font-weight: 800; font-size: 0.8em; display: flex; align-items: center; justify-content: center;
+}
+.priority-list .weight-tag { color: var(--accent2); font-weight: 700; font-size: 0.85em; }
+
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+
+/* Scenario cards */
+.scenario {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 18px 0 22px;
+}
+.scenario-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.scenario-tag {
+  font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.72em; font-weight: 700;
+  color: var(--accent); background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.35);
+  border-radius: 999px; padding: 3px 10px;
+}
+.scenario-body { color: var(--text); font-size: 0.97em; margin-bottom: 4px; }
+.scenario-body em { color: var(--muted); }
+
+.quiz { margin-top: 8px; }
+.quiz > h3 { color: var(--text); font-size: 1.15em; margin-bottom: 4px; }
+.quiz-q { font-weight: 600; margin: 10px 0 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 8px; font-size: .92em; line-height: 1.55; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 10px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+.done-banner {
+  margin-top: 40px; padding: 20px 22px; border-radius: 12px; text-align: center;
+  background: linear-gradient(135deg, rgba(251,113,133,0.14), rgba(244,114,182,0.14));
+  border: 1px solid rgba(251,113,133,0.35);
+}
+.done-banner .big { font-size: 1.15em; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+
+@media (max-width: 600px) {
+  .domain-map { flex-direction: column; }
+  .recap-item { flex-direction: column; gap: 4px; }
+  .recap-badge { width: fit-content; }
+}
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 12 of 12 &middot; Capstone</div>
+<h1>Scenario Practice &amp; Full Domain Recap</h1>
+<p class="subtitle">No new material today. This lesson is the exam-day dress rehearsal: a fast cross-reference through all four domains and thirteen sub-domains, a study-time checklist weighted by how the exam actually scores, and eight scenario questions built the way the real thing is built &mdash; situations that make you reach across more than one sub-domain to find the right answer.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>About 30% of the 100 questions on the real AIGP exam are scenario-based, and scenario questions are where isolated recall quietly fails you. You can know the EU AI Act's four risk tiers cold and still miss a question that also requires knowing the developer/provider/deployer distinction, or the difference between model drift and data drift, in the <em>same</em> item. That's the skill this lesson drills: not "what do I know," but "which pieces of what I know does this situation need, and in what order."</p>
+</div>
+
+<h2>The full recap: 4 domains, 13 sub-domains, one pass</h2>
+<p>Read this once as a genuine self-check, not a skim. If any line doesn't ring a bell, that's your signal for where to spend the next study session &mdash; not a reason to panic before an exam you've already built eleven lessons of foundation for.</p>
+
+<div class="domain-map">
+  <div class="domain-block d1">
+    <div class="domain-head"><span class="domain-letter">I</span><span class="domain-qcount">16&ndash;20 Q</span></div>
+    <div class="domain-title">Foundations of AI</div>
+    <div class="sub-chips"><span class="chip">I.A</span><span class="chip">I.B</span><span class="chip">I.C</span></div>
+  </div>
+  <div class="domain-block d2">
+    <div class="domain-head"><span class="domain-letter">II</span><span class="domain-qcount">19&ndash;23 Q</span></div>
+    <div class="domain-title">Existing &amp; AI-Specific Laws</div>
+    <div class="sub-chips"><span class="chip">II.A</span><span class="chip">II.B</span><span class="chip dense">II.C</span><span class="chip">II.D</span></div>
+  </div>
+  <div class="domain-block d3">
+    <div class="domain-head"><span class="domain-letter">III</span><span class="domain-qcount">21&ndash;25 Q</span></div>
+    <div class="domain-title">Design, Build &amp; Governance</div>
+    <div class="sub-chips"><span class="chip">III.A</span><span class="chip">III.B</span><span class="chip">III.C</span></div>
+  </div>
+  <div class="domain-block d4">
+    <div class="domain-head"><span class="domain-letter">IV</span><span class="domain-qcount">21&ndash;25 Q</span></div>
+    <div class="domain-title">Deployment &amp; Use</div>
+    <div class="sub-chips"><span class="chip">IV.A</span><span class="chip">IV.B</span><span class="chip">IV.C</span></div>
+  </div>
+</div>
+<p class="map-caption">Block width is roughly proportional to each domain's share of the 85 scored questions. The pink chip (II.C) is the single densest sub-domain in the entire BoK at 6&ndash;8 questions alone &mdash; more than some whole domains carry.</p>
+
+<div class="recap-domain">
+  <div class="recap-domain-title">Domain I &mdash; Foundations of AI (16&ndash;20 Q)</div>
+  <div class="recap-item"><div class="recap-badge">I.A</div><div class="recap-text"><strong>AI concepts &amp; risk.</strong> What AI/ML actually are, the risk and harm categories (bias, opacity, security, safety), the characteristics that make AI uniquely hard to govern (autonomy, complexity, data-dependency, opacity), and the responsible-AI principles (fairness, transparency, accountability, safety) that everything downstream traces back to.</div></div>
+  <div class="recap-item"><div class="recap-badge">I.B</div><div class="recap-text"><strong>Roles &amp; org expectations.</strong> Developer, provider, deployer, and user are task labels tied to what an organization actually does with a system, not fixed job titles &mdash; the same company can be a provider on one system and a deployer on another, and training/awareness should be tiered to role, not delivered uniformly.</div></div>
+  <div class="recap-item"><div class="recap-badge">I.C</div><div class="recap-text"><strong>Lifecycle &amp; policy.</strong> The 9-stage lifecycle &mdash; use case assessment, risk management, ethics by design, data acquisition &amp; use, model &amp; system development, training &amp; testing, deployment &amp; monitoring, documentation &amp; reporting, incident management &mdash; is the map every later domain fills in, plus the obligation to evaluate/update existing policies and manage third-party risk introduced by vendors and supply chain.</div></div>
+</div>
+
+<div class="recap-domain">
+  <div class="recap-domain-title">Domain II &mdash; Existing &amp; AI-Specific Laws and Standards (19&ndash;23 Q)</div>
+  <div class="recap-item"><div class="recap-badge">II.A</div><div class="recap-text"><strong>Existing privacy law applied to AI.</strong> Transparency, choice, lawful basis and purpose limitation; data minimization and privacy by design; controller obligations; and heightened rules for sensitive/special-category data &mdash; all pre-existing privacy law, now stress-tested by AI's appetite for data.</div></div>
+  <div class="recap-item"><div class="recap-badge">II.B</div><div class="recap-text"><strong>Other existing law applied to AI.</strong> IP law (training-data rights, output ownership), nondiscrimination law (disparate impact from algorithmic decisions), consumer protection law (deceptive AI claims/practices), and product liability law (who's on the hook when an AI product causes harm).</div></div>
+  <div class="recap-item"><div class="recap-badge">II.C</div><div class="recap-text"><strong>AI-specific law &mdash; the EU AI Act.</strong> Four risk tiers (prohibited, high-risk, limited-risk, minimal-risk); six core requirements for high-risk systems under Articles 9&ndash;17; a separate GPAI obligation track; four roles (provider, deployer, importer, distributor) with role reclassification when a downstream party substantially modifies a system; and Article 99 penalties. Densest sub-domain on the exam &mdash; treat it that way in your remaining study time.</div></div>
+  <div class="recap-item"><div class="recap-badge">II.D</div><div class="recap-text"><strong>Global standards.</strong> OECD AI Principles (five values-based principles, voluntary), NIST AI RMF (Govern/Map/Measure/Manage &mdash; Govern is cross-cutting, not sequential), and the ISO trio &mdash; 22989 (vocabulary), 42001 (the certifiable management-system standard), 42005 (impact-assessment guidance). None of these replace binding law; they're evidence a governance program is real.</div></div>
+</div>
+
+<div class="recap-domain">
+  <div class="recap-domain-title">Domain III &mdash; Understand Requirements for AI Design, Development &amp; Use (21&ndash;25 Q)</div>
+  <div class="recap-item"><div class="recap-badge">III.A</div><div class="recap-text"><strong>Design &amp; build policy.</strong> Use-case definition, impact assessments before you build, the design/build policy elements that operationalize responsible-AI principles, the probability&times;severity harms matrix, and the risk mitigation hierarchy &mdash; eliminate/redesign before you settle for monitoring-only.</div></div>
+  <div class="recap-item"><div class="recap-badge">III.B</div><div class="recap-text"><strong>Data, training &amp; testing.</strong> Data governance covering rights, quality, quantity, integrity, and fit-for-purpose; data lineage and provenance; and the seven testing types &mdash; unit, integration, validation, performance, security, bias, interpretability &mdash; each catching a different failure mode.</div></div>
+  <div class="recap-item"><div class="recap-badge">III.C</div><div class="recap-text"><strong>Release, monitoring &amp; maintenance.</strong> Model cards and conformity assessment, audits/red-teaming/threat-modeling/security-testing as a bundle, incident management, the model-drift-vs-data-drift distinction, and public disclosure obligations once a system is live.</div></div>
+</div>
+
+<div class="recap-domain">
+  <div class="recap-domain-title">Domain IV &mdash; Understand AI Deployment/Use in Practice (21&ndash;25 Q)</div>
+  <div class="recap-item"><div class="recap-badge">IV.A</div><div class="recap-text"><strong>Deployment context &amp; model type.</strong> Defining the use case at the point of deployment, distinguishing model types and deployment options (including RAG and agentic architectures), and running an impact assessment specific to how the system will actually be used, not just how it was built.</div></div>
+  <div class="recap-item"><div class="recap-badge">IV.B</div><div class="recap-text"><strong>Vendor &amp; liability assessment.</strong> Vendor-contract risk terms and how proprietary-vs-third-party model liability gets allocated &mdash; deploying someone else's model under your own brand doesn't default-transfer liability for user-facing harm unless the contract says so.</div></div>
+  <div class="recap-item"><div class="recap-badge">IV.C</div><div class="recap-text"><strong>Governing deployment &amp; use.</strong> Deployment-side policies, ongoing monitoring, the same audits/red-teaming/threat-modeling/security-testing bundle from III.C reapplied at deployment, incident documentation, forecasting secondary/downstream harm, external communications, and deactivation/localization controls.</div></div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Notice how often the same activity &mdash; audits, red-teaming, monitoring, incident response &mdash; shows up twice: once in Domain III (build-side) and once in Domain IV (deployment-side). The exam tests whether you know <em>which side of the lifecycle</em> a scenario is describing, not just whether you recognize the activity. A red-team exercise run before release is III.C; the same exercise run against a system that's already live is IV.C.</p>
+</div>
+
+<h2>Final study checklist, weighted by the exam's own scoring</h2>
+<p>With limited study time left, spend it where the points actually are. This list is ordered by priority, not by domain number.</p>
+
+<ol class="priority-list">
+  <li><span class="weight-tag">Domains III + IV &mdash; 42&ndash;50 of 85 points, nearly half the exam.</span> These are the largest individual domains and they lean heavily on scenario questions, because "design/build" and "deployment/use" are inherently situational. Review the 7 testing types, the risk mitigation hierarchy, model-vs-data drift, and the III.C/IV.C activity-bundle overlap until you can place any described activity on the correct side of the lifecycle without hesitating.</li>
+  <li><span class="weight-tag">Domain II, weighted toward II.C &mdash; 19&ndash;23 points, with 6&ndash;8 in II.C alone.</span> No other single sub-domain concentrates this many points. Drill the four risk tiers, the six high-risk requirements, GPAI's separate track, and the four Act roles (provider/deployer/importer/distributor) including reclassification. II.A, II.B, and II.D need review too, but II.C earns disproportionate return per minute studied.</li>
+  <li><span class="weight-tag">Domain I and II.D &mdash; 16&ndash;20 and 3&ndash;5 points respectively.</span> Lowest individual weight on the exam, but not zero, and I.A/I.B/I.C concepts are load-bearing vocabulary the higher-weight domains assume you already have. Don't skip a final pass &mdash; just don't let it eat time that III and IV need more.</li>
+</ol>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>Don't read "lowest weight" as "skip it." A handful of Domain I or II.D questions you miss because you deprioritized them entirely can be the difference between 295 and 305 out of 500. The checklist above is about where your <em>next hour</em> of study goes, not about writing any sub-domain off completely.</p>
+</div>
+
+<h2>Scenario practice: 8 questions, more than one domain each</h2>
+<p>These are built the way the real exam builds scenario items: a short organizational situation, then a question that only resolves cleanly if you pull together more than one sub-domain. Each option tag below the scenario shows which sub-domains it's testing &mdash; cover it up mentally before you answer if you want the full challenge.</p>
+
+<div class="quiz">
+<h3>✅ Scenario Practice</h3>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">II.C</span><span class="scenario-tag">IV.A</span></div>
+  <p class="scenario-body"><strong>Scenario 1.</strong> Meridian Consumer Finance integrates a third-party general-purpose language model into its online loan application portal. The model reviews applicant financial data pulled via API and returns an automated approve/deny decision that is emailed to the applicant with no human review at any point in the process. Meridian's product team calls this <em>"just a chatbot feature"</em> in its internal documentation and hasn't flagged it to compliance.</p>
+  <p class="quiz-q">Under the EU AI Act and the deployment-context framework, what's the most accurate governance assessment?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="This is a high-risk AI system under Annex III (creditworthiness/credit-scoring of consumers), requiring Article 9&ndash;17 compliance including human oversight. Calling it a &quot;chatbot feature&quot; internally doesn't change the underlying use case &mdash; classification follows what the system decides, not what interface delivers the decision.">High-risk under Annex III (credit scoring) — the "chatbot" label doesn't change the underlying use case classification</div>
+    <div class="quiz-opt" data-fb="Tempting because the chatbot framing triggers the transparency-disclosure instinct correctly associated with Article 50 &mdash; but Article 50's limited-risk category covers disclosure that a user is talking to AI. It doesn't reach a system that makes a final, consequential credit decision with no human review; that's exactly what pushes this into Annex III high-risk territory instead.">Limited-risk under Article 50, requiring only a disclosure that users are interacting with AI</div>
+    <div class="quiz-opt" data-fb="Tempting because it echoes a real distinction (provider vs. deployer obligations differ) &mdash; but it wrongly concludes deployer obligations disappear because Meridian licensed rather than built the model. Deployer obligations under Annex III attach to whoever puts a high-risk system into service, regardless of who built it.">Liability and classification fall solely on the model vendor, since Meridian licensed rather than built it</div>
+    <div class="quiz-opt" data-fb="Tempting because it confuses two separate classification tracks: whether a model is general-purpose (the GPAI track) and whether a specific use case is high-risk (the Annex III track). A GPAI model plugged into a credit-decision use case doesn't inherit &quot;minimal risk&quot; from being general-purpose &mdash; the use case still governs.">Minimal-risk, because the underlying technology is a general-purpose model rather than a purpose-built scoring algorithm</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">I.C</span><span class="scenario-tag">III.C</span></div>
+  <p class="scenario-body"><strong>Scenario 2.</strong> Anchorpoint Bank's fraud-detection model has been in production for 14 months. Its false-negative rate has crept up over the last two quarters even though the model itself hasn't been retrained or modified. The risk team traces the change to a shift in customer transaction patterns following a new mobile-payment feature the bank launched six months ago.</p>
+  <p class="quiz-q">Which combination correctly identifies the phenomenon and where the response activity belongs in the lifecycle framework?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct on both counts: this is data drift &mdash; the input distribution shifted while the model itself stayed fixed &mdash; and the response (investigate, remediate, report) belongs to lifecycle stage 9, incident management, fed by the ongoing stage-7 monitoring that caught the accuracy decline in the first place.">Data drift; the response belongs to stage 9, incident management, informed by ongoing stage-7 monitoring</div>
+    <div class="quiz-opt" data-fb="Tempting because it labels the phenomenon by its effect (predictions degraded) rather than its cause. Model drift specifically means the model itself has become stale relative to a fixed environment; here the model didn't change at all &mdash; the environment (transaction patterns) shifted around it, which is the textbook definition of data drift.">Model drift, because the model's predictions degraded — the cause doesn't matter, only the observed effect</div>
+    <div class="quiz-opt" data-fb="Tempting because &quot;we didn't touch the model&quot; feels like it should mean &quot;this isn't an AI governance event.&quot; It's the opposite: this is precisely what stage 9 incident management and stage 7 monitoring exist to catch, whether or not any code or model weights changed.">Data drift, but since no code changed, this falls outside the AI lifecycle framework — it's a business event, not a governance one</div>
+    <div class="quiz-opt" data-fb="Tempting because re-sourcing training data sounds proactive &mdash; but it skips straight to a fix before detection, response, and reporting under stage 9 are complete, and it mislabels the phenomenon as model drift when the model itself never changed.">Model drift, and the correct response is to return directly to stage 4 (data acquisition & use) to re-source training data</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">I.B</span><span class="scenario-tag">II.C</span></div>
+  <p class="scenario-body"><strong>Scenario 3.</strong> Volt Analytics builds a resume-screening model and licenses it to Harborline Retail. Harborline's internal ML team fine-tunes the model on its own applicant data, changes its intended purpose from "resume keyword matching" to "final hiring recommendation," and integrates it into its applicant tracking system without further input from Volt.</p>
+  <p class="quiz-q">Under the EU AI Act's role framework, what has happened, and what does it mean for Harborline?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. Substantial modification &mdash; fine-tuning plus a changed intended purpose, from keyword matching to a final hiring decision &mdash; is exactly the trigger the Act uses for role reclassification. Harborline now carries provider obligations for the modified system, on top of whatever deployer obligations it already had, even though Volt built the original model.">Harborline's substantial modification triggers role reclassification — it now carries provider obligations for the modified system, not just deployer obligations</div>
+    <div class="quiz-opt" data-fb="Tempting, and true for systems that aren't substantially modified &mdash; the original builder usually stays the provider. But substantial modification (especially a changed intended purpose toward a higher-stakes use) is specifically what breaks that default and shifts provider obligations to the modifying party.">Harborline remains a deployer only, since Volt is the original developer and provider obligations always stay with whoever first built the model</div>
+    <div class="quiz-opt" data-fb="Tempting because it sounds like fair shared responsibility &mdash; but the Act's reclassification mechanism moves obligations forward onto the party that substantially modified the system, rather than creating automatic joint liability that reaches backward onto the original provider for changes it didn't make or authorize.">Volt becomes jointly liable as a co-provider automatically, since it built the underlying model Harborline modified</div>
+    <div class="quiz-opt" data-fb="Data provenance and consent for the applicant data Harborline used is a real III.B concern worth raising separately &mdash; but it's not what this question is testing. The scenario is built around role reclassification under II.C, triggered by substantial modification and a changed intended purpose.">This is a data governance issue, not a role issue — the real problem is Harborline using its own applicant data without Volt's consent</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">III.A</span><span class="scenario-tag">III.B</span></div>
+  <p class="scenario-body"><strong>Scenario 4.</strong> During pre-release testing, Cascade Health's diagnostic-triage model shows consistently lower recall for patients over 65 &mdash; a subgroup gap that surfaced only after the model was already scoring well on standard accuracy metrics. Both the probability that this pattern recurs in production and the potential severity of harm (missed urgent cases) are assessed as high.</p>
+  <p class="quiz-q">Which combination correctly identifies the testing type that surfaced this and the appropriate next step under the risk mitigation hierarchy?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. Bias testing is designed to surface exactly this kind of subgroup performance gap that aggregate accuracy metrics mask. With both probability and severity rated high, the risk mitigation hierarchy calls for eliminating or substantially redesigning the risk &mdash; lower-order controls like added human review or monitoring-only are reserved for lower-severity or lower-probability risk.">Bias testing surfaced the gap; with probability and severity both high, the mitigation hierarchy calls for eliminating or redesigning the risk before lighter controls</div>
+    <div class="quiz-opt" data-fb="Tempting because performance testing is a real and important category &mdash; but it evaluates aggregate metrics, the same kind that already looked fine here. The subgroup gap is specifically what bias testing is designed to catch. And &quot;monitor only&quot; is the lowest rung of the mitigation hierarchy, appropriate for low-severity risk, not a high-probability/high-severity one like this.">Performance testing surfaced the gap; since the model already passed standard accuracy metrics, ongoing monitoring alone is a sufficient response</div>
+    <div class="quiz-opt" data-fb="Tempting because the question sounds like it's about explaining a mismatch &mdash; but interpretability testing explains model reasoning and feature importance; it doesn't detect subgroup performance disparities in the first place. Bias testing is what surfaces the gap; interpretability might help explain it afterward.">Interpretability testing surfaced the gap, since the issue is about understanding why the model underperforms for older patients</div>
+    <div class="quiz-opt" data-fb="Tempting because model-card disclosure is a genuine III.C obligation &mdash; but documenting a known limitation doesn't substitute for mitigating a high-probability, high-severity harm. The mitigation hierarchy requires addressing the risk itself first; disclosure supplements a fix, it doesn't replace one.">Bias testing surfaced the gap, and the correct next step is a model-card disclaimer noting the limitation, since disclosure satisfies the obligation</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">II.A</span><span class="scenario-tag">III.B</span><span class="scenario-tag">IV.A</span></div>
+  <p class="scenario-body"><strong>Scenario 5.</strong> Driftwood Logistics builds a customer-support chatbot using retrieval-augmented generation (RAG). To improve answer quality, an engineer indexes the company's internal HR knowledge base &mdash; originally collected for employee benefits administration &mdash; into the same vector store the customer chatbot retrieves from, without updating any privacy notice or checking whether the indexed documents contain employee PII.</p>
+  <p class="quiz-q">What's the most complete governance assessment of this situation?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. Data originally collected for HR benefits administration is being repurposed for a customer-facing tool with no notice and no new lawful basis &mdash; a purpose-limitation violation under existing privacy law &mdash; compounded by a lineage gap: nobody tracked what's actually in the retrieval index or where it came from, which is exactly the kind of provenance failure III.B exists to prevent.">Primarily a purpose-limitation violation under existing privacy law, compounded by a data-lineage documentation gap in the retrieval index</div>
+    <div class="quiz-opt" data-fb="Tempting because lineage documentation genuinely is missing here &mdash; but cataloging where the data came from doesn't cure the underlying problem: personal data collected for HR administration is being used for an unrelated customer-facing purpose without a new lawful basis or notice. Documentation alone doesn't fix a purpose-limitation violation.">Solely a data-lineage/provenance documentation issue; proper cataloging of the documents' source resolves it</div>
+    <div class="quiz-opt" data-fb="This is a common and risky misconception. RAG systems retrieve and expose the underlying data at inference time &mdash; that's a data processing activity in its own right, regardless of whether any model training occurred. &quot;We didn't train on it&quot; doesn't mean privacy obligations don't apply.">No privacy obligations apply, since RAG retrieves rather than trains on the data and the model itself was never modified</div>
+    <div class="quiz-opt" data-fb="Tempting because disclosure is genuinely good practice &mdash; but a model-card note about what's in the retrieval index doesn't retroactively create a lawful basis for the original purpose-limitation violation. Documentation is not a substitute for the underlying compliance gap.">Exclusively a model-card disclosure issue — the fix is documenting that HR data is included in the retrieval index</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">II.D</span><span class="scenario-tag">IV.C</span></div>
+  <p class="scenario-body"><strong>Scenario 6.</strong> Fernbridge Analytics just completed ISO/IEC 42001 certification for its AI management system and is now telling prospective enterprise customers its AI products are "fully governed and compliant." Its deployment team hasn't updated any post-launch monitoring, incident-reporting, or downstream-harm review processes since the certification audit six months ago.</p>
+  <p class="quiz-q">What's the accurate read on Fernbridge's governance posture?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. ISO/IEC 42001 certification is real, valuable evidence that a management system exists &mdash; but it's a voluntary standard, not a substitute for binding legal compliance or for the deployment-side obligations (ongoing monitoring, incident documentation, downstream-harm forecasting) that apply continuously after go-live. Fernbridge's &quot;fully governed and compliant&quot; claim overstates what certification actually covers.">42001 is valuable evidence a management system exists, but it's voluntary — it doesn't replace legal compliance or ongoing deployment-side monitoring obligations</div>
+    <div class="quiz-opt" data-fb="Tempting because 42001 does require demonstrating a continual-improvement commitment &mdash; but certification reflects a point-in-time audit of the management system's design, not a standing guarantee that every deployed product's monitoring stays current between audits. That gap is exactly what's missing at Fernbridge.">42001 requires continuous improvement, so certification itself guarantees deployment-side monitoring is already happening — no gap exists</div>
+    <div class="quiz-opt" data-fb="This is the law-vs-standard confusion the exam is built to catch. No standard, however rigorous or internationally recognized, automatically satisfies a binding legal requirement like the EU AI Act. Certification and legal compliance are answers to two different questions.">Achieving an internationally recognized standard like 42001 automatically satisfies applicable AI-specific legal requirements, such as the EU AI Act</div>
+    <div class="quiz-opt" data-fb="Tempting because it sounds like a fix &mdash; but it inverts the facts. NIST AI RMF is voluntary guidance with no certification scheme at all; ISO 42001 is the certifiable one. Swapping frameworks doesn't address the actual problem, which is stale deployment-side monitoring, not the wrong standard.">Fernbridge should have pursued NIST AI RMF certification instead of ISO 42001, since NIST is the certifiable framework</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">III.C</span><span class="scenario-tag">IV.B</span></div>
+  <p class="scenario-body"><strong>Scenario 7.</strong> Solace Wellness builds a mental-health support app branded entirely as its own product. Under the hood, user messages are sent to a third-party foundation model via API; Solace's terms of service and marketing never mention the third-party vendor. A user receives a harmful, fabricated response during a crisis conversation and later learns, through an unrelated data-breach notice, that a different company had been processing their messages the whole time.</p>
+  <p class="quiz-q">From a governance standpoint, what's the most significant gap this scenario reveals?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. This is both a public-disclosure/transparency gap and a vendor-contract risk-allocation problem: without a clear vendor contract addressing liability for model outputs, and without disclosure to users, Solace has effectively absorbed liability for a system it doesn't fully control while denying users the information they'd need to understand who's actually processing their data.">Both a public-disclosure gap and a vendor-contract risk-allocation problem — Solace absorbed liability for a system it doesn't control while withholding who's actually processing user data</div>
+    <div class="quiz-opt" data-fb="Tempting because it feels intuitive that whoever built the model should own the harm &mdash; but deploying and branding a third-party model as your own product doesn't transfer liability for user-facing harm away from the deploying company by default. That allocation has to be explicitly negotiated in the vendor contract, and here it apparently wasn't.">The third-party vendor bears full liability for the harmful output, since Solace didn't build the underlying model</div>
+    <div class="quiz-opt" data-fb="Tempting because the breach notice is what surfaced the problem in the story &mdash; but the underlying governance gap (never disclosing the third-party model, never negotiating output-liability terms) existed before the breach and independent of it. The breach is a symptom, not the root issue.">This is purely a data-breach/security issue triggered by the breach notice, unrelated to AI governance disclosure practices</div>
+    <div class="quiz-opt" data-fb="This inverts an important principle: public disclosure obligations attach to what users are interacting with, not to who built the underlying technology. Branding a third-party model as your own product doesn't exempt you from disclosure &mdash; if anything, it raises the stakes, since users have no way to know a different company is involved.">Because the app is branded as Solace's own product, disclosure obligations don't apply — those only apply to companies that build models, not ones that deploy them under their own brand</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-tags"><span class="scenario-tag">I.A</span><span class="scenario-tag">II.C</span><span class="scenario-tag">IV.C</span></div>
+  <p class="scenario-body"><strong>Scenario 8.</strong> Nimbus Retail deploys a generative AI chat widget on its website that answers product questions and can also improvise promotional discount language in conversation. The widget's greeting text reads "Chat with Sam from Nimbus Support," paired with a photo of a smiling person, and nothing else identifies it as AI-generated.</p>
+  <p class="quiz-q">What's the correct governance call here?</p>
+  <div class="quiz-options" data-answer="0">
+    <div class="quiz-opt" data-fb="Correct. This is a limited-risk system under Article 50's transparency obligation. By presenting as a human ("Sam," with a photo) rather than disclosing it's AI, Nimbus is very likely failing the specific requirement that users be informed they're interacting with an AI system. The direct remedy is fixing the disclosure/branding, not standing up a full high-risk compliance program — this was never an Annex III use case.">Limited-risk under Article 50 — presenting as a human rather than disclosing AI involvement likely fails the transparency requirement; the fix is disclosure, not a high-risk program</div>
+    <div class="quiz-opt" data-fb="Tempting because the &quot;no consequential decision about a person&quot; logic correctly rules out Annex III high-risk classification &mdash; but it stops one step too early. Article 50 imposes a separate, lower-bar transparency obligation on any system that interacts with users in a way that could be mistaken for a human, regardless of whether it makes high-stakes decisions.">No AI-specific transparency obligation applies at all, since the widget only answers questions and offers discounts rather than making consequential decisions</div>
+    <div class="quiz-opt" data-fb="Tempting because money is involved and that can feel like it should trigger the highest tier &mdash; but this conflates &quot;affects a purchase decision&quot; with the specific Annex III use-case categories (like creditworthiness or eligibility) that actually trigger high-risk status. A chat widget offering discounts isn't automatically a high-risk credit/eligibility system just because it touches price.">This qualifies as high-risk, because generative AI that can improvise pricing/discount language affects consumers' financial outcomes</div>
+    <div class="quiz-opt" data-fb="Tempting because after-the-fact log review is a real and useful monitoring practice &mdash; but it's not a substitute for real-time disclosure that the user is talking to AI, which is what Article 50 actually requires at the moment of interaction, not after it.">No transparency issue exists, since Nimbus staff can review chat logs afterward even though there's no human in the loop during the conversation itself</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Look back at the tag lines on all eight scenarios. Every one of them pairs a sub-domain you might call "law/classification" (I.B, II.A, II.C, II.D) with one you might call "operational" (III.A, III.B, III.C, IV.A, IV.B, IV.C). That pairing isn't a coincidence &mdash; it's the shape of the real exam's scenario questions. Governance knowledge and operational knowledge are tested together because in practice they're never separate.</p>
+</div>
+
+<h3>One more cross-check: build-side vs. deployment-side, side by side</h3>
+<p>Since III.C and IV.C reuse the same activity names, this is the fastest way to keep them separated under exam pressure &mdash; ask "has this system shipped yet?" first, then match the activity.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Activity</th><th>III.C (pre-release / build-side)</th><th>IV.C (post-release / deployment-side)</th></tr>
+</thead>
+<tbody>
+<tr><td>Audits &amp; red-teaming</td><td>Probe the model before it ships</td><td>Re-probe the live system as usage and context evolve</td></tr>
+<tr><td>Monitoring</td><td>Validation &amp; performance testing against held-out data</td><td>Ongoing production monitoring for drift, misuse, and downstream harm</td></tr>
+<tr><td>Incident handling</td><td>Incident management as lifecycle stage 9, triggered by testing findings</td><td>Incident documentation triggered by real-world reports and monitoring alerts</td></tr>
+<tr><td>Disclosure</td><td>Model cards and conformity documentation prepared before release</td><td>External communications and public disclosures once users are affected</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>You're ready</h2>
+<p>Eleven lessons of foundation and one capstone of synthesis is a genuinely complete pass through the AIGP Body of Knowledge v2.1. If you worked through all eight scenarios above and could reconstruct <em>why</em> each wrong answer was wrong &mdash; not just which letter was right &mdash; you're doing the actual skill the exam measures, not just pattern-matching to keywords.</p>
+
+<p>Two exam-day mechanics worth carrying in, from Lesson 1: 165 minutes for 100 questions (85 scored, 15 unscored/pretest and indistinguishable from the rest), a passing scaled score of 300 out of 500, and roughly 30% of questions scenario-based like the ones above. Pace yourself by section, not by the clock ticking in the corner &mdash; flag anything you're unsure of and move on rather than burning five minutes defending a guess.</p>
+
+<div class="done-banner">
+  <div class="big">🎓 Course complete.</div>
+  <p style="margin-bottom:0;">You've been through Orientation, all four domains, and this capstone. That's the full AIGP Body of Knowledge v2.1, effective 2 February 2026. Good luck &mdash; you've earned the confidence, not just the certificate.</p>
+</div>
+
+<div class="callout why">
+  <div class="callout-title">⚡ You're not done studying just because the course is done</div>
+  <p>Finishing this lesson list doesn't mean you have to stop here. Come back and ask your AI teacher to generate more scenario practice on demand, drill any specific sub-domain that still feels shaky (say "give me five more II.C questions" or "explain role reclassification again, differently"), or walk through a scenario you're stuck on step by step. This file is static; the tutoring isn't &mdash; use it right up to exam day.</p>
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">IAPP &mdash; AI Governance Professional (AIGP) Certification</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026, and against Lessons 1&ndash;11 of this course.</p>
+  <p>This is the final lesson in the AIGP Exam Prep course. Every scenario above was built to require more than one sub-domain &mdash; if one stumped you, that's exactly the kind of gap worth closing with a quick follow-up question to your AI teacher before exam day.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = "✓ Correct! " + opt.dataset.fb;
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = "✗ Not quite — " + opt.dataset.fb;
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

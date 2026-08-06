@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IV.C — Governing Deployment &amp; Use</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+.num { font-variant-numeric: tabular-nums; color: var(--accent2); font-weight: 600; }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* Pillar cards (data governance / risk / issue management / user training) */
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.pillar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.pillar-card .p-icon { font-size: 1.6em; }
+.pillar-card .p-title { font-weight: 700; font-size: 1.02em; color: var(--text); }
+.pillar-card .p-detail { color: var(--muted); font-size: 0.88em; margin: 0; }
+
+/* III.C vs IV.C parallel diagram */
+.parallel-wrap { overflow-x: auto; margin: 22px 0; }
+.parallel-grid { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 8px 10px; min-width: 480px; align-items: stretch; }
+.parallel-head { font-weight: 700; font-size: 0.8em; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 8px; padding: 8px 12px; text-align: center; }
+.parallel-head.dev { color: var(--muted); background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.35); }
+.parallel-head.deploy { color: var(--accent); background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.35); }
+.parallel-head.mid { background: transparent; border: none; }
+.parallel-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.88em; }
+.parallel-cell.dev { border-left: 3px solid rgba(148,163,184,0.6); }
+.parallel-cell.deploy { border-left: 3px solid var(--accent); }
+.parallel-arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.1em; }
+@media (max-width: 600px) {
+  .parallel-grid { grid-template-columns: 1fr; min-width: 0; }
+  .parallel-arrow { display: none; }
+  .parallel-head.mid { display: none; }
+}
+
+/* Deactivate vs Localize */
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.action-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.action-card.deactivate { border-color: rgba(248,113,113,0.4); }
+.action-card.deactivate .a-title { color: var(--red); }
+.action-card.localize { border-color: rgba(251,191,36,0.4); }
+.action-card.localize .a-title { color: var(--yellow); }
+.action-card .a-icon { font-size: 1.6em; }
+.action-card .a-title { font-weight: 700; font-size: 1.05em; margin: 6px 0 4px; }
+.action-card .a-oneliner { color: var(--muted); font-size: 0.88em; margin-bottom: 10px; }
+.action-card ul { margin: 0; padding-left: 18px; font-size: 0.87em; color: var(--text); }
+.action-card ul li { margin-bottom: 6px; }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 11 of 12 &middot; IV.C</div>
+<h1>Governing Deployment &amp; Use</h1>
+<p class="subtitle">The system is live. Real users are typing into it, relying on its outputs, and sometimes using it in ways nobody on the build team ever imagined. This lesson is the single largest sub-domain on the exam &mdash; <strong>9&ndash;11 questions</strong> &mdash; because "governance doesn't stop at launch" is one of the AIGP's core convictions.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>IV.C is the biggest sub-domain in the entire Domain IV &mdash; bigger than deployment decisions, bigger than vendor and impact assessment. That's a deliberate weighting: IAPP wants governance professionals who understand that shipping an AI system is the <em>start</em> of the governance workload, not the end of it. Expect dense, scenario-based questions that test whether you know which seat &mdash; builder or deployer &mdash; owns a given activity.</p>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight — the L9 echo</div>
+  <p>Lesson 9 (III.C) covered governing a system through <strong>release and monitoring during development</strong> &mdash; model cards, audits, red-teaming, threat modeling, security testing, model vs. data drift. This lesson covers the <em>same activities, reapplied</em> to a system that's already released and now in operational use. That parallel isn't a coincidence &mdash; it's the memory hook the exam wants you to have. When a question describes "monitoring," "an audit," or "drift," your first move isn't to ask <em>what</em> is happening &mdash; it's to ask <em>when</em>: is this system still being built and readied for release (III.C), or is it already deployed and in users' hands (IV.C)? Same verbs, different domain, depending on lifecycle stage.</p>
+</div>
+
+<h2>III.C vs. IV.C, side by side</h2>
+<p>Put the two domains next to each other and the parallel becomes obvious &mdash; and so does the distinguishing question the exam keeps asking in disguise.</p>
+
+<div class="parallel-wrap">
+<div class="parallel-grid">
+  <div class="parallel-head dev">III.C &mdash; Builder's Seat (pre-release)</div>
+  <div class="parallel-head mid"></div>
+  <div class="parallel-head deploy">IV.C &mdash; Deployer's Seat (in production)</div>
+
+  <div class="parallel-cell dev">Model cards document what the system <em>is</em> before it ships</div>
+  <div class="parallel-arrow">≈</div>
+  <div class="parallel-cell deploy">User training and documentation explain how to use it once it's live</div>
+
+  <div class="parallel-cell dev">Audits, red-teaming, threat modeling, security testing performed on a system you built and fully control</div>
+  <div class="parallel-arrow">≈</div>
+  <div class="parallel-cell deploy">Same four tools, now often aimed at a <strong>vendor's</strong> system whose internals you can't see &mdash; testing behavior at the boundary, not the code</div>
+
+  <div class="parallel-cell dev">Monitoring for drift and issues before and at the release gate</div>
+  <div class="parallel-arrow">≈</div>
+  <div class="parallel-cell deploy">Continuous monitoring on a regular schedule, feeding maintenance / update / retraining decisions</div>
+
+  <div class="parallel-cell dev">Anticipated risks &amp; misuse scenarios, imagined in advance</div>
+  <div class="parallel-arrow">≈</div>
+  <div class="parallel-cell deploy">Actual real-world usage patterns &mdash; secondary uses and downstream harms the builder could never have predicted</div>
+</div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>The exam-trap version of this: a question describes "the team ran a red-team exercise" or "the organization monitored the model for drift" with no other context, and offers III.C and IV.C as answer choices. The tool name alone won't tell you which one is correct &mdash; you have to catch the lifecycle signal. Words like <em>"in production," "live," "post-launch," "deployed," "in the hands of users"</em> point to IV.C. Words like <em>"before release," "during testing," "prior to launch"</em> point to III.C.</p>
+</div>
+
+<h2>Applying governance to a live deployment: four pillars</h2>
+<p>IV.C opens with a broad instruction &mdash; apply policies, procedures, best practices, and ethical considerations to the deployment of an AI system. The BoK breaks that into four concrete pillars.</p>
+
+<div class="pillar-grid">
+  <div class="pillar-card">
+    <div class="p-icon">🗂️</div>
+    <div class="p-title">Data Governance</div>
+    <p class="p-detail">Once live, the system is ingesting real user inputs &mdash; potentially personal data, sensitive queries, uploaded documents. Deployment-side data governance covers retention, access controls, and whether user inputs feed back into further training (and whether users were told that).</p>
+  </div>
+  <div class="pillar-card">
+    <div class="p-icon">⚖️</div>
+    <div class="p-title">Risk Management</div>
+    <p class="p-detail">Operational risk management for a live system: tracking risk indicators against the thresholds set during pre-deployment assessment (Lesson 10), and escalating when real-world performance drifts from what was approved for launch.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="p-icon">🎫</div>
+    <div class="p-title">Issue Management</div>
+    <p class="p-detail">A structured intake-triage-resolve process for problems surfaced by users, support tickets, or monitoring alerts &mdash; the operational plumbing that turns "something's wrong" into a tracked, resolved item instead of an ignored complaint.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="p-icon">🎓</div>
+    <div class="p-title">User Training</div>
+    <p class="p-detail">Deployment isn't just technical &mdash; it's teaching the humans who'll operate or rely on the system its limits, its appropriate use cases, and when a human should override or escalate rather than trust the output.</p>
+  </div>
+</div>
+
+<h2>Continuous monitoring, maintenance, and retraining</h2>
+<p>IV.C requires conducting continuous monitoring of the AI model and system, and establishing a <strong>regular schedule</strong> for maintenance, updates, and retraining. This is the same underlying activity as III.C's monitoring &mdash; but reframed from the operational seat. In III.C, monitoring answers "is this system ready to release?" In IV.C, monitoring answers "is this system still performing as expected, right now, with real users and real data?"</p>
+
+<p>The schedule matters as much as the activity. "We'll check on it sometime" is not a governance answer; a defensible program specifies <em>how often</em> monitoring happens, what triggers an out-of-cycle check, and what triggers a retraining decision. Recall model vs. data drift from Lesson 9 &mdash; both concepts port directly into this deployment context: model drift (the model's own performance degrading) and data drift (the real-world input distribution shifting away from what the system was trained on) are exactly the signals a deployment monitoring schedule is built to catch.</p>
+
+<h2>Periodic assessment, reapplied to systems you don't fully control</h2>
+<p>The same four tools from Lesson 9 &mdash; <strong>audits, red teaming, threat modeling, and security testing</strong> &mdash; reappear here, periodically assessing the deployed system's performance, reliability, and safety. What changes in IV.C is often the vantage point: a deployer frequently doesn't own the model's internals.</p>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Auditing a <strong>vendor's</strong> system is a distinctly deployment-side skill. You can't inspect training data you never saw or weights you don't have access to &mdash; so the audit, red-team exercise, or security test has to work at the boundary: probing inputs and outputs, testing the system's behavior under adversarial or edge-case conditions, and verifying the vendor's own claims (model cards, documentation, contractual SLAs from Lesson 10) against what the system actually does in your environment. This is exactly why Lesson 10's vendor-contract risk terms and Lesson 9's four assessment tools converge here.</p>
+</div>
+
+<h2>Document incidents, issues, risks, and post-market monitoring plans</h2>
+<p>Deployment governance has to leave a paper trail. IV.C calls out four categories of documentation explicitly:</p>
+<ul class="tip-list">
+  <li><strong>Incidents</strong> &mdash; discrete events where the system caused or nearly caused harm, produced a serious error, or triggered a safety concern.</li>
+  <li><strong>Issues</strong> &mdash; the broader category of problems surfaced through monitoring, user reports, or support channels, whether or not they rise to "incident" severity.</li>
+  <li><strong>Risks</strong> &mdash; the ongoing risk register for the live system, updated as real-world performance data accumulates (this is a living document, not a one-time pre-launch artifact).</li>
+  <li><strong>Post-market monitoring plans</strong> &mdash; the documented plan for how the organization will keep watching the system after launch: what's tracked, how often, who reviews it, and what triggers escalation. (This is the operational twin of ISO/IEC 42005's impact-assessment scope from Lesson 6 &mdash; extended across the deployed lifetime of the system rather than a point-in-time assessment.)</li>
+</ul>
+
+<h2>Forecasting secondary and unintended uses</h2>
+<p>This is the sharpest distinctly-deployment concern in IV.C. A builder can anticipate <em>some</em> misuse during design &mdash; that's part of III.A's threat modeling. But a deployer sees the <strong>actual</strong> usage patterns: the workaround a support team invented, the way a chatbot got repurposed for a task nobody designed it for, the demographic of users who turned out to rely on it differently than the target persona assumed.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>This is why IV.C exists as a distinct sub-domain rather than folding into III.C. Pre-launch risk analysis is necessarily hypothetical &mdash; it's educated guessing about how people <em>might</em> use a system. Post-launch, the deployer has ground truth: real logs, real support tickets, real complaint patterns. Forecasting and reducing the risk of secondary uses and downstream harms is fundamentally a job that can only be done well from inside live operational data &mdash; which is exactly the deployer's vantage point, not the builder's.</p>
+</div>
+
+<h2>External communication plans</h2>
+<p>When something goes wrong &mdash; an incident, a discovered bias issue, a regulatory inquiry &mdash; the organization needs a plan for how it communicates to the outside world: affected users, regulators, and in serious cases, the public. An external communication plan set up in advance (who has authority to speak, what channels are used, what disclosure obligations apply, how quickly a response must go out) is what separates a controlled, credible response from an improvised scramble after a story breaks. This connects directly to the incident-documentation requirement above &mdash; you can't communicate externally about something you never tracked internally.</p>
+
+<h2>Deactivate or localize: the "kill switch," made concrete</h2>
+<p>IV.C requires a policy and controls to deactivate or localize an AI system as necessary &mdash; due to regulatory requirements, safety failures, or performance issues. These are two different operational responses, not synonyms.</p>
+
+<div class="action-grid">
+  <div class="action-card deactivate">
+    <div class="a-icon">🛑</div>
+    <div class="a-title">Deactivate</div>
+    <p class="a-oneliner">Full shutdown &mdash; the system stops running everywhere it's deployed.</p>
+    <ul>
+      <li><strong>Operationally:</strong> revoke API keys/access tokens, disable the inference endpoint, pull the app from stores, notify all users, preserve logs for investigation.</li>
+      <li><strong>Typical triggers:</strong> a serious safety failure, a legal injunction, a determination that the system's risk can't be mitigated any other way.</li>
+    </ul>
+  </div>
+  <div class="action-card localize">
+    <div class="a-icon">🌐</div>
+    <div class="a-title">Localize</div>
+    <p class="a-oneliner">Scoped restriction &mdash; the system keeps running, but not everywhere or not in every mode.</p>
+    <ul>
+      <li><strong>Operationally:</strong> geo-fence a jurisdiction, disable a specific feature or capability (e.g., a biometric or clinical-advice mode) while the rest of the system stays live, or restrict a use case that a particular deployment context doesn't support.</li>
+      <li><strong>Typical triggers:</strong> a regulatory requirement specific to one region, a performance issue confined to a particular context, a legal restriction that applies to a feature rather than the whole system.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>Exam questions test this distinction with scoped scenarios: "a regulator in one jurisdiction orders the organization to stop offering a specific AI feature to its residents; the system continues operating normally everywhere else." That's <strong>localization</strong>, not deactivation &mdash; the system as a whole is still running. Reserve "deactivate" for scenarios where the answer describes the system going offline entirely, not just in one place or one mode.</p>
+</div>
+
+<h2>IV.C performance indicators at a glance</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Performance indicator</th><th>Deployment-side focus</th></tr>
+</thead>
+<tbody>
+<tr><td>Apply governance to deployment</td><td>Data governance, risk management, issue management, user training</td></tr>
+<tr><td>Continuous monitoring</td><td>Regular schedule for maintenance, updates, retraining</td></tr>
+<tr><td>Periodic assessment</td><td>Audits, red teaming, threat modeling, security testing &mdash; often on vendor systems</td></tr>
+<tr><td>Documentation</td><td>Incidents, issues, risks, post-market monitoring plans</td></tr>
+<tr><td>Secondary-use forecasting</td><td>Downstream harms only visible from real usage data</td></tr>
+<tr><td>External communication</td><td>Plans for informing users, regulators, and the public</td></tr>
+<tr><td>Deactivate / localize</td><td>Full shutdown vs. scoped restriction, with concrete operational controls</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. A team runs a penetration test against a live, in-production AI feature eighteen months after launch, probing whether a newly discovered jailbreak technique compromises it. Which sub-domain governs this activity?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">III.C — Governing Release, Monitoring &amp; Maintenance</div>
+  <div class="quiz-opt">IV.C — Governing Deployment &amp; Use</div>
+  <div class="quiz-opt">Neither — security testing isn't covered in Domain III or IV</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. A regulator orders an organization to stop offering a biometric-categorization feature to residents of its jurisdiction. The organization complies for that jurisdiction only; the feature and the rest of the AI system continue operating normally everywhere else. What is this?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Deactivation — the system has been shut down</div>
+  <div class="quiz-opt">Localization — the system is restricted in one region while continuing to run elsewhere</div>
+  <div class="quiz-opt">A post-market monitoring plan</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. A deployed hiring-support chatbot ends up being used by managers to auto-draft performance-improvement warnings — a use case the original design documentation never described or anticipated. Whose governance responsibility is it to catch and manage this kind of pattern?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">The builder's, under III.A threat modeling, since all misuse should have been anticipated before release</div>
+  <div class="quiz-opt">The deployer's, under IV.C — forecasting and reducing risk of secondary or unintended uses is a deployment-side concern precisely because only real usage data reveals it</div>
+  <div class="quiz-opt">Nobody's — unanticipated use cases fall outside AIGP scope entirely</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. What is the primary purpose of an organization's external communication plan under IV.C?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">To document the model's training data sources for internal audit purposes</div>
+  <div class="quiz-opt">To satisfy vendor contract terms negotiated during deployment decision-making</div>
+  <div class="quiz-opt">To define in advance how the organization communicates with users, regulators, and the public — especially when something goes wrong or requires disclosure</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. Why does IV.C list "audits, red teaming, threat modeling, and security testing" — the same four tools as III.C — as part of a distinct, separately-tested sub-domain rather than treating them as already covered?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Because IV.C uses entirely different techniques with the same names by coincidence</div>
+  <div class="quiz-opt">Because the lifecycle stage changes what the activity means in practice — in IV.C these tools are often applied to a live, deployed system (frequently a vendor's, whose internals you don't control) rather than a system you're still building</div>
+  <div class="quiz-opt">Because the BoK repeats content across domains for emphasis with no substantive difference</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">IAPP — AIGP Certification</a> &middot; <a href="https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF" target="_blank">NIST AI RMF Knowledge Base (Map/Measure/Manage — ongoing monitoring)</a> &middot; <a href="https://www.iso.org/standard/42005" target="_blank">ISO/IEC 42005:2025 — AI system impact assessment</a> &middot; <a href="https://artificialintelligenceact.eu/article/72/" target="_blank">EU AI Act, Article 72 — Post-market monitoring by providers</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026.</p>
+  <p>Unsure whether a scenario belongs to III.C or IV.C? Ask your AI teacher to walk through the "when did this happen in the lifecycle" test — that's exactly what these questions are probing.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! \"In-production, eighteen months after launch\" is the lifecycle signal — this is a deployed system being periodically assessed, which is IV.C, even though the tool (penetration testing / security testing) is identical to what III.C uses pre-release.",
+      "✓ Correct! The system as a whole is still running everywhere else — only one jurisdiction and one feature are restricted. That's localization, not deactivation.",
+      "✓ Correct! Forecasting secondary/unintended uses and downstream harms is a distinctly deployment-side concern — the deployer sees actual real-world usage patterns a builder could never fully anticipate in advance.",
+      "✓ Correct! An external communication plan defines in advance how the organization talks to users, regulators, and the public — critical for a controlled, credible response instead of an improvised scramble when something goes wrong.",
+      "✓ Correct! Same four tools, different lifecycle stage and often a different vantage point — in IV.C they're frequently aimed at a live system whose internals (especially a vendor's) you don't fully control, so the technique has to work at the boundary."
+    ],
+    wrong: [
+      "✗ Not quite — the lifecycle stage (in-production, well after launch) is the tell. III.C covers this same activity when it happens before or at release; here the system is already deployed, which makes it IV.C.",
+      "✗ Not quite — deactivation means the system stops running. Here it's still live everywhere except one restricted jurisdiction/feature, which is localization.",
+      "✗ Not quite — pre-launch threat modeling can anticipate some misuse, but this specific pattern only became visible through real deployment usage. That vantage point is exactly why IV.C treats secondary-use forecasting as deployment-side.",
+      "✗ Not quite — external communication plans exist to define how the org communicates outward (users, regulators, public) around incidents or disclosures, not for internal training documentation or vendor contract compliance.",
+      "✗ Not quite — it's the same underlying tools, but the lifecycle stage and (often) the lack of internal access to a live/vendor system change what applying them actually looks like — that's a real, testable distinction, not repetition."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

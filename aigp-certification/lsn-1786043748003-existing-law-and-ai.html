@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>II.A + II.B — How Existing Law Applies to AI</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+    --accent: #fb7185; --accent2: #f472b6;
+    --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+    --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 860px; margin: 0 auto; padding: 48px 24px 80px;
+    background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px;
+    font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+  }
+  h1 { font-size: 1.7em; margin: 10px 0 6px; color: var(--text); line-height: 1.3; }
+  h2 { color: var(--accent); font-size: 1.3em; margin-top: 2.4em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { color: var(--accent2); font-size: 1.08em; margin-top: 1.6em; }
+  p { margin: 0.9em 0; }
+  a { color: var(--accent); }
+  .subtitle { color: var(--muted); margin: 0 0 8px; font-size: 1.02em; }
+  .pill {
+    display: inline-block; background: var(--surface2); color: var(--accent);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px;
+    font-size: 0.8em; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 600;
+  }
+
+  /* Callouts */
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--surface);
+    border-radius: 8px; padding: 14px 18px; margin: 1.4em 0;
+  }
+  .callout .label {
+    display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .callout.key { border-color: var(--accent); }
+  .callout.key .label { color: var(--accent); }
+  .callout.pitfall { border-color: var(--yellow); }
+  .callout.pitfall .label { color: var(--yellow); }
+  .callout.why { border-color: var(--green); }
+  .callout.why .label { color: var(--green); }
+  .callout.scenario { border-color: var(--accent2); }
+  .callout.scenario .label { color: var(--accent2); }
+
+  /* Card grids */
+  .grid-label {
+    font-size: 0.78em; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.05em; margin: 1.6em 0 10px; font-weight: 600;
+  }
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin: 0 0 1.6em;
+  }
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card.privacy { border-top: 3px solid var(--accent); }
+  .card.other { border-top: 3px solid var(--accent2); }
+  .card .icon { font-size: 1.5em; }
+  .card .title { font-weight: 700; font-size: 0.98em; color: var(--text); }
+  .card .body { font-size: 0.88em; color: var(--muted); line-height: 1.55; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 1.2em 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface2); color: var(--accent2); font-weight: 600; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 0.4em 0; }
+  strong { color: var(--text); }
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px;
+         padding: 1px 6px; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.9em; color: var(--accent2); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.6em 0; }
+
+  /* Quiz */
+  .quiz { margin-top: 1.2em; }
+  .quiz-q { font-weight: 600; margin-top: 1.6em; }
+  .quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; font-size: 0.95em; }
+  .quiz-opt:hover { background: var(--surface2); }
+  .quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+  .quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+  .quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+  .quiz-feedback.correct { color: var(--green); }
+  .quiz-feedback.wrong { color: var(--red); }
+
+  footer { margin-top: 3em; padding-top: 1.4em; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+  footer p { margin: 0.5em 0; }
+</style>
+</head>
+<body>
+
+<span class="pill">Lesson 4 of 12 · Domain II.A + II.B</span>
+<h1>How Existing Law Applies to AI</h1>
+<p class="subtitle">The exam's core reframe: most of what governs AI isn't new AI law — it's old law meeting a new technology.</p>
+
+<p>
+Lesson 3 gave you the 9-stage lifecycle policy framing and third-party risk management —
+the internal machinery of a governance program. This lesson turns outward: what
+<em>external</em> law already constrains AI systems, before any AI-specific statute even
+enters the picture. That's Domain II.A (privacy law) and II.B (four other bodies of
+existing law), together worth roughly 8–12 exam questions.
+</p>
+
+<div class="callout key">
+  <span class="label">Key Insight</span>
+  The single idea holding this whole lesson together: <strong>AI didn't create most of the
+  legal obligations that apply to it — it just made old obligations harder to see and easier
+  to violate at scale.</strong> A hiring algorithm that screens out a protected class is
+  still employment discrimination. A chatbot that lies about being human is still a
+  deceptive practice. A model trained on personal data without a lawful basis is still a
+  privacy violation. Lesson 5 covers the newer, AI-<em>specific</em> statutes (the EU AI Act
+  and its risk-tier cousins). This lesson is everything that was already on the books.
+</div>
+
+<hr>
+
+<h2>II.A — Existing Data Privacy Law Applied to AI</h2>
+
+<p>
+Privacy law was written around the idea of a human decision about a human's data. AI
+systems process personal data at a volume, speed, and opacity that puts pressure on every
+part of that framework — but the obligations underneath don't change. Four clusters matter
+for the exam.
+</p>
+
+<h3>1. Transparency, choice, lawful basis &amp; purpose limitation</h3>
+<p>
+A data subject is entitled to know that an AI system is processing their data, roughly
+how, and why — and the processing needs a lawful basis (consent, contract necessity,
+legitimate interest, legal obligation, and so on, depending on jurisdiction). Purpose
+limitation means data collected for one purpose (say, fraud detection) can't quietly be
+repurposed to train an unrelated model without a fresh look at the lawful basis.
+</p>
+<p>
+For AI specifically, watch for: <strong>opaque processing</strong> (a black-box model makes
+"how" hard to explain in plain language), <strong>secondary use</strong> (support-ticket
+data quietly becomes training data), and <strong>bundled consent</strong> (a single
+sign-up checkbox covering both "run the service" and "train future models" — often too
+broad to count as valid, specific consent).
+</p>
+
+<h3>2. Data minimization &amp; privacy by design</h3>
+<p>
+Data minimization says: collect and retain only what's necessary for the stated purpose.
+Privacy by design says: build the safeguard into the system from the start, not as a
+bolt-on after a complaint. Both sit in direct tension with a common ML instinct — "more
+data makes a better model" — which is exactly why exam scenarios test this pairing. A
+governance program has to push back on unlimited data hoarding even when it would improve
+model performance.
+</p>
+
+<h3>3. Controller obligations</h3>
+<p>
+Once an organization decides why and how personal data is processed, it's typically a
+<strong>data controller</strong> — and controller obligations don't disappear just because
+an AI vendor or API sits in the pipeline. The exam tests this list as a set:
+</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Obligation</th><th>What it means for an AI deployment</th></tr>
+  <tr><td>Privacy impact assessments</td><td>Run one before deploying a system that processes personal data at scale or makes consequential decisions — not after launch.</td></tr>
+  <tr><td>Third-party processors</td><td>An AI vendor processing your users' data on your behalf needs a data processing agreement — their model, your accountability.</td></tr>
+  <tr><td>Cross-border transfers</td><td>If the model API, fine-tuning pipeline, or hosting sits in another jurisdiction, transfer mechanisms (SCCs, adequacy decisions, etc.) still apply.</td></tr>
+  <tr><td>Data subject rights</td><td>Access, correction, deletion, and portability requests must reach data used to train or fine-tune a model — not just data sitting in a database.</td></tr>
+  <tr><td>Automated decision-making</td><td>Many regimes give a right to human review, explanation, or objection when a decision is made solely by automated means and has legal/significant effects.</td></tr>
+  <tr><td>Incident management &amp; breach notification</td><td>A model leaking training data, or a prompt-injection exposing another user's data, is a breach like any other — the clock starts the same way.</td></tr>
+  <tr><td>Record keeping</td><td>Documented lawful basis, data flows, and processing purposes — auditable, not just asserted.</td></tr>
+</table>
+</div>
+
+<h3>4. Sensitive / special-category data</h3>
+<p>
+Biometric identifiers, health data, and other special categories carry stricter
+protections in most privacy regimes (often needing explicit consent or a narrow legal
+exception). AI systems run headlong into this category constantly: facial recognition is
+biometric processing by definition; a wellness or diagnostic model inferring a health
+condition from unrelated inputs (photos, typing patterns, purchase history) can trigger
+special-category obligations even when no one *intended* to process health data.
+</p>
+
+<div class="grid-label">II.A at a glance — four privacy obligations, one line each</div>
+<div class="card-grid">
+  <div class="card privacy">
+    <div class="icon">🔍</div>
+    <div class="title">Transparency, Choice &amp; Lawful Basis</div>
+    <div class="body">A chatbot silently profiling users for ad targeting, with no disclosure and no valid lawful basis, breaks this before it breaks anything AI-specific.</div>
+  </div>
+  <div class="card privacy">
+    <div class="icon">📉</div>
+    <div class="title">Data Minimization &amp; Privacy by Design</div>
+    <div class="body">Training on every field "just in case it helps the model" is the textbook violation — the safeguard has to be designed in, not bolted on later.</div>
+  </div>
+  <div class="card privacy">
+    <div class="icon">📋</div>
+    <div class="title">Controller Obligations</div>
+    <div class="body">Routing user data through a third-party LLM API doesn't outsource your accountability for PIAs, transfers, DSARs, or breach notice.</div>
+  </div>
+  <div class="card privacy">
+    <div class="icon">🧬</div>
+    <div class="title">Sensitive / Special-Category Data</div>
+    <div class="body">Facial recognition and health-inference models trigger the strictest tier of protection — often needing explicit consent or a narrow legal exception.</div>
+  </div>
+</div>
+
+<div class="callout scenario">
+  <span class="label">Scenario</span>
+  A retail app adds an AI stylist that analyzes uploaded selfies to recommend outfits. The
+  vendor's model also infers approximate age and, incidentally, skin conditions from the
+  same images — data the company never asked for and never disclosed collecting. Which
+  obligations are in play? Purpose limitation (age/health inference wasn't the stated
+  purpose), data minimization (the model shouldn't retain inferred health signals it
+  doesn't need), and special-category handling (health inference, even unintentional,
+  can trigger stricter rules) — all three, before any AI-specific law is even relevant.
+</div>
+
+<hr>
+
+<h2>II.B — Other Existing Law Applied to AI</h2>
+
+<p>
+Privacy isn't the only body of law AI runs into. Four more categories show up repeatedly
+on the exam — each one pre-dates AI by decades, and each one is being actively tested
+against AI systems right now.
+</p>
+
+<h3>1. Intellectual property</h3>
+<p>
+The contested question: does training a model on copyrighted text, images, code, or audio
+require a license, or does it fall under a fair-use-style exception? This is genuinely
+unsettled — courts in multiple jurisdictions are actively deciding it, and outcomes differ
+by jurisdiction and fact pattern (what was scraped, how the model outputs relate to the
+training data, commercial use, etc.). Treat this as a <strong>live, contested area</strong>
+rather than a settled rule to memorize — the exam tests that you know the tension exists,
+not a specific court's answer.
+</p>
+
+<h3>2. Nondiscrimination law</h3>
+<p>
+Employment, credit/lending, housing, and insurance are the four contexts the exam returns
+to again and again, because each has a mature body of nondiscrimination law built for
+human decision-makers that now has to be applied to an algorithm. An AI system that
+produces disparate outcomes across a protected class — even without anyone intending
+discrimination — can trigger liability the same way a biased human process would. This is
+the classic "algorithmic bias in hiring or lending" scenario the exam loves.
+</p>
+
+<h3>3. Consumer protection law</h3>
+<p>
+Existing consumer protection regimes prohibit <strong>unfair and deceptive acts or
+practices</strong> — and AI systems generate new ways to be unfair or deceptive using an
+old rulebook. A chatbot that claims to be a human agent, a "dark pattern" that uses an AI
+recommendation to nudge a user toward a purchase they wouldn't otherwise make, or a system
+that overstates its own accuracy or capabilities, can all be actionable under laws that
+never mention AI by name.
+</p>
+
+<h3>4. Product liability law</h3>
+<p>
+When an AI-powered product causes harm — physical, financial, or otherwise — product
+liability law asks the same questions it always has: was there a <strong>design
+defect</strong> (the system was built in a way that made the harm foreseeable) or a
+<strong>manufacturing defect</strong> (this particular instance departed from its intended
+design)? Who's liable — the developer, the deployer, the integrator — is exactly the kind
+of allocation question that gets harder with AI supply chains, but the underlying legal
+test is unchanged.
+</p>
+
+<div class="grid-label">II.B at a glance — four bodies of law, one line each</div>
+<div class="card-grid">
+  <div class="card other">
+    <div class="icon">©️</div>
+    <div class="title">Intellectual Property</div>
+    <div class="body">Training on scraped copyrighted data is a live, contested legal question — courts are still deciding fair use vs. infringement, jurisdiction by jurisdiction.</div>
+  </div>
+  <div class="card other">
+    <div class="icon">⚖️</div>
+    <div class="title">Nondiscrimination</div>
+    <div class="body">A hiring or lending model that scores a protected class lower replicates historical bias at scale — old employment/credit law, new tool.</div>
+  </div>
+  <div class="card other">
+    <div class="icon">🛍️</div>
+    <div class="title">Consumer Protection</div>
+    <div class="body">A support bot claiming to be human, or an AI-driven dark pattern, is an unfair or deceptive practice under law that never mentions AI.</div>
+  </div>
+  <div class="card other">
+    <div class="icon">🏭</div>
+    <div class="title">Product Liability</div>
+    <div class="body">When an AI product causes harm, courts ask the same design-defect / manufacturing-defect questions they'd ask of any product.</div>
+  </div>
+</div>
+
+<div class="callout scenario">
+  <span class="label">Scenario — Nondiscrimination</span>
+  A logistics company uses an AI resume screener trained on ten years of past hiring
+  decisions to shortlist warehouse-management applicants. The tool consistently ranks
+  female applicants lower — not because anyone coded a rule about gender, but because the
+  historical hiring data it learned from skewed male. No one intended to discriminate; the
+  outcome still can. This is disparate-impact-style exposure under existing
+  nondiscrimination law, and it's the single most common scenario framing on this
+  competency — know it cold.
+</div>
+
+<div class="callout scenario">
+  <span class="label">Scenario — Consumer Protection</span>
+  A lending company's support chatbot introduces itself as "Alex, a senior loan
+  specialist" and never discloses it's software, even when directly asked "are you a
+  real person?" A customer relies on "Alex's" reassurance about approval odds and applies,
+  then gets denied. The misrepresentation of the chatbot's nature — not the lending
+  decision itself — is what makes this a potential unfair-or-deceptive-practice claim
+  under existing consumer protection law.
+</div>
+
+<div class="callout pitfall">
+  <span class="label">Pitfall</span>
+  Don't try to memorize jurisdiction-specific statute names or citations for this
+  competency. The IAPP Body of Knowledge deliberately frames these as
+  <strong>general legal categories</strong> — privacy, IP, nondiscrimination, consumer
+  protection, product liability — distilled to their most widely accepted elements, rather
+  than testing which specific statute in which specific country applies. If an exam
+  question tests II.A/II.B, expect it to test whether you can <em>recognize which category
+  of law a scenario implicates</em>, not whether you can cite the exact regulation.
+</div>
+
+<div class="callout why">
+  <span class="label">Why This Matters</span>
+  This framing is also the practical governance move, not just an exam trick. When a new
+  AI feature gets proposed, the fastest useful question isn't "is there an AI law for
+  this?" — it's "which existing bodies of law does this already touch: privacy, IP,
+  nondiscrimination, consumer protection, product liability?" Most compliance gaps get
+  caught right there, well before anyone needs to reach for AI-specific rules.
+</div>
+
+<hr>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<p class="quiz-q">1. What is the core reframe this lesson teaches about law and AI?</p>
+<div class="quiz-options" data-answer="2" data-why="Right — AI-specific statutes (Lesson 5) are the newer, smaller layer. The bulk of AI's legal exposure comes from privacy, IP, nondiscrimination, consumer protection, and product liability law that already existed." data-hint="Think about which body of law was in the news for algorithmic bias and copyright disputes years before any AI-specific statute existed.">
+  <div class="quiz-opt">AI-specific statutes like the EU AI Act are the primary source of legal obligations on AI systems today.</div>
+  <div class="quiz-opt">Existing law generally does not apply to AI systems until an AI-specific law is passed.</div>
+  <div class="quiz-opt">Most of the law governing AI is existing law (privacy, IP, nondiscrimination, consumer protection, product liability) applied to a new technology.</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">2. A logistics company's AI resume screener consistently ranks female applicants lower for warehouse-management roles because it learned from ten years of skewed historical hiring data. No one intended discrimination. Which body of existing law is most directly implicated?</p>
+<div class="quiz-options" data-answer="1" data-why="Right — disparate outcomes for a protected class in an employment context are nondiscrimination law's territory, regardless of intent. This is the classic II.B hiring-bias scenario." data-hint="No product caused physical harm, and no copyrighted material is at issue — think about who the outcome disadvantages and in what context (hiring).">
+  <div class="quiz-opt">Product liability law</div>
+  <div class="quiz-opt">Nondiscrimination law</div>
+  <div class="quiz-opt">Intellectual property law</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">3. A lending chatbot introduces itself as "a senior loan specialist," never discloses it's software even when asked directly, and a customer relies on its reassurance before being denied. Which body of existing law does the misrepresentation itself most directly implicate?</p>
+<div class="quiz-options" data-answer="1" data-why="Right — misrepresenting what the system is (software posing as a human specialist) is exactly the kind of unfair or deceptive act/practice consumer protection law targets." data-hint="Focus on the misrepresentation itself, not the lending decision — what's being deceived here, and about what?">
+  <div class="quiz-opt">Data privacy law (lawful basis)</div>
+  <div class="quiz-opt">Consumer protection law (unfair or deceptive practices)</div>
+  <div class="quiz-opt">Product liability law (design defect)</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">4. An AI wellness app analyzes uploaded selfies for style recommendations, but the underlying model also infers skin conditions the company never disclosed collecting or intended to use. Beyond purpose limitation, which privacy category is most directly triggered?</p>
+<div class="quiz-options" data-answer="0" data-why="Right — inferred health data is special-category/sensitive data even when the inference was incidental. Sensitive-data rules don't require intent to collect it, just that it's processed." data-hint="No border was crossed and no record-keeping failure is described — think about the type of data being inferred (skin conditions).">
+  <div class="quiz-opt">Sensitive / special-category data (health inference)</div>
+  <div class="quiz-opt">Cross-border data transfer rules</div>
+  <div class="quiz-opt">Record-keeping obligations</div>
+</div>
+<div class="quiz-feedback"></div>
+
+<p class="quiz-q">5. According to the IAPP Body of Knowledge's own framing, how should a candidate approach II.A/II.B exam questions about IP, nondiscrimination, consumer protection, and product liability?</p>
+<div class="quiz-options" data-answer="1" data-why="Right — the BoK deliberately distills these to general categories rather than jurisdiction-specific citations. Study to recognize the category a scenario implicates, not to recite statute numbers." data-hint="Reread the Pitfall box above — what does the BoK say it deliberately avoids testing?">
+  <div class="quiz-opt">Memorize the specific statute names and citations for the major jurisdictions, since the exam tests exact legal references.</div>
+  <div class="quiz-opt">Recognize these as general legal categories distilled to their most widely accepted elements, and focus on identifying which category a scenario implicates.</div>
+  <div class="quiz-opt">Assume these categories were replaced by AI-specific law and no longer need separate study.</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<footer>
+  <p><strong>Next up:</strong> Lesson 5 (II.C) — AI-specific law: risk tiers and core requirements, where the newer statutes finally enter the picture.</p>
+  <p>Source: <a href="https://iapp.org/certify/aigp" target="_blank">IAPP AIGP Certification — iapp.org/certify/aigp</a></p>
+  <p>This lesson distills general legal categories per the IAPP Body of Knowledge's own framing — it is study material, not legal advice. Ask your AI teacher follow-up questions any time, including how a specific jurisdiction's law maps onto these categories.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = "✓ " + (group.dataset.why || "Correct.");
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = "✗ " + (group.dataset.hint || "Not quite — try again.");
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>III.C — Governing Release, Monitoring &amp; Maintenance</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
+.tip-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* Model card document mock */
+.card-doc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 20px; margin: 20px 0;
+}
+.card-doc .card-doc-head {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+.card-doc .card-doc-head .icon { font-size: 1.4em; }
+.card-doc .card-doc-head .title { font-weight: 700; color: var(--text); }
+.card-doc .card-doc-head .sub { color: var(--muted); font-size: 0.85em; }
+.card-doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 18px; }
+.card-doc-field { padding: 8px 0; }
+.card-doc-field .label {
+  font-size: 0.72em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 3px;
+}
+.card-doc-field .val { color: var(--text); font-size: 0.9em; }
+
+/* Four-way assessment comparison grid */
+.assess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.assess-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.assess-card .a-icon { font-size: 1.6em; }
+.assess-card .a-title { font-weight: 700; font-size: 1.05em; color: var(--text); }
+.assess-card .a-oneliner { font-weight: 600; font-size: 0.9em; }
+.assess-card .a-detail { color: var(--muted); font-size: 0.88em; margin: 0; }
+.assess-card.audit { border-color: rgba(96,165,250,0.4); }
+.assess-card.audit .a-oneliner { color: #60a5fa; }
+.assess-card.red { border-color: rgba(248,113,113,0.4); }
+.assess-card.red .a-oneliner { color: var(--red); }
+.assess-card.threat { border-color: rgba(251,191,36,0.4); }
+.assess-card.threat .a-oneliner { color: var(--yellow); }
+.assess-card.sectest { border-color: rgba(52,211,153,0.4); }
+.assess-card.sectest .a-oneliner { color: var(--green); }
+
+/* Drift diagram */
+.drift-wrap { overflow-x: auto; margin: 22px 0; }
+.drift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 480px; }
+@media (max-width: 600px) { .drift-grid { grid-template-columns: 1fr; min-width: 0; } }
+.drift-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.drift-panel .d-title { font-weight: 700; text-align: center; margin-bottom: 4px; }
+.drift-panel.data .d-title { color: var(--accent2); }
+.drift-panel.model .d-title { color: var(--accent); }
+.drift-panel .d-sub { text-align: center; color: var(--muted); font-size: 0.8em; margin-bottom: 8px; }
+.drift-panel svg { width: 100%; height: auto; display: block; }
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 9 of 12 &middot; III.C</div>
+<h1>Governing Release, Monitoring &amp; Maintenance</h1>
+<p class="subtitle">Lesson 8 covered how a system gets <strong>built, trained, and tested</strong>. This lesson covers what happens next: shipping it, watching it, catching it when it breaks, and telling people about it &mdash; the single largest sub-domain in the entire AIGP Body of Knowledge.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>III.C alone typically accounts for <strong>8&ndash;10 of Domain III's 21&ndash;25 questions</strong> &mdash; more than any other single sub-domain on the whole exam. It's also where the exam likes to test <em>precision</em>: four assessment activities that sound similar but aren't (audits, red teaming, threat modeling, security testing), and two drift concepts that get swapped constantly (model drift vs. data drift). Nail the distinctions in this lesson and you've likely banked more points than any other single study session will earn you.</p>
+</div>
+
+<h2>1. Release readiness: the model card and conformity</h2>
+<p>Before a system goes live, governance has one job: prove it's ready, and document that proof in a form other people can actually use. Two artifacts do most of that work.</p>
+
+<h3>The model card</h3>
+<p>A <strong>model card</strong> is a standardized documentation artifact that describes a model's purpose, performance, limitations, and intended use &mdash; written so that someone who did <em>not</em> build the model (a deployer, an auditor, a downstream engineer, a regulator) can understand what it does, how well it does it, and where it shouldn't be used.</p>
+<p>The concept traces to <a href="https://arxiv.org/abs/1810.03993" target="_blank">"Model Cards for Model Reporting"</a> (Mitchell et al., Google, presented at FAT* 2019) &mdash; the paper that proposed treating model documentation like a nutrition label: short, standardized, and attached to the product every time it ships. The idea has since spread well beyond Google; Hugging Face, most major model providers, and internal enterprise ML platforms now ship a model card (or something modeled on one) alongside every released model.</p>
+
+<div class="card-doc">
+  <div class="card-doc-head">
+    <div class="icon">🪪</div>
+    <div>
+      <div class="title">Model Card — typical contents</div>
+      <div class="sub">What a reader expects to find, regardless of exact template</div>
+    </div>
+  </div>
+  <div class="card-doc-grid">
+    <div class="card-doc-field"><div class="label">Model details</div><div class="val">Version, architecture, owner, date, contact</div></div>
+    <div class="card-doc-field"><div class="label">Intended use</div><div class="val">Primary use cases; out-of-scope uses explicitly named</div></div>
+    <div class="card-doc-field"><div class="label">Training data</div><div class="val">Source, composition, known gaps</div></div>
+    <div class="card-doc-field"><div class="label">Evaluation data</div><div class="val">What it was tested against, and how that differs from training data</div></div>
+    <div class="card-doc-field"><div class="label">Performance metrics</div><div class="val">Accuracy/quality metrics, broken out by relevant subgroup</div></div>
+    <div class="card-doc-field"><div class="label">Limitations &amp; caveats</div><div class="val">Known failure modes, conditions where performance degrades</div></div>
+    <div class="card-doc-field"><div class="label">Ethical considerations</div><div class="val">Fairness risks, potential for misuse, sensitive-use flags</div></div>
+    <div class="card-doc-field"><div class="label">Recommendations</div><div class="val">Guidance for safe use, monitoring, and human oversight</div></div>
+  </div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>A model card is <strong>not</strong> marketing material, and it's not the full technical file a regulator might demand under the EU AI Act (covered in Lesson 5). Think of it as the concise, standardized, human-readable layer that sits on top of the deeper technical documentation &mdash; the thing a deployer reads in five minutes to decide "can I use this, and how."</p>
+</div>
+
+<h3>Conformity assessment</h3>
+<p><strong>Conformity assessment</strong> is the process of demonstrating &mdash; before release &mdash; that an AI system actually meets the requirements it's supposed to meet: technical standards, internal policy thresholds, or, for high-risk systems under frameworks like the EU AI Act, statutory legal requirements. It can be a self-assessment the organization performs and documents, or in higher-risk cases, an assessment carried out or checked by a third party (a "notified body," in EU AI Act language). Either way, the output is a documented, evidence-backed answer to "does this system conform to what it's required to conform to, and can we prove it?" &mdash; the release gate the model card alone doesn't provide.</p>
+
+<h2>2. Continuous monitoring and a maintenance schedule</h2>
+<p>Release is not the finish line &mdash; it's the point where a new kind of governance work starts. A production AI system needs <strong>continuous monitoring</strong> (automated, ongoing observation of live behavior) paired with a <strong>regular schedule</strong> for maintenance, updates, and retraining (deliberate, planned intervention on a cadence, not just reactive firefighting).</p>
+
+<ul class="tip-list">
+  <li><strong>What gets monitored:</strong> output quality and accuracy over time, latency and availability, safety-relevant outputs (harmful, biased, or out-of-policy responses), security signals (unusual query patterns, extraction attempts), and user-reported issues or complaints.</li>
+  <li><strong>What triggers action:</strong> metrics crossing a defined threshold, a spike in user complaints or override rates, a detected security incident, or simply the calendar &mdash; a scheduled periodic review coming due regardless of whether anything looks wrong yet.</li>
+  <li><strong>What "maintenance" covers:</strong> patching, retraining on fresher data, adjusting guardrails or prompts, and &mdash; when the gap between what the model was built for and what it now faces has grown too large &mdash; full retirement and replacement.</li>
+</ul>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>"We'll monitor it and fix things if they break" is not a maintenance program &mdash; it's the absence of one. The exam expects governance to define the schedule and thresholds <em>in advance</em>, as part of the release plan, not improvise a response after users start noticing problems. A regular, predetermined cadence for review and retraining is the tested competency, not just reactive incident response.</p>
+</div>
+
+<h2>3. Four ways to check a system is still safe: don't mix these up</h2>
+<p>Periodic assessment of an AI system's performance, reliability, and safety draws on four distinct activities. They get confused constantly because they all sound like "checking if the system is okay" &mdash; but they differ in <em>when</em> they happen, <em>who</em> does them, and <em>what mindset</em> drives them.</p>
+
+<div class="assess-grid">
+  <div class="assess-card audit">
+    <div class="a-icon">📋</div>
+    <div class="a-title">Audit</div>
+    <div class="a-oneliner">Systematic review against a standard</div>
+    <p class="a-detail">Compares the system or governance program against a defined benchmark &mdash; a policy, a regulation, an internal standard, ISO/IEC 42001. Structured, checklist-driven, usually scheduled. Output: a compliance/gap report showing where the system does or doesn't meet the standard.</p>
+  </div>
+  <div class="assess-card red">
+    <div class="a-icon">🗡️</div>
+    <div class="a-title">Red Teaming</div>
+    <div class="a-oneliner">Adversarial attack simulation</div>
+    <p class="a-detail">A dedicated team actively tries to break the system &mdash; make it produce harmful, biased, or unsafe outputs, bypass guardrails, or behave the way a real bad actor would want. Exploratory and creative, not checklist-driven. Output: a list of exploits and failure modes actually demonstrated.</p>
+  </div>
+  <div class="assess-card threat">
+    <div class="a-icon">🧭</div>
+    <div class="a-title">Threat Modeling</div>
+    <div class="a-oneliner">Structured anticipation of attack vectors</div>
+    <p class="a-detail">Done proactively &mdash; often at design time, then revisited &mdash; to map out assets, likely attackers, attack surfaces, and plausible attack vectors <em>before</em> anyone attacks anything. Analytical, not hands-on. Output: a prioritized map of risks to test against or design around.</p>
+  </div>
+  <div class="assess-card sectest">
+    <div class="a-icon">🔐</div>
+    <div class="a-title">Security Testing</div>
+    <div class="a-oneliner">Technical vulnerability testing</div>
+    <p class="a-detail">Hands-on technical probing of the system's security posture &mdash; penetration testing, vulnerability scanning, testing for prompt injection, model extraction, or data leakage. Tool- and technique-driven. Output: a technical vulnerability report with severity ratings.</p>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Activity</th><th>Driven by</th><th>Timing</th><th>Produces</th></tr></thead>
+<tbody>
+<tr><td>Audit</td><td>A defined standard or regulation</td><td>Scheduled, periodic</td><td>Compliance / gap report</td></tr>
+<tr><td>Red teaming</td><td>An adversarial mindset ("how would I break this?")</td><td>Before release, then periodic</td><td>Demonstrated exploits and failure modes</td></tr>
+<tr><td>Threat modeling</td><td>Structured risk analysis</td><td>Proactive, ahead of testing</td><td>Prioritized map of attack vectors</td></tr>
+<tr><td>Security testing</td><td>Technical tools and techniques</td><td>Ongoing / scheduled</td><td>Vulnerability report with severity ratings</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>A memory hook if these blur under exam pressure: <strong>threat modeling</strong> happens on a whiteboard <em>before</em> anyone touches the system &mdash; it's the map. <strong>Red teaming</strong> is a human (or team) actually playing the attacker against the live system &mdash; it's the raid. <strong>Security testing</strong> is running scanners and technical probes &mdash; it's the toolkit. An <strong>audit</strong> isn't adversarial at all &mdash; it's someone checking your homework against a rubric. If a question describes a step happening "before the system is even built," that's threat modeling. If it describes someone "actively trying to make the model misbehave," that's red teaming.</p>
+</div>
+
+<h2>4. Managing and documenting incidents, issues, and risks</h2>
+<p>When monitoring, an audit, red teaming, or security testing turns something up, governance's job shifts to management and documentation. This connects directly back to the lifecycle policies from Lesson 3: an incident-response process only works if it was defined <em>before</em> the incident, not improvised during one.</p>
+<ul class="tip-list">
+  <li><strong>Capture what happened</strong> &mdash; a factual record of the event, not just its resolution: what triggered it, what the system did, who was affected.</li>
+  <li><strong>Assess impact and severity</strong> &mdash; scope of harm, number of users affected, whether it's a safety, fairness, security, or purely operational issue.</li>
+  <li><strong>Trace root cause</strong> &mdash; not just "the model was wrong," but <em>why</em> (see Section 5 below).</li>
+  <li><strong>Remediate and record the fix</strong> &mdash; what changed, and how it was verified.</li>
+  <li><strong>Report as required</strong> &mdash; internally to risk/compliance functions, and externally where law requires it (e.g., certain high-risk incidents under the EU AI Act).</li>
+</ul>
+
+<h2>5. Why do incidents happen? Five root causes to know cold</h2>
+<p>The BoK asks governance professionals to collaborate with cross-functional stakeholders (engineering, data science, security) to understand <em>why</em> AI incidents happen &mdash; not just log that they happened. Five recurring root causes:</p>
+<ul class="tip-list">
+  <li><strong>Brittleness</strong> &mdash; the system works only within a narrow band of conditions and fails ungracefully outside it, instead of degrading safely.</li>
+  <li><strong>Lack of robustness</strong> &mdash; the system is unstable under noisy, adversarial, or slightly-out-of-distribution inputs it should reasonably be expected to handle.</li>
+  <li><strong>Lack of quality data</strong> &mdash; the training or evaluation data was incomplete, unrepresentative, mislabeled, or biased, and the model inherited those flaws.</li>
+  <li><strong>Insufficient testing</strong> &mdash; gaps in the testing regimen from Lesson 8 (the seven testing types) meant a failure mode wasn't caught before release.</li>
+  <li><strong>Model or data drift</strong> &mdash; the system was fine at release, and has degraded since. This is common enough, and confusing enough, that it gets its own section below.</li>
+</ul>
+
+<h3>Model drift vs. data drift</h3>
+<p>Both describe a model getting worse <em>after</em> release without anyone touching its code &mdash; but the cause is different, and the exam tests the difference precisely.</p>
+
+<div class="drift-wrap">
+<div class="drift-grid">
+  <div class="drift-panel data">
+    <div class="d-title">Data Drift</div>
+    <div class="d-sub">The INPUT distribution shifts</div>
+    <svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+      <line x1="15" y1="120" x2="245" y2="120" stroke="#2e3248" stroke-width="1.5"/>
+      <path d="M15,120 C45,120 55,40 85,40 C115,40 125,120 155,120" fill="none" stroke="#34d399" stroke-width="2.5"/>
+      <path d="M75,120 C105,120 115,55 145,55 C175,55 185,120 215,120" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="70" y="35" fill="#34d399" font-size="10" font-family="-apple-system,sans-serif" text-anchor="middle">training data</text>
+      <text x="190" y="48" fill="#f472b6" font-size="10" font-family="-apple-system,sans-serif" text-anchor="middle">live inputs now</text>
+      <text x="130" y="138" fill="#94a3b8" font-size="9" font-family="-apple-system,sans-serif" text-anchor="middle">input value →</text>
+    </svg>
+    <p class="d-sub" style="margin-top:4px;">Same relationship between input and correct answer &mdash; but the inputs arriving today look different from what the model was trained on.</p>
+  </div>
+  <div class="drift-panel model">
+    <div class="d-title">Model Drift</div>
+    <div class="d-sub">The WORLD changes; the model's assumptions no longer hold</div>
+    <svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+      <line x1="15" y1="130" x2="245" y2="130" stroke="#2e3248" stroke-width="1.5"/>
+      <line x1="15" y1="130" x2="15" y2="20" stroke="#2e3248" stroke-width="1.5"/>
+      <path d="M15,90 L245,90" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <path d="M15,90 C90,90 140,40 245,25" fill="none" stroke="#f472b6" stroke-width="2.5"/>
+      <text x="200" y="82" fill="#fb7185" font-size="10" font-family="-apple-system,sans-serif" text-anchor="middle">model's learned assumption</text>
+      <text x="200" y="18" fill="#f472b6" font-size="10" font-family="-apple-system,sans-serif" text-anchor="middle">real-world pattern now</text>
+      <text x="130" y="144" fill="#94a3b8" font-size="9" font-family="-apple-system,sans-serif" text-anchor="middle">time →</text>
+    </svg>
+    <p class="d-sub" style="margin-top:4px;">Inputs can look the same as ever &mdash; but the real relationship between input and correct answer has moved, and the model doesn't know that.</p>
+  </div>
+</div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p><strong>Data drift</strong> = the inputs changed (new payment method dominates traffic, a camera upgrade changes image characteristics) while the underlying rule the model is supposed to apply hasn't. <strong>Model drift</strong> (also called concept drift) = the underlying rule itself has changed &mdash; consumer behavior shifted, fraud tactics evolved, regulations moved &mdash; so the relationship the model learned during training no longer describes reality, even if the inputs it's fed look statistically familiar. Same symptom (performance decays over time), different root cause, different fix: data drift often calls for re-normalizing or re-sampling training data; model drift usually calls for retraining on data that reflects the <em>new</em> reality, or rebuilding the model's underlying assumptions altogether.</p>
+</div>
+
+<h2>6. Public disclosures: meeting transparency obligations</h2>
+<p>Governing release and monitoring isn't just an internal discipline &mdash; part of the BoK's III.C scope is making the right information available externally, to the right audience, in the right form.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Disclosure</th><th>Primary audience</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td>Technical documentation</td><td>Regulators, auditors, technically sophisticated reviewers</td><td>The deep technical file: architecture, training methodology, evaluation results, risk controls &mdash; the evidence base conformity assessment draws on.</td></tr>
+<tr><td>Instructions for use</td><td>Deployers (the organizations actually putting the system into operation)</td><td>How to use the system correctly and within its intended scope &mdash; what the model card summarizes, expanded into operational guidance: setup, constraints, required human oversight.</td></tr>
+<tr><td>Post-market monitoring plan</td><td>Regulators and the organization's own governance function</td><td>How the system will continue to be watched after release &mdash; what's tracked, how often, what triggers a response &mdash; i.e., a documented commitment to do Sections 2&ndash;4 of this lesson, not just a one-time release check.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>These three disclosures map to three different readers asking three different questions: "can I trust the engineering?" (technical documentation), "how do I use this safely?" (instructions for use), and "how will I know if this breaks later?" (post-market monitoring plan). A governance professional who hands a deployer the deep technical file instead of clear instructions for use &mdash; or who treats the post-market monitoring plan as a box to check at launch rather than a living commitment &mdash; has satisfied the letter of "we published documentation" while missing the actual transparency obligation.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. What is a model card, most precisely?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">A legal contract between a model vendor and each deploying organization</div>
+  <div class="quiz-opt">A standardized documentation artifact describing a model's purpose, performance, limitations, and intended use</div>
+  <div class="quiz-opt">An internal engineering changelog listing every code commit made to the model</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. Scenario: A hospital upgrades its imaging equipment to higher-resolution cameras with different color calibration. A diagnostic model trained on the old camera's images starts performing worse &mdash; even though the actual relationship between an image and the correct diagnosis hasn't changed. What is this?</p>
+<div class="quiz-options" data-answer="0">
+  <div class="quiz-opt">Data drift &mdash; the input distribution shifted, but the underlying rule the model applies is unchanged</div>
+  <div class="quiz-opt">Model drift &mdash; the world's relationship between input and outcome has changed</div>
+  <div class="quiz-opt">A labeling error in the original training set</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. Scenario: A recommendation model still reflects pre-pandemic purchasing patterns. Consumer behavior has permanently shifted since then, so the relationship between a customer's features and what they actually want has genuinely changed &mdash; not just the raw inputs the model sees. What is this?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Data drift &mdash; the inputs look statistically different from training</div>
+  <div class="quiz-opt">Model drift &mdash; the world changed, so the model's learned assumptions no longer hold</div>
+  <div class="quiz-opt">Brittleness &mdash; the model was never tested under real conditions</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. Scenario: Before a system is even built, a governance team maps out likely attackers, valuable assets, attack surfaces, and plausible attack vectors &mdash; entirely on paper, with no live testing yet. Which activity is this?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Audit</div>
+  <div class="quiz-opt">Red teaming</div>
+  <div class="quiz-opt">Threat modeling</div>
+  <div class="quiz-opt">Security testing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. Scenario: A team runs automated vulnerability scanners and manual penetration tests against a model's live API, probing specifically for prompt injection and data exfiltration paths. Which activity is this?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Audit</div>
+  <div class="quiz-opt">Red teaming</div>
+  <div class="quiz-opt">Security testing</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://arxiv.org/abs/1810.03993" target="_blank">Mitchell et al., "Model Cards for Model Reporting" (FAT* 2019)</a> &middot; <a href="https://iapp.org/certify/aigp" target="_blank">IAPP &mdash; AIGP Certification Overview</a>. Cross-checked against AIGP Body of Knowledge v2.1, effective 2 February 2026.</p>
+  <p>Mixing up audits, red teaming, threat modeling, and security testing under exam pressure? Ask your AI teacher for three more scenario descriptions and try to sort them &mdash; that repetition is what makes the distinction stick.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! A model card is the standardized, human-readable documentation layer covering purpose, performance, limitations, and intended use — not a contract and not a raw commit log.",
+      "✓ Correct! This is data drift — the input distribution (image characteristics) shifted, but the true relationship between image and diagnosis stayed the same. The fix usually involves re-calibrating or re-sampling the data, not rebuilding the model's assumptions.",
+      "✓ Correct! This is model drift (concept drift) — the real-world relationship between customer features and preferences has genuinely moved. Retraining needs to reflect the new reality, not just fresh data in the old pattern.",
+      "✓ Correct! Mapping attackers, assets, and attack vectors before any live testing happens is threat modeling — the proactive, on-paper anticipation step that usually precedes red teaming and security testing.",
+      "✓ Correct! Hands-on scanning and penetration testing with tools, targeting specific technical vulnerabilities like prompt injection, is security testing — distinct from the adversarial-simulation mindset of red teaming or the standard-comparison mindset of an audit."
+    ],
+    wrong: [
+      "✗ Not quite — a model card isn't a legal contract or an engineering commit log. It's the standardized document describing purpose, performance, limitations, and intended use for anyone who didn't build the model.",
+      "✗ Not quite — the diagnostic rule (what image features indicate what diagnosis) hasn't changed here, only the input images' characteristics. That's data drift, not model drift, and not a labeling error in the original data.",
+      "✗ Not quite — the raw input format hasn't changed here; what changed is the real-world relationship between a customer's features and what they actually want. That's model drift, not a data-distribution shift or an untested edge case.",
+      "✗ Not quite — this is happening entirely on paper before any live attack or scan, which is threat modeling. Red teaming and security testing both involve actively touching the live system; an audit compares against a standard, not attack vectors.",
+      "✗ Not quite — an audit compares the system against a defined standard, and red teaming is a human/team simulating an attacker's judgment and creativity. Running scanners and pen tests for specific technical vulnerabilities is security testing."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

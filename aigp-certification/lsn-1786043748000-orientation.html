@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orientation: How the AIGP Exam Works</title>
+<style>
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #242736; --border: #2e3248;
+  --accent: #fb7185; --accent2: #f472b6;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text);
+  line-height: 1.7; font-size: 16px;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+}
+h1 { font-size: 1.75em; line-height: 1.3; margin: 0 0 8px; color: var(--text); }
+h2 { font-size: 1.3em; margin: 40px 0 16px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.05em; margin: 24px 0 10px; color: var(--accent2); }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+}
+.subtitle { color: var(--muted); font-size: 1.05em; margin-bottom: 8px; }
+
+.callout {
+  border-radius: 10px; padding: 16px 18px; margin: 22px 0; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.callout-title {
+  font-size: 0.78em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.callout.key { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.06); }
+.callout.key .callout-title { color: var(--green); }
+.callout.pitfall { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.06); }
+.callout.pitfall .callout-title { color: var(--red); }
+.callout.why { border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.06); }
+.callout.why .callout-title { color: var(--accent2); }
+.callout p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; }
+.table-wrap table { margin: 0; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--border); }
+.num { font-variant-numeric: tabular-nums; color: var(--accent2); font-weight: 600; }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.stat-card .num { display: block; font-size: 1.5em; margin-bottom: 2px; }
+.stat-card .label { color: var(--muted); font-size: 0.85em; }
+
+/* Bar chart */
+.chart-wrap { overflow-x: auto; margin: 20px 0; }
+.bar-chart { min-width: 320px; }
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.bar-label { flex: 0 0 190px; font-size: 0.85em; color: var(--text); }
+.bar-track { flex: 1; background: var(--surface2); border-radius: 6px; height: 28px; position: relative; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 0.8em; font-weight: 600; color: #0f1117; white-space: nowrap; }
+.bar-fill.d1 { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+.bar-fill.d2 { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+.bar-fill.d3 { background: linear-gradient(90deg, var(--accent), #e11d48); }
+.bar-fill.d4 { background: linear-gradient(90deg, var(--accent), #e11d48); }
+@media (max-width: 600px) {
+  .bar-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .bar-label { flex: none; }
+}
+
+/* Bloom's ladder */
+.bloom-wrap { overflow-x: auto; margin: 22px 0; }
+.bloom-ladder { display: flex; flex-direction: column-reverse; gap: 6px; min-width: 280px; }
+.bloom-step {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.9em;
+  display: flex; justify-content: space-between; align-items: center; background: var(--surface);
+}
+.bloom-step .lvl { font-weight: 600; }
+.bloom-step .desc { color: var(--muted); font-size: 0.85em; }
+.bloom-step.focus { background: rgba(251,113,133,0.14); border-color: var(--accent); }
+.bloom-step.focus .lvl { color: var(--accent); }
+.bloom-focus-tag {
+  font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px;
+}
+@media (max-width: 600px) {
+  .bloom-step { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* Roadmap */
+.roadmap { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.roadmap-item {
+  display: grid; grid-template-columns: 46px 90px 1fr; gap: 12px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+}
+.roadmap-item.current { border-color: var(--accent); background: rgba(251,113,133,0.08); }
+.roadmap-num { font-weight: 700; color: var(--accent2); font-size: 1.1em; }
+.roadmap-sub { font-size: 0.78em; color: var(--muted); font-family: 'Consolas', 'JetBrains Mono', monospace; }
+.roadmap-title { font-size: 0.95em; }
+@media (max-width: 600px) {
+  .roadmap-item { grid-template-columns: 32px 1fr; }
+  .roadmap-sub { grid-column: 2; }
+}
+
+.tip-list { padding-left: 0; list-style: none; margin: 16px 0; }
+.tip-list li {
+  position: relative; padding-left: 30px; margin-bottom: 12px;
+}
+.tip-list li::before {
+  content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700;
+}
+
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--text);
+}
+
+.quiz { margin-top: 40px; }
+.quiz h3 { color: var(--text); font-size: 1.15em; margin-bottom: 18px; }
+.quiz-q { font-weight: 600; margin-bottom: 8px; }
+.quiz-opt { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 6px 0; transition: background .15s; }
+.quiz-opt:hover { background: var(--surface2); }
+.quiz-opt.correct { background: rgba(52,211,153,.15); border-color: var(--green); pointer-events: none; cursor: default; }
+.quiz-opt.wrong { background: rgba(248,113,113,.12); border-color: var(--red); }
+.quiz-feedback { min-height: 1.4em; margin-top: 6px; font-size: .9em; }
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+.quiz-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+}
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="pill">Lesson 1 of 12 &middot; Orientation</div>
+<h1>Orientation: How the AIGP Exam Works</h1>
+<p class="subtitle">Before you learn one fact about AI governance, learn the shape of the test itself — what it asks, how it's weighted, and how this course lines up against the official Body of Knowledge.</p>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>Studying without knowing the exam's shape means you can't tell if you're spending time where the points actually are. This lesson gives you the map. Every fact here is verified directly against <a href="https://iapp.org/certify/aigp" target="_blank">iapp.org/certify/aigp</a> and the AIGP Body of Knowledge (BoK) v2.1, effective 2 February 2026 — not pulled from memory.</p>
+</div>
+
+<h2>The exam, in numbers</h2>
+<p>The AIGP (AI Governance Professional) exam tests whether you can reason about AI governance, not just recite definitions. Here's exactly what you're walking into.</p>
+
+<div class="stat-grid">
+  <div class="stat-card"><span class="num">100</span><span class="label">multiple-choice questions</span></div>
+  <div class="stat-card"><span class="num">165 min</span><span class="label">2h 45m, +15min optional break</span></div>
+  <div class="stat-card"><span class="num">300 / 500</span><span class="label">passing scaled score</span></div>
+  <div class="stat-card"><span class="num">~30%</span><span class="label">scenario-based questions</span></div>
+</div>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>Of the 100 questions, <strong>85 are scored</strong> and <strong>15 are unscored pilot questions</strong> being tested for future exams. You will not know which is which — so treat every question as if it counts. There's no way to game this by skipping questions that "feel like" pilots.</p>
+</div>
+
+<p>There are <strong>no formal prerequisites</strong> to sit the exam — no required degree, no minimum years of experience. Anyone can register and take it. That also means the exam can't assume you arrive with prior governance training; everything testable is supposed to be coverable from the BoK.</p>
+
+<h2>Where the points live: domain weighting</h2>
+<p>The exam blueprint splits questions across four domains, each with a min–max question-count range. This is the single most useful number in this whole lesson for planning your study time.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Domain</th><th>Focus</th><th>Questions</th></tr>
+</thead>
+<tbody>
+<tr><td>I. Foundations of AI Governance</td><td>What AI is, why it needs governance, building a program</td><td class="num">16&ndash;20</td></tr>
+<tr><td>II. Laws, Standards &amp; Frameworks</td><td>Existing law + AI-specific law + standards (OECD/NIST/ISO)</td><td class="num">19&ndash;23</td></tr>
+<tr><td>III. Governing AI Development</td><td>Design/build, data/training/testing, release/monitoring</td><td class="num">21&ndash;25</td></tr>
+<tr><td>IV. Governing AI Deployment &amp; Use</td><td>Deployment decisions, vendor assessment, ongoing governance</td><td class="num">21&ndash;25</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chart-wrap">
+<div class="bar-chart">
+  <div class="bar-row">
+    <div class="bar-label">I. Foundations</div>
+    <div class="bar-track"><div class="bar-fill d1" style="width:72%">16&ndash;20</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">II. Laws &amp; Standards</div>
+    <div class="bar-track"><div class="bar-fill d2" style="width:84%">19&ndash;23</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">III. Governing Development</div>
+    <div class="bar-track"><div class="bar-fill d3" style="width:96%">21&ndash;25</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">IV. Governing Deployment</div>
+    <div class="bar-track"><div class="bar-fill d4" style="width:96%">21&ndash;25</div></div>
+  </div>
+</div>
+</div>
+
+<div class="callout pitfall">
+  <div class="callout-title">⚠ Pitfall</div>
+  <p>Domains III and IV together account for <strong>42&ndash;50 of the 100 questions</strong> — essentially half the exam. Yet Domain I (definitions, roles, "what is AI governance") is where most self-studiers over-invest, because it feels foundational and comfortable. Foundational, yes. But it's worth barely a fifth of the exam. Don't let comfort with definitions substitute for depth on governing actual development and deployment work — that's where the exam's weight, and the real job, both live.</p>
+</div>
+
+<h2>What kind of thinking gets tested</h2>
+<p>IAPP publishes Bloom's Taxonomy targeting for its exams — a standard way of describing how deep a question probes, from simple recall up to inventing something new. AIGP questions concentrate in the middle of this ladder.</p>
+
+<div class="bloom-wrap">
+<div class="bloom-ladder">
+  <div class="bloom-step"><span class="lvl">6. Create</span><span class="desc">design a novel framework</span></div>
+  <div class="bloom-step"><span class="lvl">5. Evaluate</span><span class="desc">judge competing approaches</span></div>
+  <div class="bloom-step focus"><span class="lvl">4. Analyze</span><span class="desc">break a scenario into its governance parts</span><span class="bloom-focus-tag">AIGP focus</span></div>
+  <div class="bloom-step focus"><span class="lvl">3. Apply</span><span class="desc">use a rule/framework on a described situation</span><span class="bloom-focus-tag">AIGP focus</span></div>
+  <div class="bloom-step"><span class="lvl">2. Understand</span><span class="desc">explain a concept in your own terms</span></div>
+  <div class="bloom-step"><span class="lvl">1. Remember</span><span class="desc">recall a fact or definition</span></div>
+</div>
+</div>
+
+<p>In plain terms: you need to <strong>know the material AND be able to use it</strong>. Expect questions like "an org does X in this scenario — which governance step is missing?" rather than pure "define term Y." But you will not be asked to invent a new risk framework from scratch, or critique which of two governance models is objectively superior in the abstract — that's "evaluate/create" territory, and the BoK says AIGP mostly stays below it.</p>
+
+<div class="callout key">
+  <div class="callout-title">🔑 Key Insight</div>
+  <p>This is exactly why <strong>~30% of questions are scenario-based</strong>. It's the exam's way of testing "apply/analyze" instead of pure "remember." When you study, don't stop at "I can define this term" — ask "could I spot this concept operating inside a messy paragraph about a fictional company?"</p>
+</div>
+
+<h2>Your roadmap: lessons 2&ndash;12</h2>
+<p>This course maps directly onto the BoK's four domains and thirteen sub-domains (I.A through IV.C). If you download the official BoK PDF yourself, you can cross-reference every lesson below against its lettered sub-domain.</p>
+
+<div class="roadmap">
+  <div class="roadmap-item current">
+    <div class="roadmap-num">1</div>
+    <div class="roadmap-sub">— orientation —</div>
+    <div class="roadmap-title">Orientation: How the AIGP Exam Works <em>(you are here)</em></div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">2</div>
+    <div class="roadmap-sub">I.A + I.B</div>
+    <div class="roadmap-title">What AI Is &amp; Why It Needs Governance; Roles &amp; Org Expectations</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">3</div>
+    <div class="roadmap-sub">I.C</div>
+    <div class="roadmap-title">Building a Governance Program: Policies Across the AI Lifecycle</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">4</div>
+    <div class="roadmap-sub">II.A + II.B</div>
+    <div class="roadmap-title">How Existing Law Applies to AI (privacy, IP, nondiscrimination, consumer protection, liability)</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">5</div>
+    <div class="roadmap-sub">II.C</div>
+    <div class="roadmap-title">AI-Specific Laws: Risk Tiers &amp; Core Requirements (EU AI Act, etc.)</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">6</div>
+    <div class="roadmap-sub">II.D</div>
+    <div class="roadmap-title">Global Standards: OECD, NIST AI RMF &amp; ISO 42001/22989/42005</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">7</div>
+    <div class="roadmap-sub">III.A</div>
+    <div class="roadmap-title">Governing AI Design &amp; Build</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">8</div>
+    <div class="roadmap-sub">III.B</div>
+    <div class="roadmap-title">Governing Data, Training &amp; Testing</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">9</div>
+    <div class="roadmap-sub">III.C</div>
+    <div class="roadmap-title">Governing Release, Monitoring &amp; Maintenance</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">10</div>
+    <div class="roadmap-sub">IV.A + IV.B</div>
+    <div class="roadmap-title">Deployment Decisions &amp; Vendor/Impact Assessment</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">11</div>
+    <div class="roadmap-sub">IV.C</div>
+    <div class="roadmap-title">Governing Deployment &amp; Use</div>
+  </div>
+  <div class="roadmap-item">
+    <div class="roadmap-num">12</div>
+    <div class="roadmap-sub">— capstone —</div>
+    <div class="roadmap-title">Capstone: Scenario Practice &amp; Full Domain Recap</div>
+  </div>
+</div>
+
+<h2>Study strategy for this exam specifically</h2>
+<ul class="tip-list">
+  <li><strong>Practice applying, not just defining.</strong> Since ~30% of questions are scenario-based, for every concept you learn, ask "what would this look like buried in a two-paragraph story about Company X?" Flashcard-style recall alone won't carry you through those questions.</li>
+  <li><strong>Weight your time like the exam weights its points.</strong> Domains III (lessons 7&ndash;9) and IV (lessons 10&ndash;11) together are worth nearly half the exam. Don't let Domain I's comfortable definitions eat time that belongs to governing development and deployment.</li>
+  <li><strong>Treat every question as scored.</strong> You can't identify the 15 unscored pilot questions during the exam, so pacing strategies that "skip likely pilots" don't work — budget your 165 minutes assuming all 100 count.</li>
+  <li><strong>Use the optional break deliberately.</strong> It's there once, mid-exam. Plan whether you're a person who benefits from a reset or loses momentum stopping — decide before exam day, not during it.</li>
+  <li><strong>Cross-check against the real BoK.</strong> This course's lesson titles carry the official sub-domain letters (I.A, II.C, etc.) precisely so you can open the IAPP BoK PDF yourself and confirm nothing is missing.</li>
+</ul>
+
+<div class="callout why">
+  <div class="callout-title">⚡ Why This Matters</div>
+  <p>A 300/500 passing score with 85 scored questions means you have real margin for error — but only if your errors are randomly distributed across topics, not concentrated in the 21&ndash;25-question domains you skipped studying because they felt less "foundational." Plan your study hours proportionally to the blueprint, not to how interesting each domain sounds.</p>
+</div>
+
+<div class="quiz">
+<h3>✅ Check Yourself</h3>
+
+<div class="quiz-block">
+<p class="quiz-q">1. How many of the 100 exam questions are actually scored toward your pass/fail result?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">100 — all of them</div>
+  <div class="quiz-opt">85 — the other 15 are unscored pilot questions</div>
+  <div class="quiz-opt">70 — 30 are scenario-only and unscored</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">2. Which pair of domains together account for nearly half of the exam's questions?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">I. Foundations and II. Laws &amp; Standards</div>
+  <div class="quiz-opt">II. Laws &amp; Standards and III. Governing Development</div>
+  <div class="quiz-opt">III. Governing Development and IV. Governing Deployment &amp; Use</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">3. According to Bloom's Taxonomy, where do AIGP exam questions mostly concentrate?</p>
+<div class="quiz-options" data-answer="1">
+  <div class="quiz-opt">Evaluate and Create — you'll be asked to design novel governance frameworks</div>
+  <div class="quiz-opt">Apply and Analyze — using concepts on realistic scenarios, plus recall/understanding</div>
+  <div class="quiz-opt">Remember only — pure definition recall, no scenarios</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">4. What are the formal prerequisites to sit the AIGP exam?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">A law or computer science degree</div>
+  <div class="quiz-opt">At least 2 years of AI governance experience</div>
+  <div class="quiz-opt">None — no required degree or experience</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-block">
+<p class="quiz-q">5. What's the smartest way to allocate study time across this 12-lesson course, given the domain weighting?</p>
+<div class="quiz-options" data-answer="2">
+  <div class="quiz-opt">Spend most of your time on Domain I (lessons 2&ndash;3) since foundations matter most</div>
+  <div class="quiz-opt">Spend equal time on every lesson regardless of domain</div>
+  <div class="quiz-opt">Weight time toward Domains III and IV (lessons 7&ndash;11), which carry the most exam questions</div>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+
+</div>
+
+<footer>
+  <p><strong>Sources:</strong> <a href="https://iapp.org/certify/aigp" target="_blank">iapp.org/certify/aigp</a> — official AIGP exam format, domain blueprint, and Body of Knowledge v2.1 (effective 2 February 2026).</p>
+  <p>Have a question about how the exam works, or want to dig into any domain before its lesson comes up? Ask your AI teacher — that's what it's here for.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".quiz-options").forEach(group => {
+  const fb = group.parentElement.querySelector(".quiz-feedback");
+  const opts = group.querySelectorAll(".quiz-opt");
+  let solved = false;
+  const feedbacks = {
+    correct: [
+      "✓ Correct! 85 questions are scored; 15 are unscored pilot questions used to develop future exams — and you can't tell which is which, so every question deserves full attention.",
+      "✓ Correct! Domains III and IV span 21–25 questions each — 42–50 of the 100 total. That's the single biggest lever for your study time.",
+      "✓ Correct! AIGP concentrates on Apply and Analyze — you need to recognize concepts operating inside realistic scenarios, not just define them or invent new frameworks.",
+      "✓ Correct! There's no required degree or minimum experience to sit the AIGP exam — it's open to anyone willing to learn the Body of Knowledge.",
+      "✓ Correct! Since III and IV together are nearly half the exam, under-studying them to over-polish Domain I definitions is the single most common self-study mistake."
+    ],
+    wrong: [
+      "✗ Not quite — 15 of the 100 questions are unscored pilot questions being tested for future exams, and you won't know which ones during the test.",
+      "✗ Not quite — check the domain table again: III (21–25) and IV (21–25) together outweigh I (16–20) and II (19–23).",
+      "✗ Not quite — the BoK explicitly targets Apply/Analyze, not the highest tier (Evaluate/Create) or the lowest alone (Remember).",
+      "✗ Not quite — AIGP has no formal prerequisites at all, which is part of why the BoK itself has to cover everything testable.",
+      "✗ Not quite — matching study time to the exam blueprint means leaning into Domains III and IV, not spreading evenly or over-indexing on Domain I."
+    ]
+  };
+  opts.forEach((opt, i) => {
+    opt.addEventListener("click", () => {
+      if (solved) return;
+      const ok = i === Number(group.dataset.answer);
+      opts.forEach(o => o.classList.remove("wrong"));
+      if (ok) {
+        solved = true;
+        opt.classList.add("correct");
+        fb.textContent = feedbacks.correct[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show correct";
+      } else {
+        opt.classList.add("wrong");
+        fb.textContent = feedbacks.wrong[Array.from(document.querySelectorAll(".quiz-options")).indexOf(group)];
+        fb.className = "quiz-feedback show wrong";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
