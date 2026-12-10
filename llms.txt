@@ -1,0 +1,21 @@
+# AIGP Exam Prep
+
+> Unofficial study course for the IAPP AIGP exam: twelve lessons on AI governance, law and standards, with quizzes. Not affiliated with IAPP.
+
+- Course: https://stylusnexus.github.io/aigp-exam-prep/
+- Source: https://github.com/stylusnexus/aigp-exam-prep
+
+## Lessons
+
+- [Orientation: How the AIGP Exam Works](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748000-orientation.html)
+- [I.A + I.B — What AI Is & Why It Needs Governance; Roles & Org Expectations](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748001-foundations-and-org-expectations.html)
+- [AIGP I.C — Building a Governance Program: Policies Across the AI Lifecycle](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748002-lifecycle-policies.html)
+- [II.A + II.B — How Existing Law Applies to AI](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748003-existing-law-and-ai.html)
+- [II.C — AI-Specific Laws: Risk Tiers & Core Requirements](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748004-ai-specific-laws.html)
+- [II.D — Global Standards: OECD, NIST AI RMF & ISO 42001/22989/42005](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748005-global-standards.html)
+- [III.A — Governing AI Design & Build](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748006-governing-design-and-build.html)
+- [III.B — Governing Data, Training & Testing](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748007-governing-data-training-testing.html)
+- [III.C — Governing Release, Monitoring & Maintenance](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748008-governing-release-and-monitoring.html)
+- [IV.A + IV.B — Deployment Decisions & Vendor/Impact Assessment](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748009-deployment-decisions-and-vendor-assessment.html)
+- [IV.C — Governing Deployment & Use](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748010-governing-deployment-and-use.html)
+- [Capstone: Scenario Practice & Full Domain Recap](https://stylusnexus.github.io/aigp-exam-prep/aigp-certification/lsn-1786043748011-exam-strategy-and-recap.html)
